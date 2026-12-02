@@ -1,0 +1,81 @@
+Run log - how the submitted outputs were produced
+====================================================
+Written 2026-11-06 14:34 from the output files' modification times.
+Environment: Python 3.10.12 | numpy 2.2.6 | pandas 2.3.3 | matplotlib 3.10.9 | Linux aarch64
+
+The steps of run_all.py were run one at a time from code/, in order, because the machine used
+limited each command to about three minutes:
+  python 01_inventory.py
+  python 02_build_dataset.py --resume     (repeated until complete; caches intermediate files)
+  python 03_validate.py
+  python 04_descriptive.py
+  python 05_models.py --part core | groups | engel | diagnostics | sensitivity
+  python 06_figures.py
+Temporary extracts from the raw zip files went to a folder outside the project (HCES_INTERIM).
+Running python run_all.py on a machine without the time limit should give the same outputs: the
+pipeline is deterministic and the cross-validation folds use a fixed seed (config.SEED).
+
+Consistency check: the last edit to 02_build_dataset.py was made after 04_descriptive.py had run,
+so 04_descriptive.py was re-run on the final processed
+dataset (2026-11-06 14:33). All of its tables and its summary were byte-identical to the earlier run.
+05_models.py and 06_figures.py ran after the final dataset was built.
+
+Output files (last modified):
+  data/processed/
+    2026-11-06 13:40  codebook.csv
+    2026-11-06 13:40  hces2022_dde_household.csv.gz
+  outputs/tables/
+    2026-11-06 13:41  T01_sample_flow.csv
+    2026-11-06 13:40  T02_validation_national.csv
+    2026-11-06 13:40  T02b_validation_states.csv
+    2026-11-06 14:33  T03_groups.csv
+    2026-11-06 14:33  T03b_gaps.csv
+    2026-11-06 14:33  T03c_sector_quintiles.csv
+    2026-11-06 14:33  T04_categories.csv
+    2026-11-06 14:33  T05_states.csv
+    2026-11-06 14:33  T06_market_size.csv
+    2026-11-06 13:41  T07_logit.csv
+    2026-11-06 13:41  T07b_joint_tests.csv
+    2026-11-06 13:41  T08_gamma.csv
+    2026-11-06 13:41  T09_two_part_effects.csv
+    2026-11-06 13:41  T09b_category_models.csv
+    2026-11-06 13:41  T09c_engel_curve.csv
+    2026-11-06 13:41  T10_diagnostics.csv
+    2026-11-06 13:41  T10b_calibration.csv
+    2026-11-06 13:41  T11_sensitivity.csv
+    2026-11-06 14:33  T12_segments.csv
+    2026-11-06 14:33  T13_concentration.csv
+    2026-11-06 14:33  T14_possession.csv
+    2026-11-06 14:33  fig_data_concentration.csv
+    2026-11-06 14:06  fig_data_state_codes.csv
+    2026-11-06 13:39  state_code_map.csv
+  outputs/figures/
+    2026-11-06 14:06  fig10_odds_and_spending_ratios.png
+    2026-11-06 14:06  fig1_participation_by_quintile.png
+    2026-11-06 14:06  fig2_spending_among_buyers.png
+    2026-11-06 14:06  fig3_spending_composition.png
+    2026-11-06 14:06  fig4_category_participation.png
+    2026-11-06 14:06  fig4_category_participation_column.png
+    2026-11-06 14:06  fig5_states_participation.png
+    2026-11-06 14:06  fig6_state_typology.png
+    2026-11-06 14:06  fig7_concentration_curves.png
+    2026-11-06 14:06  fig8_two_part_predictions.png
+    2026-11-06 14:06  fig8_two_part_predictions_column.png
+    2026-11-06 14:06  fig9_calibration.png
+  outputs/logs/
+    2026-11-06 13:40  cleaning_log.md
+    2026-11-06 14:33  descriptive_summary.md
+    2026-11-06 13:13  inventory.md
+    2026-11-06 13:41  models_summary.md
+    2026-11-06 13:13  raw_checksums.sha256
+    2026-11-06 13:40  validation.md
+
+SHA-256 of the processed dataset:
+  34f262fe450b00a7bb55694b27b43169bf4114405aed5d710b80417757bc134f  hces2022_dde_household.csv.gz
+
+
+Step 7 07_dashboard (added after the run above)
+  2026-11-06 17:36 UTC  python 07_dashboard.py          EDA tables E01-E10 from the processed dataset above;
+                                                         checks against T03 and T14 passed (max difference < 1e-6)
+  2026-11-06 18:06 UTC  python 07_dashboard.py --build  dashboard/Digital Device Spending Dashboard.html
+                                                         (31 CSV tables inlined, 0.90 MB, MD5 9e6a6a9638564413e039b817ce3dd268)

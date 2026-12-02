@@ -1,0 +1,8 @@
+step,households,note
+Households in LEVEL 01,261746,"(dictionary: 261,746)"
+"All three questionnaires (FDQ, CSQ, DGQ) recorded",261746,
+Valid positive MPCE and weight,261746,
+Valid adjusted MPCE (analysis sample),261746,
+Households recording device acquisition (A > 0),92443,
+Complete covariates (model sample),260510,
+Buyers in model sample (positive part),91961,

@@ -1,0 +1,33 @@
+{
+  "n_rows": {
+    "table1_1": 37,
+    "statement1": 37,
+    "tableC1": 37,
+    "statement3": 37
+  },
+  "statement3_vs_statement1_mismatches": [],
+  "all_india": {
+    "households_surveyed": {
+      "rural": 155014,
+      "urban": 106732,
+      "total": 261746
+    },
+    "fsus_surveyed": {
+      "rural": 8723,
+      "urban": 6115
+    },
+    "mpce": {
+      "rural": 3773.05,
+      "urban": 6458.69
+    },
+    "durable_goods_pc_30d": {
+      "rural": 260.1,
+      "urban": 462.96
+    },
+    "rse_mpce_pct": {
+      "rural": 0.55,
+      "urban": 0.64
+    }
+  },
+  "source": "NSS Report No. 591, HCES 2022-23 (MoSPI, 2024): Table 1.1, Statement 1, Statements 3R/3U, Table C1"
+}

@@ -1,0 +1,26 @@
+diagnostic,value
+in_sample_auc,0.6864581231558158
+link_test_logit_eta2_coef,-0.19050958275553398
+link_test_logit_eta2_z,-14.945151730522781
+link_test_gamma_eta2_coef,0.06275988362145617
+link_test_gamma_eta2_z,3.143738184498758
+park_test_lambda,1.8694810430563589
+park_test_lambda_se,0.015930017485778422
+VIF ln adjusted MPCE,2.1511747880710987
+VIF ln household size,1.7314491393370857
+VIF Urban,1.4145124917304566
+VIF Female head,1.2077328105194673
+link_test_logit_eta2_z_quadratic_spec,-12.21256764736036
+cv_auc,0.6835923976013909
+cv_brier,0.20518796406146825
+cv_rmse_positive_gamma,8544.392260239149
+cv_rmse_positive_lognormal,8803.904871574934
+cv_mae_positive_gamma,5141.759332787886
+cv_mae_positive_lognormal,5253.629700781318
+cv_rmse_EA_two_part,5514.585184212622
+cv_rmse_EA_cell_means,5627.843485499523
+cv_mae_EA_two_part,2310.9200374518837
+cv_mae_EA_cell_means,2407.1837319235938
+logit_converged,True
+gamma_converged,True
+max_abs_logit_coef,1.3060291227825878

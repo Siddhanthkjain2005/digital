@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+/data/raw/
+/data/interim/
+/data/processed/*
+!/data/processed/codebook.csv
+
+/admin/
+/paper/journal/Cover letter (draft).docx
+/paper/journal/Title page and declarations.docx

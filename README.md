@@ -1,0 +1,43 @@
+# Digital Device Expenditure in India
+
+Phase II of the Principles of Management and Economics project at RV College of Engineering. Using India's Household Consumption Expenditure Survey (HCES) 2022–23, the study examines which households buy mobile phones, computers or tablets, and audio accessories, how much they spend, and how these patterns vary across household spending groups and states.
+
+## Start here
+
+1. **Get the project overview.** Download the [Phase II presentation](presentation/Digital%20Device%20Expenditure%20-%20Phase%20II%20Presentation.pptx) for the research question, methods and findings.
+2. **Try the interactive dashboard.** Open the [dashboard file on GitHub](dashboard/Digital%20Device%20Spending%20Dashboard.html), click **Download raw file**, and open the downloaded `.html` file in a browser. You can also download the whole repository using **Code → Download ZIP**. The dashboard runs offline without Python or survey files.
+3. **Read the analysis.** See the [IEEE paper draft](paper/Digital%20Device%20Expenditure%20in%20India%20-%20IEEE%20Paper%20Draft.docx) or the [anonymised journal manuscript draft](paper/journal/Manuscript%20%28anonymised%29.docx) for methods, results and limitations.
+
+## What to look for
+
+- **Overview.** The survey includes 261,746 households. An estimated **34.6%** bought at least one device in the study basket during the previous 365 days. Buyers spent **₹4,412** on average.
+- **Who buys.** Compare the lowest and highest fifths by monthly spending per person, excluding device spending. Purchase rates were **24.2% and 44.3%**, respectively. Select **Villages** or **Towns & cities** to explore the area breakdown. To see the underlying estimates, set the filter and then click **Table**. Reopen the table after changing a filter to refresh its values.
+- **States.** Click **KA** on the tile map. Karnataka's purchase rate was **34.5%** and its buyers spent **₹4,751** on average. The State details card shows the national benchmarks alongside both measures.
+- **What drives spending.** Move the slider to see how the model's estimates of purchase probability and spending among buyers change with monthly household consumption per person. The overall elasticity was **1.74**. A 10% difference in consumption corresponds to roughly a 17% difference in expected purchase spending in the model. These are associations from one survey year.
+
+![Survey-weighted device purchase participation by household spending quintile](outputs/figures/fig1_participation_by_quintile.png)
+
+## Files and methods
+
+| What you need | Where to find it |
+| --- | --- |
+| Aggregate result tables and figure files | [Tables](outputs/tables) and [figures](outputs/figures) |
+| Data preparation, survey weighting and model code | [Python analysis pipeline](code) |
+| Variable definitions | [Household dataset codebook](data/processed/codebook.csv) |
+| Check against official survey estimates | [Validation results](outputs/logs/validation.md) and [NSS Report 591](data/sources/HCES%20Report%20591.pdf) |
+| Data processing and model diagnostics | [Cleaning log](outputs/logs/cleaning_log.md) and [model summary](outputs/logs/models_summary.md) |
+
+The estimates use official household survey weights. Confidence intervals account for the survey's clustered and stratified design. The two-part model uses logistic regression for the chance of buying and a Gamma regression for spending among buyers. Purchase spending includes new and second-hand purchases. Repair spending is reported separately.
+
+## Reproduce the dashboard or the full analysis
+
+From the repository root, install the Python dependencies and rebuild the dashboard using the included aggregate tables.
+
+```sh
+python -m pip install numpy pandas matplotlib
+python code/07_dashboard.py --build
+```
+
+To rebuild the results from scratch, sign in to the [official MoSPI survey catalogue](https://microdata.gov.in/NADA/index.php/catalog/224/get-microdata) and download the files for levels 01, 02, 03, 11, 13, 14 and 15. Keep the original files or the survey ZIP in `data/raw/`, then run `python code/run_all.py`. The script generates the cleaned household dataset, analysis tables, figures and dashboard. The official raw files and the derived household-level dataset are kept outside this repository.
+
+**Project team** · Rajath V Shanbhogue and Siddhanth K Jain, with faculty guidance from Prof. Nandini B.

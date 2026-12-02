@@ -1,0 +1,118 @@
+variable,description,source
+hh_id,"Household identifier built from FSU serial no., second-stage stratum and sample household no.",L01
+fsu,,
+b1q1pt11,,
+b1q1pt12,,
+state,,
+state_name,,
+sector,,
+sector_name,,
+urban,,
+stratum,,
+sub_stratum,,
+special_stratum,1 = special stratum of uninhabited villages (stratum 99); excluded from State/UT estimates,L01 stratum
+district,,
+panel,,
+sub_sample,,
+strata_id,Variance stratum: State x sector x stratum x sub-stratum,L01
+psu_id,Primary sampling unit: first-stage unit (village / urban block),L01 fsu
+w,Household multiplier (official final weight),L01 mult
+w_person,Person weight = multiplier x FDQ household size (used for MPCE averages),derived
+P1,Household size when FDQ was canvassed,L15 section A2 (else L03 b2q2pt1)
+P2,Household size when CSQ was canvassed,L15 section B2
+P3,Household size when DGQ was canvassed,L15 section C2
+E1,"Food expenditure, 30-day equivalent (Rs)",L14 section A1
+E2,"Consumables and services expenditure, 30-day equivalent (Rs)",L14 section B1
+E3,"Durables, clothing, footwear and bedding expenditure, 30-day equivalent (Rs)",L14 section C1
+E3_durable,"Durable-goods groups only (Section 14), 30-day equivalent (Rs)",L14 section C1
+mpce,Monthly per capita consumption expenditure = E1/P1 + E2/P2 + E3/P3 (Rs),Report 591 App. B 3.5
+durable_pc,"Durable-goods expenditure per capita, 30-day (Rs)",derived
+imputed_rent_pc,"Imputed rent of owner-occupied dwelling per capita, 30-day (Rs); recorded but excluded from official MPCE",L14 item 539
+basket_pc30,"Device-basket total expenditure per capita, 30-day equivalent (Rs)",derived
+mpce_adj,"MPCE excluding the device basket (Rs/month); consumption proxy, not income",derived
+ln_mpce_adj,Natural log of adjusted MPCE,derived
+valid_mpce,,
+quintile,National household-weighted quintile of adjusted MPCE (1 = poorest),derived
+quintile_sector,Sector-specific household-weighted quintile of adjusted MPCE,derived
+F,"First-hand purchase value of basket, last 365 days (Rs)",L13 col. 5
+S,"Second-hand purchase value of basket, last 365 days (Rs)",L13 col. 8
+R,"Repair and maintenance cost of basket, last 365 days (Rs)",L13 col. 6
+A,Acquisition spending = F + S (Rs),derived
+D,Total device spending = A + R (Rs),derived
+Drec,"Recorded total expenditure on basket items, col. 9 (Rs)",L13 col. 9
+N,Number of devices bought (first-hand + second-hand); counts are recorded for items 623 and 622 only (item 035 has no count),L13 cols. 3+7
+Y,1 if the household recorded any basket acquisition (A > 0),derived
+lnA,,
+any_new,,
+any_second,,
+any_repair,,
+hire_any,1 if any first-hand basket purchase was on hire purchase,L13 col. 4
+F_mobile,"First-hand purchase value of basket, last 365 days (Rs) - Mobile handsets (623)",L13 / derived
+S_mobile,"Second-hand purchase value of basket, last 365 days (Rs) - Mobile handsets (623)",L13 / derived
+R_mobile,"Repair and maintenance cost of basket, last 365 days (Rs) - Mobile handsets (623)",L13 / derived
+A_mobile,Acquisition spending = F + S (Rs) - Mobile handsets (623),L13 / derived
+D_mobile,Total device spending = A + R (Rs) - Mobile handsets (623),L13 / derived
+Drec_mobile,"Recorded total expenditure on basket items, col. 9 (Rs) - Mobile handsets (623)",L13 / derived
+Y_mobile,1 if the household recorded any basket acquisition (A > 0) - Mobile handsets (623),L13 / derived
+N_mobile,Number of devices bought (first-hand + second-hand); counts are recorded for items 623 and 622 only (item 035 has no count) - Mobile handsets (623),L13 / derived
+Nnew_mobile,Nnew - Mobile handsets (623),L13 / derived
+Nsec_mobile,Nsec - Mobile handsets (623),L13 / derived
+hire_mobile,hire - Mobile handsets (623),L13 / derived
+F_computer,"First-hand purchase value of basket, last 365 days (Rs) - PC/laptop/tablet/peripherals incl. software (622)",L13 / derived
+S_computer,"Second-hand purchase value of basket, last 365 days (Rs) - PC/laptop/tablet/peripherals incl. software (622)",L13 / derived
+R_computer,"Repair and maintenance cost of basket, last 365 days (Rs) - PC/laptop/tablet/peripherals incl. software (622)",L13 / derived
+A_computer,Acquisition spending = F + S (Rs) - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+D_computer,Total device spending = A + R (Rs) - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+Drec_computer,"Recorded total expenditure on basket items, col. 9 (Rs) - PC/laptop/tablet/peripherals incl. software (622)",L13 / derived
+Y_computer,1 if the household recorded any basket acquisition (A > 0) - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+N_computer,Number of devices bought (first-hand + second-hand); counts are recorded for items 623 and 622 only (item 035 has no count) - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+Nnew_computer,Nnew - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+Nsec_computer,Nsec - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+hire_computer,hire - PC/laptop/tablet/peripherals incl. software (622),L13 / derived
+F_audio,"First-hand purchase value of basket, last 365 days (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+S_audio,"Second-hand purchase value of basket, last 365 days (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+R_audio,"Repair and maintenance cost of basket, last 365 days (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+A_audio,"Acquisition spending = F + S (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+D_audio,"Total device spending = A + R (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+Drec_audio,"Recorded total expenditure on basket items, col. 9 (Rs) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+Y_audio,"1 if the household recorded any basket acquisition (A > 0) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+N_audio,"Number of devices bought (first-hand + second-hand); counts are recorded for items 623 and 622 only (item 035 has no count) - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+Nnew_audio,"Nnew - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+Nsec_audio,"Nsec - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+hire_audio,"hire - Headphones, earphones, Bluetooth devices/speakers (035)",L13 / derived
+n_members,,
+n_children,,
+n_youth,,
+n_elderly,,
+n_internet,,
+any_internet,,
+share_internet,,
+head_age,,
+head_age_grp,,
+head_female,,
+head_edu_level,,
+head_edu_years,,
+head_edu_grp,,
+size_grp,,
+hh_type,,
+hh_type_grp,,
+social_group,,
+social_grp,,
+religion,,
+owns_land,,
+dwelling,,
+ration_card,,
+has_mobile,has - Mobile handsets (623),L13 / derived
+has_laptop,,
+has_tv,,
+free_laptop,,
+free_tablet,,
+free_mobile,free - Mobile handsets (623),L13 / derived
+free_device,,
+online_mobile,online - Mobile handsets (623),L13 / derived
+online_personal,,
+usual_exp_fdq,,
+usual_exp_csq,,
+usual_exp_dgq,,
+pg629_l13,,
+pg629_l14,,

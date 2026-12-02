@@ -1,0 +1,12 @@
+metric,value,description
+households,261746.0,Households surveyed (all three questionnaires)
+rural,155014.0,Rural households surveyed
+urban,106732.0,Urban households surveyed
+buyers,92443.0,Surveyed households that bought a device (last 365 days)
+zero_spenders_pct,65.41712672795857,Households that bought no device (weighted %)
+psus,14838.0,First-stage units (villages and urban blocks)
+strata,754.0,Variance strata (State x sector x stratum x sub-stratum)
+states,36.0,States and Union Territories
+est_households_mn,284.39841923,Households represented (million)
+est_persons_mn,1213.88646392,Persons represented (million)
+internet_share_over_1,1451.0,Households reporting more internet users than members aged 5+ (children under 5 recorded as users)

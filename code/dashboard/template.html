@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Spending Dashboard</title>
+<meta name="description" content="Household spending on mobile phones, computers and audio devices in India, from the HCES 2022-23 unit-level data: exploratory analysis, results and market brief.">
+<style>/*__STYLES__*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap head">
+    <div class="titles">
+      <p class="eyebrow">HCES 2022–23 · PoME Experiential Learning · RV College of Engineering</p>
+      <h1>Digital Device Spending in India</h1>
+      <p class="lede" id="lede">Who buys mobile phones, computers and audio devices, how much they spend, and what drives it.</p>
+    </div>
+    <div class="head-actions">
+      <button id="theme-toggle" class="btn" type="button" aria-pressed="false">Dark mode</button>
+      <button id="print-btn" class="btn" type="button">Print this tab</button>
+    </div>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" type="button" id="tab-overview" aria-controls="panel-overview">Overview</button>
+    <button role="tab" type="button" id="tab-eda" aria-controls="panel-eda">Explore the data</button>
+    <button role="tab" type="button" id="tab-who" aria-controls="panel-who">Who buys</button>
+    <button role="tab" type="button" id="tab-what" aria-controls="panel-what">What they buy</button>
+    <button role="tab" type="button" id="tab-states" aria-controls="panel-states">States</button>
+    <button role="tab" type="button" id="tab-model" aria-controls="panel-model">What drives spending</button>
+    <button role="tab" type="button" id="tab-brief" aria-controls="panel-brief">Market brief</button>
+    <button role="tab" type="button" id="tab-about" aria-controls="panel-about">About the data</button>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1"></section>
+  <section id="panel-eda" role="tabpanel" aria-labelledby="tab-eda" tabindex="-1" hidden></section>
+  <section id="panel-who" role="tabpanel" aria-labelledby="tab-who" tabindex="-1" hidden></section>
+  <section id="panel-what" role="tabpanel" aria-labelledby="tab-what" tabindex="-1" hidden></section>
+  <section id="panel-states" role="tabpanel" aria-labelledby="tab-states" tabindex="-1" hidden></section>
+  <section id="panel-model" role="tabpanel" aria-labelledby="tab-model" tabindex="-1" hidden></section>
+  <section id="panel-brief" role="tabpanel" aria-labelledby="tab-brief" tabindex="-1" hidden></section>
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1" hidden></section>
+</main>
+<footer class="wrap foot">
+  Source: Household Consumption Expenditure Survey 2022–23, unit-level data (MoSPI, catalogue 224). Survey-weighted estimates; spending refers to the 365 days before the interview. Page built on __BUILD_DATE__ by <code>code/07_dashboard.py</code> from the CSV files in <code>outputs/tables</code>.
+</footer>
+<div id="tooltip" class="tooltip" hidden></div>
+<script>/*__D3__*/</script>
+<script>/*__DATA__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

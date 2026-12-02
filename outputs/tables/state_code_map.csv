@@ -1,0 +1,37 @@
+state,state_name,hh_rural,hh_urban,fsu_rural,fsu_urban,count_distance,file_label
+1,Jammu & Kashmir,1761,1772,99,100,0,Jammu & Kashmir
+2,Himachal Pradesh,1406,1036,80,60,0,Himachal Pradesh
+3,Punjab,3076,2754,177,160,0,Punjab
+4,Chandigarh,360,360,20,20,0,Chandigarh(U.T.)
+5,Uttarakhand,1700,1073,98,60,0,Uttrakhand
+6,Haryana,2796,2472,156,139,0,Haryana
+7,Delhi,305,2931,20,200,0,Delhi
+8,Rajasthan,8724,4438,497,260,0,Rajasthan
+9,Uttar Pradesh,19612,10627,1097,598,2,Uttar Prdesh
+10,Bihar,13620,3564,760,199,19,Bihar
+11,Sikkim,1411,720,80,40,0,Sikkim
+12,Arunachal Pradesh,2581,1440,158,80,0,Arunachal Pradesh
+13,Nagaland,1996,1079,111,60,0,Nagaland
+14,Manipur,2572,2261,143,126,0,Manipur
+15,Mizoram,1439,2157,80,120,0,Mizoram
+16,Tripura,3222,1800,179,100,0,Tripura
+17,Meghalaya,2132,1079,120,60,0,Meghalaya
+18,Assam,6045,2517,338,140,0,Assam
+19,West Bengal,10715,7421,599,419,0,West Bengal
+20,Jharkhand,3927,2458,219,140,0,Jharkhand
+21,Odisha,6732,2453,379,140,0,Odisha
+22,Chhattisgarh,2867,2141,160,120,0,Chattisgarh
+23,Madhya Pradesh,8553,5644,480,320,3,Madhya Pradesh
+24,Gujarat,5726,5560,320,317,0,Gujarat
+25,Dadra & Nagar Haveli and Daman & Diu,350,324,20,20,0,Dadra & Nagar Haveli and Daman & Diu
+27,Maharashtra,11596,11163,655,653,0,Maharashtra
+28,Andhra Pradesh,6258,4025,358,235,14,Andhra Pradesh
+29,Karnataka,6688,5701,378,339,0,Karnataka
+30,Goa,360,323,20,18,0,Goa
+31,Lakshadweep,252,355,14,20,0,Lakshadweep (U.T.)
+32,Kerala,3870,3507,217,199,0,Kerala
+33,Tamil Nadu,7447,6917,416,393,0,Tamilnadu
+34,Puducherry,359,711,20,40,0,Puducherry (U.T.)
+35,Andaman & Nicobar Islands,644,356,37,20,0,A and N Islands (U.T.)
+36,Telangana,3553,3233,198,180,0,Telangana
+37,Ladakh,359,360,20,20,0,Ladakh (U.T.)

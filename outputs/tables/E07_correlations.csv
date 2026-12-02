@@ -1,0 +1,122 @@
+var_x,label_x,var_y,label_y,i,j,r,n
+ln_mpce_adj,Spending per person (log),ln_mpce_adj,Spending per person (log),0,0,1.0,261746
+ln_mpce_adj,Spending per person (log),P1,Household size,0,1,-0.42783350033367096,261746
+ln_mpce_adj,Spending per person (log),n_children,Children under 15,0,2,-0.3608036781096047,261746
+ln_mpce_adj,Spending per person (log),n_youth,Members aged 15-29,0,3,-0.20914579552983945,261746
+ln_mpce_adj,Spending per person (log),n_elderly,Members aged 60+,0,4,-0.062393651260413636,261746
+ln_mpce_adj,Spending per person (log),n_internet,Internet users,0,5,0.09653841672658028,261746
+ln_mpce_adj,Spending per person (log),edu_rank,Education of head,0,6,0.43552592369213533,261746
+ln_mpce_adj,Spending per person (log),head_age,Age of head,0,7,-0.061656003709239696,261746
+ln_mpce_adj,Spending per person (log),urban,Urban household,0,8,0.4355092577416517,261746
+ln_mpce_adj,Spending per person (log),Y,Bought a device,0,9,0.15009098862258996,261746
+ln_mpce_adj,Spending per person (log),ln1p_A,Device spending (log),0,10,0.19133384969111059,261746
+P1,Household size,ln_mpce_adj,Spending per person (log),1,0,-0.42783350033367096,261746
+P1,Household size,P1,Household size,1,1,1.0000000000000002,261746
+P1,Household size,n_children,Children under 15,1,2,0.665264072559798,261746
+P1,Household size,n_youth,Members aged 15-29,1,3,0.5083894295953536,261746
+P1,Household size,n_elderly,Members aged 60+,1,4,0.18137089057882333,261746
+P1,Household size,n_internet,Internet users,1,5,0.4810473295861826,261746
+P1,Household size,edu_rank,Education of head,1,6,-0.12577716073315612,261746
+P1,Household size,head_age,Age of head,1,7,0.1609533322135194,261746
+P1,Household size,urban,Urban household,1,8,-0.13512561151651853,261746
+P1,Household size,Y,Bought a device,1,9,0.13304896018995443,261746
+P1,Household size,ln1p_A,Device spending (log),1,10,0.13358303423775783,261746
+n_children,Children under 15,ln_mpce_adj,Spending per person (log),2,0,-0.3608036781096047,261746
+n_children,Children under 15,P1,Household size,2,1,0.665264072559798,261746
+n_children,Children under 15,n_children,Children under 15,2,2,1.0000000000000002,261746
+n_children,Children under 15,n_youth,Members aged 15-29,2,3,-0.04377847161681317,261746
+n_children,Children under 15,n_elderly,Members aged 60+,2,4,-0.053979812434825525,261746
+n_children,Children under 15,n_internet,Internet users,2,5,0.1375634719537091,261746
+n_children,Children under 15,edu_rank,Education of head,2,6,-0.09487027383073396,261746
+n_children,Children under 15,head_age,Age of head,2,7,-0.1761486690091688,261746
+n_children,Children under 15,urban,Urban household,2,8,-0.13440724968323534,261746
+n_children,Children under 15,Y,Bought a device,2,9,0.01668830780163577,261746
+n_children,Children under 15,ln1p_A,Device spending (log),2,10,0.011941625850238613,261746
+n_youth,Members aged 15-29,ln_mpce_adj,Spending per person (log),3,0,-0.20914579552983945,261746
+n_youth,Members aged 15-29,P1,Household size,3,1,0.5083894295953536,261746
+n_youth,Members aged 15-29,n_children,Children under 15,3,2,-0.04377847161681318,261746
+n_youth,Members aged 15-29,n_youth,Members aged 15-29,3,3,0.9999999999999999,261746
+n_youth,Members aged 15-29,n_elderly,Members aged 60+,3,4,-0.11706480917953667,261746
+n_youth,Members aged 15-29,n_internet,Internet users,3,5,0.3717569547732427,261746
+n_youth,Members aged 15-29,edu_rank,Education of head,3,6,-0.07826855289433647,261746
+n_youth,Members aged 15-29,head_age,Age of head,3,7,-0.03137197305421072,261746
+n_youth,Members aged 15-29,urban,Urban household,3,8,-0.07258578876813615,261746
+n_youth,Members aged 15-29,Y,Bought a device,3,9,0.16351141249009718,261746
+n_youth,Members aged 15-29,ln1p_A,Device spending (log),3,10,0.1580902447646154,261746
+n_elderly,Members aged 60+,ln_mpce_adj,Spending per person (log),4,0,-0.062393651260413636,261746
+n_elderly,Members aged 60+,P1,Household size,4,1,0.18137089057882336,261746
+n_elderly,Members aged 60+,n_children,Children under 15,4,2,-0.05397981243482551,261746
+n_elderly,Members aged 60+,n_youth,Members aged 15-29,4,3,-0.11706480917953667,261746
+n_elderly,Members aged 60+,n_elderly,Members aged 60+,4,4,1.0,261746
+n_elderly,Members aged 60+,n_internet,Internet users,4,5,0.030256270620013744,261746
+n_elderly,Members aged 60+,edu_rank,Education of head,4,6,-0.07806291287185047,261746
+n_elderly,Members aged 60+,head_age,Age of head,4,7,0.63444057649003,261746
+n_elderly,Members aged 60+,urban,Urban household,4,8,-0.027281342210844422,261746
+n_elderly,Members aged 60+,Y,Bought a device,4,9,-0.04360363385261329,261746
+n_elderly,Members aged 60+,ln1p_A,Device spending (log),4,10,-0.031950208524929205,261746
+n_internet,Internet users,ln_mpce_adj,Spending per person (log),5,0,0.09653841672658028,261746
+n_internet,Internet users,P1,Household size,5,1,0.4810473295861826,261746
+n_internet,Internet users,n_children,Children under 15,5,2,0.1375634719537091,261746
+n_internet,Internet users,n_youth,Members aged 15-29,5,3,0.3717569547732427,261746
+n_internet,Internet users,n_elderly,Members aged 60+,5,4,0.030256270620013757,261746
+n_internet,Internet users,n_internet,Internet users,5,5,1.0000000000000002,261746
+n_internet,Internet users,edu_rank,Education of head,5,6,0.26843326310716603,261746
+n_internet,Internet users,head_age,Age of head,5,7,0.08528845925003498,261746
+n_internet,Internet users,urban,Urban household,5,8,0.17774371291840252,261746
+n_internet,Internet users,Y,Bought a device,5,9,0.22936497013648224,261746
+n_internet,Internet users,ln1p_A,Device spending (log),5,10,0.24383483792579355,261746
+edu_rank,Education of head,ln_mpce_adj,Spending per person (log),6,0,0.43552592369213533,261746
+edu_rank,Education of head,P1,Household size,6,1,-0.12577716073315612,261746
+edu_rank,Education of head,n_children,Children under 15,6,2,-0.09487027383073396,261746
+edu_rank,Education of head,n_youth,Members aged 15-29,6,3,-0.07826855289433646,261746
+edu_rank,Education of head,n_elderly,Members aged 60+,6,4,-0.07806291287185047,261746
+edu_rank,Education of head,n_internet,Internet users,6,5,0.268433263107166,261746
+edu_rank,Education of head,edu_rank,Education of head,6,6,1.0,261746
+edu_rank,Education of head,head_age,Age of head,6,7,-0.2099440690323045,261746
+edu_rank,Education of head,urban,Urban household,6,8,0.3412285966028831,261746
+edu_rank,Education of head,Y,Bought a device,6,9,0.11400065939526999,261746
+edu_rank,Education of head,ln1p_A,Device spending (log),6,10,0.13586751834953378,261746
+head_age,Age of head,ln_mpce_adj,Spending per person (log),7,0,-0.061656003709239696,261746
+head_age,Age of head,P1,Household size,7,1,0.1609533322135194,261746
+head_age,Age of head,n_children,Children under 15,7,2,-0.1761486690091688,261746
+head_age,Age of head,n_youth,Members aged 15-29,7,3,-0.031371973054210724,261746
+head_age,Age of head,n_elderly,Members aged 60+,7,4,0.63444057649003,261746
+head_age,Age of head,n_internet,Internet users,7,5,0.08528845925003499,261746
+head_age,Age of head,edu_rank,Education of head,7,6,-0.2099440690323045,261746
+head_age,Age of head,head_age,Age of head,7,7,1.0,261746
+head_age,Age of head,urban,Urban household,7,8,-0.028401533444878613,261746
+head_age,Age of head,Y,Bought a device,7,9,-0.039229394717715235,261746
+head_age,Age of head,ln1p_A,Device spending (log),7,10,-0.02808174970511333,261746
+urban,Urban household,ln_mpce_adj,Spending per person (log),8,0,0.4355092577416517,261746
+urban,Urban household,P1,Household size,8,1,-0.13512561151651853,261746
+urban,Urban household,n_children,Children under 15,8,2,-0.1344072496832353,261746
+urban,Urban household,n_youth,Members aged 15-29,8,3,-0.07258578876813618,261746
+urban,Urban household,n_elderly,Members aged 60+,8,4,-0.027281342210844432,261746
+urban,Urban household,n_internet,Internet users,8,5,0.17774371291840252,261746
+urban,Urban household,edu_rank,Education of head,8,6,0.3412285966028831,261746
+urban,Urban household,head_age,Age of head,8,7,-0.028401533444878613,261746
+urban,Urban household,urban,Urban household,8,8,1.0,261746
+urban,Urban household,Y,Bought a device,8,9,0.08119889372837484,261746
+urban,Urban household,ln1p_A,Device spending (log),8,10,0.09641464803134502,261746
+Y,Bought a device,ln_mpce_adj,Spending per person (log),9,0,0.15009098862258996,261746
+Y,Bought a device,P1,Household size,9,1,0.13304896018995443,261746
+Y,Bought a device,n_children,Children under 15,9,2,0.016688307801635768,261746
+Y,Bought a device,n_youth,Members aged 15-29,9,3,0.16351141249009718,261746
+Y,Bought a device,n_elderly,Members aged 60+,9,4,-0.04360363385261329,261746
+Y,Bought a device,n_internet,Internet users,9,5,0.2293649701364822,261746
+Y,Bought a device,edu_rank,Education of head,9,6,0.11400065939527002,261746
+Y,Bought a device,head_age,Age of head,9,7,-0.03922939471771525,261746
+Y,Bought a device,urban,Urban household,9,8,0.08119889372837485,261746
+Y,Bought a device,Y,Bought a device,9,9,1.0000000000000002,261746
+Y,Bought a device,ln1p_A,Device spending (log),9,10,0.9510740062813128,261746
+ln1p_A,Device spending (log),ln_mpce_adj,Spending per person (log),10,0,0.19133384969111056,261746
+ln1p_A,Device spending (log),P1,Household size,10,1,0.13358303423775783,261746
+ln1p_A,Device spending (log),n_children,Children under 15,10,2,0.01194162585023862,261746
+ln1p_A,Device spending (log),n_youth,Members aged 15-29,10,3,0.1580902447646154,261746
+ln1p_A,Device spending (log),n_elderly,Members aged 60+,10,4,-0.031950208524929205,261746
+ln1p_A,Device spending (log),n_internet,Internet users,10,5,0.24383483792579355,261746
+ln1p_A,Device spending (log),edu_rank,Education of head,10,6,0.1358675183495338,261746
+ln1p_A,Device spending (log),head_age,Age of head,10,7,-0.028081749705113318,261746
+ln1p_A,Device spending (log),urban,Urban household,10,8,0.09641464803134496,261746
+ln1p_A,Device spending (log),Y,Bought a device,10,9,0.9510740062813128,261746
+ln1p_A,Device spending (log),ln1p_A,Device spending (log),10,10,1.0000000000000002,261746

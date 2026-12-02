@@ -1,0 +1,17 @@
+variable,description,used_in,n_missing,pct_missing,note
+mpce_adj,"Monthly spending per person, devices excluded (adjusted MPCE)",All analyses,0,0.0,
+A,Spending on buying devices (new and second-hand),All analyses,0,0.0,
+R,Spending on device repairs,Descriptive analysis,0,0.0,
+w,Survey weight (multiplier),All analyses,0,0.0,
+state_name,State/UT,All analyses,0,0.0,
+P1,Household size,Models,0,0.0,
+head_age_grp,Age group of household head,Models,0,0.0,
+head_female,Sex of household head,Models,0,0.0,
+head_edu_grp,Education level of household head,Models,0,0.0,
+hh_type_grp,Household type (main source of income),Models,0,0.0,
+social_grp,Social group,Models,1236,0.47221351997738265,Not reported; these households are left out of the models only.
+n_internet,Members who use the internet,Extended model,0,0.0,
+n_youth,Members aged 15-29,Extended model,0,0.0,
+has_mobile,Owns a mobile handset,Descriptive analysis,0,0.0,
+has_laptop,Owns a laptop or PC,Descriptive analysis,0,0.0,
+head_edu_years,Years of schooling of household head,Not used,69536,26.566213046235664,"61,596 of these heads are not literate (no years of schooling); the grouped education level, which is complete, is used instead."

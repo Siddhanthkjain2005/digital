@@ -200,7 +200,7 @@
       ['Purchase participation', 'participation', 'auc'], ['Purchase participation', 'participation', 'brier']
     ];
     const rows = measures.flatMap(([label, target, metric]) => {
-      const scores = (testScores || fresh).filter(r => r.model !== 'tweedie' && r.target === target && r.metric === metric);
+      const scores = (testScores || fresh).filter(r => r.target === target && r.metric === metric && number(r.value) !== null);
       if (!scores.length) return [];
       const reference = scores.find(r => r.model === chosen);
       const best = Math.min(...scores.map(r => metricLoss(metric, r.value)));
@@ -230,7 +230,7 @@
   function scoreTable(title, target, keys, value) {
     if (testScores) value = (model, target, metric) =>
       testScores.find(row => row.model === model && row.target === target && row.metric === metric)?.value;
-    const candidates = Object.keys(models).filter(key => key !== 'tweedie');
+    const candidates = Object.keys(models);
     const leaders = keys.map(metric => {
       const values = candidates.map(key => number(value(key, target, metric)));
       const known = values.filter(v => v !== null);
@@ -315,7 +315,9 @@
       });
       rationale.append(link);
     }
-    panel.lastChild.append(rationale, ...(useFresh ? [expandedLeaders()] : []), grid);
+    const scoresDetail = node('details', null, {class: 'extra-analysis'});
+    scoresDetail.append(node('summary', 'Inspect all model scores and metric definitions'), grid);
+    panel.lastChild.append(rationale, ...(useFresh ? [expandedLeaders()] : []), scoresDetail);
     if (useFresh && split.length) {
       const provenance = card('Held-out fold coverage');
       provenance.append(table('Training and held-out units', ['Fold', 'Training households', 'Held-out households',
@@ -330,7 +332,7 @@
           Object.entries(models).map(([key, model]) => [key === chosen ? selectedLabel : model.name,
             ...foldIds.map(id => scoreFormat(results.find(r => r.model === key && r.fold === id)?.value, metric))]), 0));
       }
-      panel.lastChild.append(provenance);
+      scoresDetail.append(provenance);
     }
   }
 
@@ -583,10 +585,9 @@
       ['research', 'Published research', research]
     ];
     panel.classList.add('digital-comparison');
-    const heading = node('div', null, { class: 'digital-intro' });
-    heading.append(text('h2', 'Model comparison'),
-      text('p', 'Compare held-out errors, inspect the fitted models and see how the results relate to published research.'));
-    panel.append(heading, text('p', 'Selected model · Survey-weighted Logit + Gamma', 'dc-selection dc-pinned'));
+    window.dashboardFindings.render(panel, 'compare');
+    panel.append(text('p', testScores ? 'Simulation preview · tables marked as simulated use example values. The page finding above uses the survey holdout.' :
+      'Scenario model · Logit + Gamma', 'dc-selection dc-pinned'));
     const tabs = node('div', null, { class: 'dc-tabs', role: 'tablist', 'aria-label': 'Model comparison views' });
     const states = sections.map(([key, label, build]) => {
       const tab = node('button', label, { type: 'button', role: 'tab', id: 'dc-tab-' + key, 'aria-controls': 'dc-panel-' + key });

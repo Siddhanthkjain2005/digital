@@ -208,3 +208,29 @@ footer.foot { color: var(--ink-2); font-size: 12.5px; padding-bottom: 32px; bord
   body { background: #fff; }
   .card, .tile, .digital-card, .dc-card { break-inside: avoid; box-shadow: none; }
 }
+
+/* A consistent opening and an optional research comparison for each dashboard page. */
+.page-finding { max-width: 100%; margin: 0 0 20px; padding: 5px 0 16px; border-bottom: 1px solid var(--border); }
+.page-finding h2 { color: var(--ink); font-size: clamp(23px, 2.5vw, 32px); line-height: 1.14; letter-spacing: -.04em; margin: 0 0 7px; max-width: 920px; }
+.page-finding > p { max-width: 850px; margin: 0 0 10px; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.finding-comparison > summary, .extra-analysis > summary, .method-group > summary, .profile-options > summary {
+  width: fit-content; cursor: pointer; color: var(--s1); font-size: 14px; font-weight: 650; padding: 4px 0;
+}
+.finding-comparison > summary:focus-visible, .extra-analysis > summary:focus-visible, .profile-options > summary:focus-visible,
+.method-group > summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 3px; }
+.finding-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 15px 18px; margin: 8px 0 0; }
+.finding-pair h3 { margin: 0 0 5px; color: var(--ink); font-size: 15px; }
+.finding-pair p { color: var(--ink-2); margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+.finding-pair a { color: var(--s1); font-size: 13px; font-weight: 600; text-underline-offset: 3px; }
+.extra-analysis, .profile-options { grid-column: 1/-1; min-width: 0; }
+.extra-analysis > .grid, .profile-options > .digital-form { padding-top: 10px; }
+.method-group { border-bottom: 1px solid var(--border); padding: 6px 0; }
+.method-group[open] { padding-bottom: 12px; }
+.sector-context { border-left: 3px solid var(--s3); color: var(--ink-2); padding: 6px 12px; font-size: 14px; }
+html[data-dashboard-section]:not([data-dashboard-section="overview"]) header.site .lede { display: none; }
+html[data-dashboard-section]:not([data-dashboard-section="overview"]) header.site h1 { font-size: clamp(23px, 2.2vw, 29px); }
+@media(max-width:700px) {
+  .finding-pair { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  .page-finding > p { font-size: 15px; }
+  .page-finding { margin-bottom: 15px; padding-bottom: 12px; }
+}

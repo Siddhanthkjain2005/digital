@@ -370,12 +370,14 @@ def build_page():
     sources = C.PHASE2 / "data" / "sources"
     with (sources / "india_brand_shipments_2023.csv").open() as stream:
         brand_rows = list(csv.DictReader(stream))
+    retrieval_file = C.OUT / "rag-comparison" / "brand_graph_benchmark.csv"
+    brand_retrieval = records(pd.read_csv(retrieval_file))
     scoring_file = C.TABLES / "dashboard_scoring.json"
     data = {"meta": {"built": date.today().isoformat(), "source": "HCES 2022-23 unit-level data (MoSPI, catalogue 224)",
                      "tables": table_files},
             "tables": {n: records(pd.read_csv(C.TABLES / f"{n}.csv")) for n in table_files},
             "concentration": concentration_curves(),
-            "brandMarket": {"observations": brand_rows, "sources": json.loads((sources / "india_brand_sources.json").read_text())},
+            "brandMarket": {"observations": brand_rows, "retrieval": brand_retrieval, "sources": json.loads((sources / "india_brand_sources.json").read_text())},
             "geography": json.loads((SRC / "market_geography.json").read_text(encoding="utf-8")),
             "research": json.loads((SRC / "research.json").read_text(encoding="utf-8")),
             "comparisonTestScores": json.loads((SRC / "comparison_test_scores.json").read_text(encoding="utf-8")),
@@ -388,6 +390,7 @@ def build_page():
                                          for f in ("theme.css", "styles.css", "lab.css", "comparison.css")),
              "/*__D3__*/": (SRC / "vendor" / "d3.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"),
              "/*__DATA__*/": f"window.DASHBOARD_DATA = {blob};",
+             "/*__FINDINGS__*/": (SRC / "page-findings.js").read_text(encoding="utf-8"),
              "/*__EVIDENCE__*/": (SRC / "research-context.js").read_text(encoding="utf-8"),
              "/*__APP__*/": (SRC / "app.js").read_text(encoding="utf-8"),
              "/*__COMPARISON__*/": (SRC / "comparison.js").read_text(encoding="utf-8"),

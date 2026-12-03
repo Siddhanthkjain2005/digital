@@ -53,9 +53,9 @@
     return node(tag, { text: value, ...(className ? { class: className } : {}) });
   }
 
-  function intro(panel, title, description) {
+  function intro(panel, key) {
     panel.classList.add('digital-lab');
-    panel.append(node('div', { class: 'digital-intro' }, text('h2', title), text('p', description)));
+    window.dashboardFindings.render(panel, key);
   }
 
   function section(title, description) {
@@ -217,7 +217,7 @@
   }
 
   function buildScenario(panel) {
-    intro(panel, 'Household scenario', 'Enter the survey covariates to see what the fitted two-part model implies for a comparable household.');
+    intro(panel, 'scenario');
     const editor = section('Household profile', 'Adjusted consumption is monthly household spending per person, after removing the device-acquisition amount. Fields use the original survey groupings.');
     const form = node('form', { class: 'digital-form' });
     const extended = node('div', { class: 'digital-form' });
@@ -239,7 +239,14 @@
       else if (id === 'state') add(id, label, tables.T05_states.map(r => r.group));
       else add(id, label, [categoryRefs[id], ...Object.keys(coefficients.Core[0]).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length))]);
     }
-    form.append(extended);
+    const advanced = node('details', { class: 'profile-options' });
+    const extraFields = node('div', { class: 'digital-form' });
+    for (const [key, field] of Object.entries(fields)) {
+      if (!['mpce', 'size', 'sector', 'state', 'internet', 'youth'].includes(key)) extraFields.append(field.closest('label'));
+    }
+    extraFields.append(extended);
+    advanced.append(text('summary', 'More household characteristics and model choices'), extraFields);
+    form.append(advanced);
     editor.append(form);
     const scoreNote = text('p', '', 'digital-callout');
     const support = node('p', { class: 'digital-note', role: 'status' });
@@ -254,7 +261,8 @@
     form.addEventListener('input', update);
 
     const score = section('12-month acquisition scenario', 'The basket includes new and second-hand handset, computer/tablet and personal audio purchases.');
-    score.append(scoreNote, summary, support, scenarios);
+    const observed = text('p', '', 'sector-context');
+    score.append(summary, observed, scoreNote, support, scenarios);
     const explanation = section('Why the estimate changes', 'Exact single-reference Shapley decomposition. Each row averages that feature’s contribution over all orders of switching from the reference household to your profile.');
     const explainMeasure = input('Explain', keys.map(([key, label]) => [key, label]), 'ea');
     const explanationNote = text('p', '', 'digital-note');
@@ -325,6 +333,7 @@
       }
       selected = Object.fromEntries(Object.entries(fields).map(([k, field]) => [k, field.type === 'number' ? Number(field.value) : field.value]));
       if (model === 'Core') { selected.youth = 0; selected.internet = 0; }
+      observed.textContent = window.dashboardFindings.sectorReference(selected.sector, 'ea');
       const prediction = predict(selected);
       const base = predict({ ...reference, model });
       const curveSupport = selected.mpce < minCurve || selected.mpce > maxCurve;
@@ -358,7 +367,7 @@
   }
 
   function buildSurface(panel) {
-    intro(panel, '3D model response', 'Rotate the response surface to see how adjusted consumption and household size interact across the two model stages.');
+    intro(panel, 'surface');
     const card = section('Household response surface');
     const toolbar = node('div', { class: 'digital-form digital-surface-controls' });
     const measure = input('Outcome axis', keys.map(([id, label]) => [id, label]), 'ea');
@@ -376,7 +385,8 @@
     toolbar.append(...[measure, source, rotation, tilt, probeMpce, probeSize].map(f => f.label),
       button('Reset view', () => { rotation.control.value = -38; tilt.control.value = 29; render(); }));
     toolbar.addEventListener('input', render);
-    card.append(toolbar, svg.node(), caption, details);
+    const observed = text('p', '', 'sector-context');
+    card.append(toolbar, svg.node(), caption, details, observed);
     panel.append(card);
     let drag = null;
     let lastProfile = null;
@@ -411,6 +421,7 @@
     function render() {
       const profile = source.control.value === 'selected' ? selected : reference;
       const outcome = measure.control.value;
+      observed.textContent = window.dashboardFindings.sectorReference(profile.sector, outcome);
       const [ , title, fmt] = keys.find(([id]) => id === outcome);
       const nx = 18, ny = 8;
       const minSize = Math.max(1, profile.youth);

@@ -33,7 +33,7 @@
   const asRate = n => pct(n / 100);
 
   window.buildDigitalMarket = function (panel) {
-    intro(panel, 'Samsung India market planner', 'Choose a state, test a retail or service expansion, and compare device categories using the household survey.');
+    intro(panel, 'market');
     const assumptions = section('Plan assumptions', aboutSource);
     const fields = node('div', { class: 'digital-form' });
     const reach = input('Households within distribution reach (%)', null, 20, { type: 'number', min: 0, max: 100, step: 'any', required: '' });

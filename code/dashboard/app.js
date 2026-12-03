@@ -191,6 +191,17 @@
     return s;
   }
 
+  function foldCards(parent, label, children) {
+    if (!children.length) return;
+    const extra = h('details', { class: 'extra-analysis' });
+    const grid = h('div', { class: 'grid' }, ...children);
+    extra.append(h('summary', { text: label }), grid);
+    parent.append(extra);
+    extra.addEventListener('toggle', () => {
+      if (extra.open) renderPanel(current);
+    });
+  }
+
   // ======================================================================= chart primitives
   function frame(box, width, height, m, label) {
     const svg = d3.select(box).append('svg')
@@ -748,6 +759,7 @@
 
   // ======================================================================= Overview
   function buildOverview(panel) {
+    window.dashboardFindings.render(panel, 'overview');
     const P = palette();
     const entries = [];
     document.getElementById('lede').textContent =
@@ -786,15 +798,12 @@
     }));
     const st = STATES.slice().sort((a, b) => a.participation_pct - b.participation_pct);
     const f = card(grid, { title: 'Key findings', wide: true });
-    const totals = T.T15_spending_gap.find(row => row.pair === 'sector' && row.category === 'basket');
     const own = OWN['All India'];
     f.body.append(h('ul', { class: 'findings' },
-      h('li', {}, `Urban households spent ${rs(totals.gap)} more per year on device purchases than rural households. Differences in spending per buyer accounted for ${pct(100 * totals.outlay / totals.gap, 0)} of that gap. `,
-        h('a', { href: document.querySelector('[data-page="gaps"]').href, text: 'Inspect the spending gap' })),
       h('li', { text: `Most purchases are small: ${pct(CATS.audio['All India'].participation_pct)} of households bought earphones or speakers, ${pct(CATS.mobile['All India'].participation_pct)} bought a phone and only ${pct(CATS.computer['All India'].participation_pct, 2)} bought a computer.` }),
-      h('li', { text: `Device spending rises faster than income: when a household's total spending rises by 10%, its device spending rises by about ${nf(elast.est * 10, 0)}% (elasticity ${nf(elast.est, 2)}). For computers the response is the strongest (${nf(CATM['computer (all households)'].elast_overall, 2)}).` }),
+      h('li', { text: `Higher consumption is associated with higher device spending. A 10% difference in consumption corresponds to about ${nf(elast.est * 10, 0)}% higher expected spending (elasticity ${nf(elast.est, 2)}). For computers the response is the strongest (${nf(CATM['computer (all households)'].elast_overall, 2)}).` }),
       h('li', { text: `Town and city households buy more often (${pct(G.Urban.participation_pct)} against ${pct(G.Rural.participation_pct)} in villages), but households with the same spending and family profile buy at about the same rate in both.` }),
-      h('li', { text: `States differ widely: from ${pct(st[0].participation_pct)} of households buying in ${st[0].group} to ${pct(st[st.length - 1].participation_pct)} in ${st[st.length - 1].group}, and the differences remain after allowing for income.` }),
+      h('li', { text: `States differ widely: from ${pct(st[0].participation_pct)} of households buying in ${st[0].group} to ${pct(st[st.length - 1].participation_pct)} in ${st[st.length - 1].group}, and the differences remain after allowing for household consumption.` }),
       h('li', { text: `Repairs matter most to poorer households: they take ${pct(G['Q1 (poorest)'].share_repair_pct, 0)} of the poorest fifth's device spending, against ${pct(G['Q5 (richest)'].share_repair_pct, 0)} for the richest. Buying second-hand is rare (${pct(nat.second_hand_incidence_pct)} of households).` }),
       h('li', { text: `Phones are nearly universal, computers are not: ${pct(own.owns_mobile_pct, 0)} of households own a mobile phone, but only ${pct(own.owns_laptop_pc_pct, 0)} own a laptop or desktop computer.` })));
     return entries;
@@ -804,7 +813,7 @@
   function buildEDA(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'Explore the data', 'Before any modelling we looked at the raw patterns: who is in the sample, how spending is spread, what is missing, and which household traits move together. Percentages and averages use the survey weights unless marked "sample".');
+    window.dashboardFindings.render(panel, 'eda');
     const tiles = h('div', { class: 'tiles' });
     panel.append(tiles);
     tile(tiles, 'Households surveyed (sample)', nf(SAMPLE.households.value), `${nf(SAMPLE.rural.value)} in villages, ${nf(SAMPLE.urban.value)} in towns and cities`);
@@ -816,11 +825,6 @@
     const grid = h('div', { class: 'grid' });
     panel.append(grid);
 
-    const shipments = DATA.brandMarket.observations;
-    const shareCount = shipments.filter(row => row.shipment_share_pct !== '').length;
-    const evidence = card(grid, { title: 'Coverage of the external brand data', wide: true });
-    evidence.body.append(h('p', { text: `The Q1 and Q2 2023 shipment data cover ${new Set(shipments.map(row => row.hces_category)).size} device markets in India. Of ${shipments.length} market observations, ${shareCount} report a shipment share and ${shipments.length - shareCount} report only a rank. Each observation is counted once, including published “Others” rows.` }),
-      h('a', { href: document.querySelector('[data-page="brands"]').href, text: 'Compare vendors and inspect their sources' }));
     const cut = T.E05_quintile_cutoffs;
     entries.push(chartCard(grid, {
       title: 'How much do households spend each month?', subtitle: '% of households by monthly spending per person (devices excluded)',
@@ -857,6 +861,7 @@
     dq.body.append(h('p', { class: 'note', text: `Data check: ${nf(SAMPLE.internet_share_over_1.value)} households (${pct(SAMPLE.internet_share_over_1.value / SAMPLE.households.value * 100, 2)}) list more internet users than members aged 5 and over, so a few young children were recorded as users. This affects only the extended model.` }));
 
     // ---- spending among buyers, scoped by the device filter
+    foldCards(grid, 'Inspect validation, missing values and correlations', Array.from(grid.children).slice(1));
     const s2 = section(panel, 'Spending among buying households', 'Only households that bought something in the year. Choose a device type.');
     let cat = 'all';
     const filt = h('div', { class: 'filters' });
@@ -887,7 +892,7 @@
   function buildWho(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'Who buys devices?', 'How buying and spending change across types of households. Bars are survey-weighted estimates; the thin lines are 95% confidence intervals.');
+    window.dashboardFindings.render(panel, 'who');
     const top = h('div', { class: 'grid' });
     panel.append(top);
     entries.push(chartCard(top, { title: 'The village–town gap shrinks at the same spending level', subtitle: 'Difference in % of households buying: towns and cities minus villages', wide: true, note: 'Lines are 95% confidence intervals. A line that crosses zero means no clear difference.' }, (box, w) => {
@@ -938,7 +943,7 @@
   function buildWhat(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'What do households buy?', 'Three kinds of device are recorded: mobile phones (item 623), computers, laptops and tablets (622), and earphones, headphones and Bluetooth speakers (035).');
+    window.dashboardFindings.render(panel, 'what');
     let sector = 'All India';
     const filt = h('div', { class: 'filters' });
     panel.append(filt);
@@ -1013,7 +1018,7 @@
   function buildStates(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'States and Union Territories', 'Device markets differ a lot from State to State. These figures cover all households in each State/UT.');
+    window.dashboardFindings.render(panel, 'states');
     const top = h('div', { class: 'grid' });
     panel.append(top);
     entries.push(chartCard(top, { title: 'Four kinds of State markets', subtitle: 'Reach (% of households buying) against value (spend per buying household)', wide: true, note: 'Lines mark the national values. Bubble size shows the number of households. Hover over a bubble for its State.' }, (box, w) => {
@@ -1083,6 +1088,7 @@
       ['share_repair_pct', 'Repairs share of device spending (%)', v => pct(v), v => nf(v, 0) + '%']
     ];
     let metric = 'participation_pct', selected = 'Uttar Pradesh';
+    foldCards(quad, 'Read the four state market profiles', Array.from(quad.children));
     const sec = section(panel, 'Compare States on one measure', 'Pick a measure. Click a State on the map, or a row in the list, to see its details.');
     const filt = h('div', { class: 'filters' });
     sec.append(filt);
@@ -1134,7 +1140,7 @@
   function buildModel(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'What drives device spending?', 'A two-part model answers two questions together: does a household buy a device, and if it does, how much does it spend? Together they give expected spending per household. All models control for State, household size, the head’s age, sex and education, household type and social group.');
+    window.dashboardFindings.render(panel, 'model');
     const grid = h('div', { class: 'grid' });
     panel.append(grid);
     entries.push(chartCard(grid, { title: `Device spending grows faster than consumption (elasticity ${nf(elast.est, 2)})`, subtitle: 'Elasticity of expected device spending with respect to household consumption, split into its two parts', wide: true, note: 'Elasticity 1 (dashed line) means device spending rises in step with consumption; above 1, it rises faster. The two parts add up to the total. Whiskers: 95% CI of the total.' }, (box, w, entry) => {
@@ -1256,6 +1262,7 @@
       dots(box, w, { label: 'Sensitivity of the elasticity', data, ref: 1, fmt: v => nf(v, 2), axisFmt: v => nf(v, 1), xTitle: 'Elasticity', valueName: 'elasticity', rowH: 26 });
       return { columns: ['Model choice', 'Elasticity', '95% CI'], rows: data.map(d => [d.label, nf(d.est, 2), range(d.lo, d.hi, v => nf(v, 2))]) };
     }));
+    foldCards(grid, 'Inspect model coefficients, calibration and sensitivity', Array.from(grid.children).slice(2));
     return entries;
   }
 
@@ -1269,7 +1276,7 @@
   function buildBrief(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'Market brief', 'Household spending shows where buyers and expenditure are concentrated. National shipment trackers show the vendors active in each device market.');
+    window.dashboardFindings.render(panel, 'brief');
     window.deviceEvidence.vendorCard(panel);
     const grid = h('div', { class: 'grid' });
     panel.append(grid);
@@ -1322,7 +1329,7 @@
     const flow = by(T.T01_sample_flow, 'step');
     const p = h('div', { class: 'prose' });
     const add = (tag, text) => p.append(h(tag, { text }));
-    add('h2', 'About the data and methods');
+    window.dashboardFindings.render(panel, 'about');
     add('h3', 'Data');
     add('p', `Household Consumption Expenditure Survey (HCES) 2022–23, run by the National Statistics Office (Ministry of Statistics and Programme Implementation) from August 2022 to July 2023. The unit-level files cover ${nf(SAMPLE.households.value)} households in ${nf(SAMPLE.psus.value)} villages and urban blocks across ${nf(SAMPLE.states.value)} States and UTs. They are a free download from microdata.gov.in (catalogue 224).`);
     add('p', 'Devices studied: mobile handsets (item 623); PCs, laptops, tablets, peripherals and software (622); headphones, earphones, Bluetooth devices and speakers (035). For each, the survey records spending in the last 365 days on new purchases, second-hand purchases and repairs.');
@@ -1345,12 +1352,18 @@
       h('li', { text: 'A household that bought nothing may still own devices; rupee amounts are not adjusted for regional prices.' }),
       h('li', { text: 'Market totals come from household reports and are likely to understate industry sales.' })));
     add('h3', 'How to reproduce');
-    add('p', 'From the project folder output/phase2/code (Python 3.9+ with numpy, pandas and matplotlib):');
+    add('p', 'Run these commands from the code folder with Python, NumPy, pandas and matplotlib.');
     p.append(h('pre', { class: 'cmd', text: 'python run_all.py              # all steps, raw data to dashboard\npython 07_dashboard.py --build  # rebuild this page from outputs/tables' }));
     add('p', `Survey results come from the CSV files in outputs/tables (${DATA.meta.tables.length} tables). Page built on ${DATA.meta.built}.`);
     add('h3', 'Project');
     add('p', 'Geographic and Socioeconomic Patterns in Digital Device Expenditure in India. Experiential Learning, Principles of Management and Economics (HS25ITA), V Semester CS-CD, RV College of Engineering, 2026-27. Team: Rajath V Shanbhogue (1RV24CD039) and Siddhanth K Jain (1RV24CD051). Faculty: Prof. Nandini B.');
     add('p', 'Built with Python (pandas, NumPy) and D3.js. AI assistance used in this project is described in the team’s AI-use declaration.');
+    for (const heading of Array.from(p.querySelectorAll('h3'))) {
+      const group = h('details', { class: 'method-group', open: heading.textContent === 'Data' });
+      heading.before(group); group.append(h('summary', { text: heading.textContent }));
+      while (heading.nextElementSibling && heading.nextElementSibling.tagName !== 'H3') group.append(heading.nextElementSibling);
+      heading.remove();
+    }
     panel.append(p);
     return [];
   }
@@ -1365,6 +1378,7 @@
   function showPanel(id, focus) {
     if (!PANELS.some(p => p[0] === id)) id = 'overview';
     current = id;
+    document.documentElement.dataset.dashboardSection = id;
     sectionPicker.value = id;
     for (const [pid] of PANELS) {
       const on = pid === id;

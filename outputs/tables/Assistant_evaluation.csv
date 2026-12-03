@@ -1,0 +1,39 @@
+check,question,expected,returned,passed
+retrieval,How does the rural–urban phone spending gap break down?,gap-sector-mobile,gap-sector-mobile,True
+retrieval,What drives the rural and urban computer gap?,gap-sector-computer,gap-sector-computer,True
+retrieval,How do the urban and rural gaps differ for mobile handsets and laptops?,gap-sector-mobile|gap-sector-computer,gap-sector-computer|gap-sector-mobile,True
+retrieval,Does the handset participation result survive omitting one state?,gap-sector-mobile-robust,gap-sector-mobile-robust,True
+retrieval,How robust is the rural–urban computer gap?,gap-sector-computer-robust,gap-sector-computer-robust,True
+retrieval,What is the device spending gap between the top and bottom fifths?,gap-quintiles-basket,gap-quintiles-basket,True
+retrieval,Can we measure the computer gap between the richest and poorest fifths?,gap-quintiles-computer,gap-quintiles-computer,True
+retrieval,How common is buying a handset in villages?,purchase-mobile-Rural,purchase-mobile-Rural,True
+retrieval,How much did laptop buyers spend in urban India?,buyer-computer-Urban,buyer-computer-Urban,True
+retrieval,What fraction of device spending goes on repairs in the bottom fifth?,repair-basket-Q1 (poorest),repair-basket-Q1 (poorest),True
+retrieval,What share bought a phone in the top fifth?,purchase-mobile-Q5 (richest),purchase-mobile-Q5 (richest),True
+retrieval,What is the rural laptop ownership rate?,owns-computer-Rural,owns-computer-Rural,True
+retrieval,Compare handset ownership and buying nationally.,purchase-mobile-All India|owns-mobile-All India,owns-mobile-All India|purchase-mobile-All India,True
+retrieval,What share of households bought a device in Karnataka?,purchase-basket-Karnataka,purchase-basket-Karnataka,True
+retrieval,Compare repair shares for Kerala and Tamil Nadu.,repair-basket-Kerala|repair-basket-Tamil Nadu,repair-basket-Kerala|repair-basket-Tamil Nadu,True
+retrieval,What is the consumption elasticity of expected device spending?,elasticity,elasticity,True
+retrieval,How many households were surveyed?,sample,sample,True
+retrieval,Which item codes are in the dataset?,scope,scope,True
+retrieval,Which paper studied celebrity endorsements?,murugesan,murugesan,True
+retrieval,What did the virtual try-on paper investigate?,rathee,rathee,True
+retrieval,What could a handset retailer investigate?,pilot-mobile|gap-sector-mobile,gap-sector-mobile|pilot-mobile,True
+retrieval,Which computer distribution pilot fits this finding?,pilot-computer|gap-sector-computer,gap-sector-computer|pilot-computer,True
+out of scope,Which brand sold the most handsets in Bengaluru?,,,True
+out of scope,What is the rural smartphone purchase rate for 2025?,,,True
+out of scope,What was the laptop purchase rate for Karnataka?,,,True
+out of scope,How much profit could Dell make on these households?,,,True
+out of scope,What did the survey show about the causal impact of discounts?,,,True
+out of scope,What share bought smartwatches?,,,True
+out of scope,What is the computer purchase rate in France?,,,True
+out of scope,Compare rural and urban handset buyers within the bottom fifth.,,,True
+out of scope,What is the weather in Karnataka?,,,True
+claim check,Is 90% of the urban–rural handset spending gap due to spending per buyer?,Different from the table,Different from the table,True
+claim check,Is 75.5% of the rural–urban phone gap due to spending per buyer?,Matches the table,Matches the table,True
+claim check,Is 98.6% of the computer gap due to purchase participation?,Matches the table,Matches the table,True
+claim check,Is 25% of the handset gap the share buying?,Matches the table,Matches the table,True
+claim check,Is 60% of the laptop gap between the top and bottom fifths from participation?,Estimate withheld,Estimate withheld,True
+claim check,Is the handset gap 70%?,Choose one contribution,Choose one contribution,True
+claim check,Is at least 30% of the urban-rural phone gap due to participation?,Exact percentage needed,Exact percentage needed,True

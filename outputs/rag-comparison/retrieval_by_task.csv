@@ -1,0 +1,21 @@
+method,task,n,full_at_3,recall_at_3
+BM25,lookup,10,8,0.8
+BM25,comparison,7,3,0.4286
+BM25,multi-hop,6,1,0.3333
+BM25,document,5,2,0.4
+Dense MiniLM,lookup,10,8,0.8
+Dense MiniLM,comparison,7,5,0.7143
+Dense MiniLM,multi-hop,6,1,0.5833
+Dense MiniLM,document,5,2,0.4
+Hybrid RRF,lookup,10,8,0.8
+Hybrid RRF,comparison,7,3,0.5714
+Hybrid RRF,multi-hop,6,1,0.5
+Hybrid RRF,document,5,2,0.4
+Earlier assistant,lookup,10,7,0.7
+Earlier assistant,comparison,7,6,0.8571
+Earlier assistant,multi-hop,6,1,0.5833
+Earlier assistant,document,5,2,0.4
+Document-linked RAG,lookup,10,8,0.8
+Document-linked RAG,comparison,7,7,1.0
+Document-linked RAG,multi-hop,6,6,1.0
+Document-linked RAG,document,5,4,0.8

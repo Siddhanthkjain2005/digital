@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device spending evidence assistant</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f2;--ink:#182d29;--muted:#4d615c;--line:#c8d6cf;--green:#1d6252;--pale:#edf4ef;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:930px;margin:auto;padding:38px 24px 58px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px}h1{font-size:clamp(31px,5vw,49px);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:6px 0 10px}h2{font-size:23px;letter-spacing:-.035em;margin:0 0 9px}h3{font-size:16px;margin:0}.sub,p{margin:6px 0 0}.sub,.small{color:var(--muted)}.small{font-size:14px}.context{font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--green)}
+.panel,.answer{border:1px solid var(--line);border-radius:10px;background:white;padding:22px;margin-top:18px}.panel{border-top:4px solid var(--green)}
+label{display:block;font-weight:630}textarea{font:inherit;color:var(--ink);resize:vertical;width:100%;min-height:78px;padding:11px 14px;border-radius:6px;border:1px solid #8ca398;margin:8px 0;background:#fcfdfb}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:white;color:var(--ink);padding:7px 12px}.send{background:var(--green);border-color:var(--green);color:white;font-weight:630;padding:9px 20px}.actions,.examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.examples{margin:12px 0 0}.examples button{font-size:13px;background:#f4f7f4}.modes{display:flex;gap:18px;margin:0 0 15px;padding:0;border:0}.modes label{display:flex;align-items:center;gap:6px;font-weight:520}.modes input{accent-color:var(--green)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid #1a7494;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}.claim{background:var(--pale);padding:12px 16px;border-left:3px solid var(--green);margin:10px 0}.item{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.item p{font-size:16px}.evidence{margin-top:7px;font-size:13px;color:var(--muted)}a,summary{color:var(--green)}summary{cursor:pointer;font-weight:600}dl{display:grid;grid-template-columns:minmax(120px,1fr) 1.5fr;gap:2px 10px;margin:8px 0;font:13px/1.45 ui-monospace,monospace}dt,dd{overflow-wrap:anywhere;margin:0}#live{margin:0}.next{margin-top:18px}footer{margin-top:20px}.busy{color:var(--green)}@media(max-width:600px){main{padding:23px 12px}.panel,.answer{padding:15px}.actions{align-items:flex-start}.small{font-size:13px}.modes{gap:12px}}[hidden]{display:none!important}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.source-group{border:1px solid var(--line);border-radius:7px;padding:10px 14px;margin-top:9px}.source-group small{display:block;color:var(--muted)}.source-group p,.source-group a{overflow-wrap:anywhere}.source-group blockquote{white-space:pre-line;margin:8px 0 10px;padding-left:12px;border-left:3px solid var(--line)}.source-group h3{line-height:1.35}.answer h2:not(:first-child){margin-top:24px}.source-group a{margin-right:14px}.related-doc{margin-top:16px}
+.discussion{margin:12px 0}.source-ref{font-size:.85em;white-space:nowrap}.interpretation{margin-top:15px}.source-group:target{outline:2px solid var(--green);scroll-margin-top:16px}.source-group h3{overflow-wrap:anywhere}</style></head><body><main><header>
+<div class="context">India · HCES 2022–23</div><h1>Device spending evidence assistant</h1><p class="sub">Ask about device spending in India, what the findings mean, or how they apply to a decision.</p></header>
+<form class="panel" id="form"><fieldset class="modes"><legend class="sr">Answer mode</legend>
+<label><input type="radio" name="mode" value="ask" checked>Ask a question</label><label><input type="radio" name="mode" value="check">Check a percentage</label></fieldset>
+<label for="question" id="label">Research question</label><textarea id="question" required minlength="2" maxlength="450" placeholder="How do the urban–rural spending gaps differ for phones and computers?"></textarea>
+<div class="actions"><button class="send" id="go">Find evidence</button><span id="live" class="small" role="status"></span></div>
+<div class="examples" aria-label="Example questions"><button type="button" data-key="linked">Trace a spending gap to the questionnaire</button><button type="button" data-key="compare">Compare phones and computers</button><button type="button" data-key="claim">Check a handset claim</button><button type="button" data-key="pilot">Explore a retail pilot</button><button type="button" data-key="papers">Explore journal precedents</button><button type="button" data-key="brand">Explore a brand question</button></div></form>
+<div id="result" class="answer" hidden tabindex="-1"></div>
+<footer class="small"><details><summary>How the assistant uses evidence</summary><p>The assistant searches project aggregates, the MoSPI questionnaire, the project manuscript and literature notes. For a written answer, Groq receives your question and up to eight excerpts from project tables, the manuscript and literature notes. A short follow-up can also include the preceding question. Links beside each paragraph open the supporting evidence. Additional retrieved records appear separately. Household-level records stay on this computer.</p><p>Percentage checks run locally. If Groq is unavailable, a status message identifies the fallback.</p></details><p id="system"></p></footer>
+</main><script>
+const get=id=>document.getElementById(id);
+const samples={linked:['ask','How large is the urban–rural computer spending gap, and which goods are grouped under its item code?'],pilot:['ask','Which computer distribution pilot fits this finding?'],compare:['ask','How do the urban–rural spending gaps differ for phones and computers?'],claim:['check','Is 90% of the urban–rural handset spending gap due to spending per buyer?'],papers:['ask','Which papers in IIMS Journal of Management Science are relevant to this research?'],brand:['ask','Which brand sold the most laptops in Karnataka?']};
+let turn=0, controller, previousQuestion="";
+function element(tag,text,cls){const x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x}
+function setMode(){const isCheck=document.querySelector('input[name=mode]:checked').value==='check';get('label').textContent=isCheck?'Percentage claim':'Research question';get('go').textContent=isCheck?'Check claim':'Find evidence';get('question').placeholder=samples[isCheck?'claim':'compare'][1]}
+function cancel(){turn++;if(controller)controller.abort();get('go').disabled=false;get('result').hidden=true;get('live').textContent=''}
+for(const r of document.querySelectorAll('input[name=mode]'))r.onchange=()=>{cancel();setMode()};
+get('question').oninput=cancel;
+for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>{const [m,q]=samples[b.dataset.key];cancel();document.querySelector('input[value='+m+']').checked=true;setMode();get('question').value=q;get('form').requestSubmit()};
+function sourcePanel(src,caption){
+ const box=element('div',null,'source-group');box.append(element('small',caption),element('h3',src.title),element('small',src.locator));
+ if(src.excerpt)box.append(element('blockquote',src.excerpt));
+ if(src.fields){const dl=element('dl');for(const [key,value] of Object.entries(src.fields))dl.append(element('dt',key),element('dd',String(value)));box.append(dl)}
+ const link=(label,url)=>{const a=element('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a};
+ box.append(link(src.fields?'Inspect complete row':'Open original document',src.url));
+ if(src.fields)box.append(link('Complete source CSV',src.original));return box
+}
+function show(data){
+ const result=get('result');result.replaceChildren();result.hidden=false;
+ const labels={direct:'Research answer',related:'How the research relates',unrelated:'About this research assistant',clarify:'A little more context',check:'Percentage check'};
+ result.append(element('h2',labels[data.mode]||'Research answer'));
+ if(data.notice)result.append(element('p',data.notice));
+ const sources=data.sources||[];
+ for(const paragraph of data.paragraphs||[]){
+   const p=element('p',paragraph.text,'discussion');
+   for(const id of paragraph.refs){
+     const i=sources.findIndex(src=>src.id===id);
+     if(i<0)continue;
+     const a=element('a','Source '+(i+1),'source-ref');a.href='#evidence-'+(i+1);
+     a.setAttribute('aria-label','Source '+(i+1)+': '+sources[i].title);
+     p.append(document.createTextNode(' '),a);
+   }
+   result.append(p);
+ }
+ for(const [key,title] of [['boundary','What the evidence leaves open'],['next_step','How to investigate further']]){
+   if(data[key]){const section=element('section',null,'interpretation');section.append(element('h3',title),element('p',data[key]));result.append(section)}
+ }
+ if(data.market_graph){const a=element('a','Explore the brand comparison and evidence graph');a.href=data.market_url||'/market';result.append(a)}
+ if(data.service_note)result.append(element('p',data.service_note,'small'));
+ if(data.check){const v=element('div',null,'claim');v.append(element('h3',data.check.label),element('p',data.check.detail));result.append(v)}
+ for(const item of data.paragraphs?.length?[]:data.items){
+   const c=element('article',null,'item');c.append(element('h3',item.title),element('p',item.text));
+   result.append(c);
+ }
+ if(data.sources?.length){
+   result.append(element('h2','Retrieved sources'));
+   let more;
+   for(const [i,src] of data.sources.entries()){
+     const box=sourcePanel(src,(i+1)+'. '+src.type+(src.used?' · cited':' · retrieved'));box.id='evidence-'+(i+1);box.tabIndex=-1;
+     if(src.used)result.append(box);
+     else{
+       if(!more){more=element('details',null,'related-doc');more.append(element('summary','Other retrieved material'));result.append(more)}
+       more.append(box);
+     }
+   }
+ }
+ if(data.related?.length){
+   const d=element('details',null,'related-doc');d.append(element('summary','Related documents for further reading'));
+   for(const src of data.related)d.append(sourcePanel(src,src.type));result.append(d);
+ }
+ if(data.followUp){const c=element('aside',null,'next');c.append(element('h3','Model-suggested research question'),element('p',data.followUp));result.append(c)}
+ result.focus({preventScroll:true});
+}
+get('form').onsubmit=async e=>{
+ e.preventDefault();if(controller)controller.abort();const mine=++turn;controller=new AbortController();
+ get('go').disabled=true;get('result').hidden=true;get('live').textContent='Checking the project evidence…';
+ try{const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:get('question').value.trim(),mode:document.querySelector('input[name=mode]:checked').value,previous:previousQuestion}),signal:controller.signal});
+ if(!response.ok)throw Error();const data=await response.json();if(mine!==turn)return;if(['related','direct'].includes(data.mode)&&!(/^(?:why|explain|tell me more|sources?)[?!. ]*$/i.test(get('question').value.trim())))previousQuestion=get('question').value.trim();else if(['unrelated','check'].includes(data.mode))previousQuestion='';show(data);get('live').textContent='Answer ready.'}
+ catch(err){if(mine===turn){get('live').textContent='Could not reach the assistant. Reopen the project launcher and try again.'}}
+ finally{if(mine===turn)get('go').disabled=false}
+};
+fetch('/status').then(r=>r.json()).then(x=>{get('system').textContent=(x.groq?'Groq · '+x.provider:x.model?'Apple on-device language model':'Evidence lookup mode')+' · '+x.cards+' indexed evidence statements.'}).catch(()=>{get('system').textContent='Open the project launcher to connect.'});
+</script></body></html>

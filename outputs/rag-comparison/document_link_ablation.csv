@@ -1,0 +1,29 @@
+id,task,gold,with_links,without_links,full_with,full_without
+1,lookup,purchase-basket-Odisha,purchase-basket-Odisha,purchase-basket-Odisha,1,1
+2,lookup,buyer-basket-Assam,buyer-basket-Assam,buyer-basket-Assam,1,1
+3,lookup,repair-basket-Maharashtra,repair-basket-Maharashtra,repair-basket-Maharashtra,1,1
+4,lookup,purchase-audio-Urban,purchase-audio-Urban,purchase-audio-Urban,1,1
+5,lookup,buyer-mobile-Rural,buyer-mobile-Rural,buyer-mobile-Rural,1,1
+6,lookup,purchase-computer-Q3,,,0,0
+7,lookup,owns-mobile-Rural,owns-mobile-Rural,owns-mobile-Rural,1,1
+8,lookup,repair-computer-All India,repair-computer-All India,repair-computer-All India,1,1
+9,lookup,elasticity,method-mpce,method-mpce,0,0
+10,lookup,sample,sample,sample,1,1
+11,comparison,gap-sector-audio,gap-sector-audio,gap-sector-audio,1,1
+12,comparison,gap-quintiles-mobile,gap-quintiles-mobile,gap-quintiles-mobile,1,1
+13,comparison,purchase-basket-Bihar|purchase-basket-Punjab,purchase-basket-Bihar|purchase-basket-Punjab,purchase-basket-Bihar|purchase-basket-Punjab,1,1
+14,comparison,owns-mobile-Urban|purchase-mobile-Urban,purchase-mobile-Urban|owns-mobile-Urban,purchase-mobile-Urban|owns-mobile-Urban,1,1
+15,comparison,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer,gap-sector-mobile|gap-sector-computer,1,1
+16,comparison,gap-sector-audio-robust,gap-sector-audio-robust,gap-sector-audio-robust,1,1
+17,comparison,gap-quintiles-computer,gap-quintiles-computer,gap-quintiles-computer,1,1
+18,multi-hop,buyer-mobile-Rural|scope,buyer-mobile-Rural|scope,buyer-mobile-Rural,1,0
+19,multi-hop,gap-sector-computer|scope,gap-sector-computer|scope,gap-sector-computer,1,0
+20,multi-hop,gap-quintiles-basket|method-mpce,gap-quintiles-basket|method-mpce,gap-quintiles-basket,1,0
+21,multi-hop,purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan,1,0
+22,multi-hop,elasticity|method-model,elasticity|method-model,elasticity,1,0
+23,multi-hop,pilot-computer|gap-sector-computer,pilot-computer|gap-sector-computer,pilot-computer|gap-sector-computer,1,1
+24,document,method-mpce,purchase-basket-All India,purchase-basket-All India,0,0
+25,document,method-model,method-model,method-model,1,1
+26,document,murugesan,murugesan,murugesan,1,1
+27,document,rathee,rathee,rathee,1,1
+28,document,scope,scope,scope,1,1

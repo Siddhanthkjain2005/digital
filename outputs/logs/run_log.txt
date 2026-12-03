@@ -79,3 +79,7 @@ Step 7 07_dashboard (added after the run above)
                                                          checks against T03 and T14 passed (max difference < 1e-6)
   2026-11-06 18:06 UTC  python 07_dashboard.py --build  dashboard/Digital Device Spending Dashboard.html
                                                          (31 CSV tables inlined, 0.90 MB, MD5 9e6a6a9638564413e039b817ce3dd268)
+Run started 2026-12-03 11:26:49
+Python 3.12.16 | numpy 2.3.5 | pandas 2.2.3 | macOS-26.0-arm64-arm-64bit
+Step 8 08_spending_gap: Spending-gap estimates and offline explorer - 2.3 s
+Run finished 2026-12-03 11:26:51

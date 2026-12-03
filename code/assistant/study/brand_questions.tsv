@@ -1,0 +1,13 @@
+question	required
+What share did Xiaomi have in Indian smartphone shipments in Q1 2023?	market-mobile-2023Q1-xiaomi
+Compare HP and Dell PC shipment shares in Q2 2023.	market-computer-2023Q2-hp|market-computer-2023Q2-dell
+How did Lenovo's PC share change from Q1 to Q2 2023?	market-computer-2023Q1-lenovo|market-computer-2023Q2-lenovo
+Which named smartphone brand led in Q2 2023?	market-mobile-2023Q2-samsung
+Who led PC shipments in India in Q1 2023?	market-computer-2023Q1-hp
+What was boAt's earbud shipment share in Q2 2023?	market-audio-2023Q2-boat
+Compare Boult Audio's earbud share across both quarters.	market-audio-2023Q1-boult-audio|market-audio-2023Q2-boult-audio
+Which company led earbuds in Q1 2023 and what percentage did the public source give?	market-audio-2023Q1-boat
+Relate Samsung’s Q2 2023 phone share to rural handset purchases.	market-mobile-2023Q2-samsung|purchase-mobile-Rural
+Relate HP’s Q2 2023 PC share to urban computer purchases.	market-computer-2023Q2-hp|purchase-computer-Urban
+Connect boAt’s Q2 2023 earbud market share to the HCES item code.	market-audio-2023Q2-boat|scope
+What does Apple’s Q2 2023 PC share say about Karnataka household purchases?	market-computer-2023Q2-apple|purchase-basket-Karnataka|scope

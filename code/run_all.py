@@ -8,6 +8,7 @@ import platform
 import sys
 import time
 from datetime import datetime
+from subprocess import run
 
 import numpy as np
 import pandas as pd
@@ -20,7 +21,9 @@ STEPS = [("01_inventory", "Inventory and checksums of raw files"),
          ("04_descriptive", "Survey-weighted descriptive analysis"),
          ("05_models", "Two-part models, diagnostics, sensitivity"),
          ("06_figures", "Figures"),
-         ("07_dashboard", "Interactive dashboard (EDA tables + page)")]
+         ("07_dashboard", "Interactive dashboard (EDA tables + page)"),
+         ("08_spending_gap", "Spending-gap estimates and offline explorer"),
+         ("09_brand_context", "Attach national brand-market benchmarks and category links")]
 
 
 def main():
@@ -33,8 +36,14 @@ def main():
             continue
         t = time.time()
         print(f"\n=== Step {i}: {desc} ===", flush=True)
-        importlib.import_module(mod).main()
+        # Step 7 computes EDA. The finished dashboard also consumes the step 8 gap table.
+        if mod == "07_dashboard":
+            importlib.import_module(mod).run_eda()
+        else:
+            importlib.import_module(mod).main()
         lines.append(f"Step {i} {mod}: {desc} - {time.time() - t:.1f} s")
+    importlib.import_module("07_dashboard").build_page()
+    run([sys.executable, str(C.CODE / "assistant" / "export_graph.py")], check=True)
     lines.append(f"Run finished {datetime.now():%Y-%m-%d %H:%M:%S}")
     with open(C.LOGS / "run_log.txt", "a") as f:
         f.write("\n".join(lines) + "\n\n")

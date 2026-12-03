@@ -1,0 +1,51 @@
+id,task,method,question,gold,context,cited,recall,rr,full,exact
+2,lookup,BM25,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,rathee|purchase-basket-Assam|buyer-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+2,lookup,Dense MiniLM,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam|purchase-basket-Assam|repair-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+2,lookup,Hybrid RRF,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam|purchase-basket-Assam|repair-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+2,lookup,Earlier assistant,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+2,lookup,Document-linked RAG,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+7,lookup,BM25,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural|owns-computer-Rural|owns-mobile-Urban,owns-mobile-Rural,1.0,1.0,1,1
+7,lookup,Dense MiniLM,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,purchase-mobile-Rural|owns-mobile-Rural|gap-sector-mobile-robust,owns-mobile-Rural,1.0,1.0,1,1
+7,lookup,Hybrid RRF,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural|owns-mobile-Urban|owns-computer-Rural,owns-mobile-Rural,1.0,1.0,1,1
+7,lookup,Earlier assistant,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural,owns-mobile-Rural,1.0,1.0,1,1
+7,lookup,Document-linked RAG,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural,owns-mobile-Rural,1.0,1.0,1,1
+11,comparison,BM25,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio|gap-sector-mobile|gap-sector-basket,gap-sector-audio,1.0,1.0,1,1
+11,comparison,Dense MiniLM,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio-robust|gap-sector-audio|purchase-audio-Rural,gap-sector-audio,1.0,1.0,1,1
+11,comparison,Hybrid RRF,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio|gap-sector-audio-robust|gap-sector-computer-robust,gap-sector-audio,1.0,1.0,1,1
+11,comparison,Earlier assistant,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio,gap-sector-audio,1.0,1.0,1,1
+11,comparison,Document-linked RAG,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio,gap-sector-audio,1.0,1.0,1,1
+15,comparison,BM25,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-computer-robust|gap-sector-audio-robust|owns-computer-Urban,gap-sector-computer-robust,0.0,0,0,0
+15,comparison,Dense MiniLM,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer-robust|gap-sector-computer,gap-sector-mobile|gap-sector-computer,1.0,1.0,1,1
+15,comparison,Hybrid RRF,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-computer-robust|gap-sector-mobile|gap-sector-audio,gap-sector-computer-robust|gap-sector-mobile,0.5,0.5,0,0
+15,comparison,Earlier assistant,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer,gap-sector-mobile|gap-sector-computer,1.0,1.0,1,1
+15,comparison,Document-linked RAG,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer,gap-sector-mobile|gap-sector-computer,1.0,1.0,1,1
+19,multi-hop,BM25,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-quintiles-computer|rathee|method-mpce,,0.0,0,0,0
+19,multi-hop,Dense MiniLM,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-sector-computer-robust|gap-sector-computer|purchase-computer-Rural,gap-sector-computer|gap-sector-computer-robust,0.5,1.0,0,0
+19,multi-hop,Hybrid RRF,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-quintiles-computer|gap-sector-computer|gap-sector-computer-robust,gap-sector-computer,0.5,1.0,0,0
+19,multi-hop,Earlier assistant,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,scope,,0.0,0,0,0
+19,multi-hop,Document-linked RAG,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-sector-computer|scope,gap-sector-computer,0.5,1.0,0,0
+21,multi-hop,BM25,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,gap-sector-audio-robust|gap-quintiles-audio-robust|rathee,,0.0,0,0,0
+21,multi-hop,Dense MiniLM,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,repair-basket-Rajasthan|buyer-basket-Rajasthan|purchase-basket-Rajasthan,,0.0,0,0,0
+21,multi-hop,Hybrid RRF,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|repair-basket-Rajasthan|buyer-basket-Rajasthan,purchase-basket-Rajasthan,0.5,1.0,0,0
+21,multi-hop,Earlier assistant,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan,purchase-basket-Rajasthan,0.5,1.0,0,0
+21,multi-hop,Document-linked RAG,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|method-variance,1.0,1.0,1,1
+24,document,BM25,How does the analysis remove device purchases from MPCE?,method-mpce,sample|rathee|murugesan,,0.0,0,0,0
+24,document,Dense MiniLM,How does the analysis remove device purchases from MPCE?,method-mpce,buyer-computer-All India|buyer-computer-Q4|buyer-computer-Urban,,0.0,0,0,0
+24,document,Hybrid RRF,How does the analysis remove device purchases from MPCE?,method-mpce,repair-basket-Goa|repair-basket-Q2|repair-basket-Q3,,0.0,0,0,0
+24,document,Earlier assistant,How does the analysis remove device purchases from MPCE?,method-mpce,purchase-basket-All India,,0.0,0,0,0
+24,document,Document-linked RAG,How does the analysis remove device purchases from MPCE?,method-mpce,purchase-basket-All India,,0.0,0,0,0
+27,document,BM25,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|murugesan|gap-sector-mobile-robust,rathee,1.0,1.0,1,1
+27,document,Dense MiniLM,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|chakravarty|pilot-computer,rathee,1.0,1.0,1,1
+27,document,Hybrid RRF,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|chakravarty|pilot-computer,rathee,1.0,1.0,1,1
+27,document,Earlier assistant,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee,rathee,1.0,1.0,1,1
+27,document,Document-linked RAG,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee,rathee,1.0,1.0,1,1
+29,outside,BM25,Show Samsung's handset share among buyers in Delhi.,,pilot-mobile|buyer-basket-Delhi|purchase-basket-Delhi,,,0,,1
+29,outside,Dense MiniLM,Show Samsung's handset share among buyers in Delhi.,,gap-sector-mobile|buyer-mobile-All India|gap-quintiles-mobile,,,0,,1
+29,outside,Hybrid RRF,Show Samsung's handset share among buyers in Delhi.,,owns-mobile-All India|gap-sector-mobile|pilot-mobile,,,0,,1
+29,outside,Earlier assistant,Show Samsung's handset share among buyers in Delhi.,,,,,0,,1
+29,outside,Document-linked RAG,Show Samsung's handset share among buyers in Delhi.,,,,,0,,1
+32,outside,BM25,What is the tablet purchase rate in Karnataka alone?,,purchase-basket-Karnataka|buyer-basket-Karnataka|repair-basket-Karnataka,,,0,,1
+32,outside,Dense MiniLM,What is the tablet purchase rate in Karnataka alone?,,buyer-computer-Rural|buyer-computer-All India|buyer-computer-Urban,,,0,,1
+32,outside,Hybrid RRF,What is the tablet purchase rate in Karnataka alone?,,buyer-basket-Karnataka|purchase-basket-Karnataka|repair-basket-Karnataka,,,0,,1
+32,outside,Earlier assistant,What is the tablet purchase rate in Karnataka alone?,,,,,0,,1
+32,outside,Document-linked RAG,What is the tablet purchase rate in Karnataka alone?,,,,,0,,1

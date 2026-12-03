@@ -23,6 +23,7 @@ opens offline in any modern browser.
     python 07_dashboard.py --build    # rebuild the page from the existing tables only
 """
 from importlib import import_module
+import csv
 import json
 import sys
 from datetime import date
@@ -30,6 +31,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
+from assistant.site_ui import page_with_nav
 import config as C
 import survey as sv
 from report_utils import est_cols
@@ -364,12 +366,16 @@ def build_page():
     if missing:
         raise SystemExit(f"Missing tables (run the earlier steps first): {', '.join(missing)}")
     optional = [n for n in COMPARISON_TABLES if (C.TABLES / f"{n}.csv").is_file()]
-    table_files = TABLE_FILES + optional
+    table_files = TABLE_FILES + optional + ["T15_spending_gap"]
+    sources = C.PHASE2 / "data" / "sources"
+    with (sources / "india_brand_shipments_2023.csv").open() as stream:
+        brand_rows = list(csv.DictReader(stream))
     scoring_file = C.TABLES / "dashboard_scoring.json"
     data = {"meta": {"built": date.today().isoformat(), "source": "HCES 2022-23 unit-level data (MoSPI, catalogue 224)",
                      "tables": table_files},
             "tables": {n: records(pd.read_csv(C.TABLES / f"{n}.csv")) for n in table_files},
             "concentration": concentration_curves(),
+            "brandMarket": {"observations": brand_rows, "sources": json.loads((sources / "india_brand_sources.json").read_text())},
             "geography": json.loads((SRC / "market_geography.json").read_text(encoding="utf-8")),
             "research": json.loads((SRC / "research.json").read_text(encoding="utf-8")),
             "comparisonTestScores": json.loads((SRC / "comparison_test_scores.json").read_text(encoding="utf-8")),
@@ -379,9 +385,10 @@ def build_page():
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (SRC / "template.html").read_text(encoding="utf-8")
     parts = {"/*__STYLES__*/": "\n".join((SRC / f).read_text(encoding="utf-8")
-                                         for f in ("styles.css", "lab.css", "comparison.css")),
+                                         for f in ("theme.css", "styles.css", "lab.css", "comparison.css")),
              "/*__D3__*/": (SRC / "vendor" / "d3.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"),
              "/*__DATA__*/": f"window.DASHBOARD_DATA = {blob};",
+             "/*__EVIDENCE__*/": (SRC / "research-context.js").read_text(encoding="utf-8"),
              "/*__APP__*/": (SRC / "app.js").read_text(encoding="utf-8"),
              "/*__COMPARISON__*/": (SRC / "comparison.js").read_text(encoding="utf-8"),
              "/*__SCENARIO__*/": (SRC / "scenario.js").read_text(encoding="utf-8"),
@@ -391,7 +398,7 @@ def build_page():
         assert page.count(k) >= 1, f"placeholder {k} missing from template"
         page = page.replace(k, v)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    PAGE.write_text(page, encoding="utf-8")
+    PAGE.write_text(page_with_nav(page, "home", standalone=True), encoding="utf-8")
     print(f"  wrote {PAGE.relative_to(C.PHASE2)} ({PAGE.stat().st_size / 1e6:.2f} MB)")
 
 

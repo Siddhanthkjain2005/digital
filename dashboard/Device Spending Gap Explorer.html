@@ -1,0 +1,212 @@
+<!doctype html>
+<html data-site-area="gaps" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device spending gap explorer · HCES 2022–23</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#172826;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:970px;margin:auto;padding:34px 26px 48px}header{border-bottom:1px solid #b4c4bf;padding:0 0 21px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.055em;font-weight:690}h2{font-size:24px;letter-spacing:-.035em;line-height:1.18}h3{font-size:19px}.sub,.quiet{color:#435854}.sub{margin:9px 0 0}.filters,.twocol{display:grid;gap:18px;grid-template-columns:1fr 1fr}.filters{margin:21px 0}label{font-size:14px;font-weight:650}select{display:block;width:100%;padding:10px 30px 10px 12px;border:1px solid #879e97;background:white;color:inherit;font:inherit;border-radius:6px;margin-top:4px}section,details{background:white;border:1px solid #cfdad5;border-radius:10px;padding:21px 23px;margin:12px 0}.feature{border-top:4px solid #236958}.big{font-size:clamp(39px,7vw,60px);font-weight:680;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.lead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:17px 0 9px}.bar{height:19px;display:flex;overflow:hidden;border-radius:4px;margin:20px 0 14px;background:#e9ece8}.bar span:first-child,.k1{background:#27697d}.bar span:last-child,.k2{background:#bb682e}.key{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:6px}.amount{font-size:26px;font-weight:680;font-variant-numeric:tabular-nums}.ci,.eyebrow{font-size:13px;color:#465b56}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:750;margin-bottom:7px}.explain{background:#f0f5f1;padding:12px 14px;margin-top:18px;border-left:3px solid #427b6b}table{border-collapse:collapse;width:100%;margin-top:11px;font-variant-numeric:tabular-nums}td,th{padding:6px 3px;border-bottom:1px solid #dde5df;text-align:right}th:first-child,td:first-child{text-align:left}tbody th{font-weight:440}summary{cursor:pointer;font-weight:640}details p{margin-top:9px}a{color:#175867}footer{font-size:13px;color:#465b56;margin:18px 0}a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #006b99;outline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:590px){main{padding:20px 14px}.filters,.twocol{gap:10px}.filters{grid-template-columns:1fr}section,details{padding:16px}.lead{display:block}.lead .quiet{margin-top:4px}.amount{font-size:23px}.twocol{font-size:14px}table{font-size:14px}}
+@media print{main{max-width:100%;padding:0}.bar,.key{print-color-adjust:exact}section{break-inside:avoid}footer{margin-bottom:0}}
+</style><style>/* Digital Device Spending dashboard - styles.
+   Colours follow a validated chart palette (categorical slots blue / orange / aqua, a one-hue blue
+   ramp for magnitude, blue-red diverging with a grey midpoint); dark mode has its own steps. */
+:root {
+  color-scheme: light;
+  --page: #eef3f9;
+  --surface: #ffffff;
+  --surface-2: #edf3f9;
+  --ink: #122139;
+  --ink-2: #455771;
+  --muted: #586a83;
+  --grid: #e0e8f3;
+  --axis: #aabbd0;
+  --border: #d8e3ef;
+  --s1: #225bbd;
+  --s2: #b75222;
+  --s3: #007e6d;
+  --gray-mark: #9baec4;
+  --accent-wash: #e7f0ff;
+  --div-neg: #b83d4d;
+  --div-mid: #eef2f8;
+  --div-pos: #225bbd;
+  --seq-1: #e3edff;
+  --seq-2: #bfd5ff;
+  --seq-3: #8db7fa;
+  --seq-4: #558ae1;
+  --seq-5: #316bc6;
+  --seq-6: #1c4e9e;
+  --good: #007259;
+  --header-wash: #dceaff;
+  --hero-glow: #c7e4f7;
+  --card-shadow: 0 1px 2px #1c3c6408, 0 7px 18px #1c3c6406;
+  --shadow: 0 8px 28px #19385928;
+}
+:root[data-color="dark"] {
+  color-scheme: dark;
+  --page: #0a1524;
+  --surface: #121e31;
+  --surface-2: #192940;
+  --ink: #f2f6fc;
+  --ink-2: #b5c6db;
+  --muted: #95abc5;
+  --grid: #263850;
+  --axis: #506780;
+  --border: #293d55;
+  --s1: #94baff;
+  --s2: #ffb484;
+  --s3: #68d8bf;
+  --gray-mark: #506782;
+  --accent-wash: #243d62;
+  --div-neg: #f18090;
+  --div-mid: #2c3d51;
+  --div-pos: #94baff;
+  --seq-1: #203959;
+  --seq-2: #2a4f7b;
+  --seq-3: #38669a;
+  --seq-4: #527fb7;
+  --seq-5: #73a1df;
+  --seq-6: #a6c8fa;
+  --good: #6bd6b6;
+  --header-wash: #203a61;
+  --hero-glow: #263a61;
+  --card-shadow: 0 1px 2px #0003, 0 7px 18px #0002;
+  --shadow: 0 8px 29px #0007;
+}
+.project-bar{background:var(--surface);border-bottom:1px solid var(--border);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.project-row{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.project-id{display:inline-flex;gap:9px;align-items:center;flex-shrink:0;color:var(--ink);text-decoration:none;font-weight:720;letter-spacing:-.025em}
+.project-id svg{width:26px;height:26px;color:#225bbd}
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:0;padding:0}
+.project-links a,.site-theme{border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 9px;text-decoration:none;font:600 13px/1.3 system-ui;color:var(--ink-2);white-space:nowrap}
+.project-links a:hover,.site-theme:hover{background:var(--surface-2);color:var(--ink)}
+.project-links a[aria-current=page]{background:var(--accent-wash);color:var(--s1)}
+.site-theme{margin-left:auto;cursor:pointer;border-color:var(--border);color:var(--ink)}
+.project-bar :focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.offline-help{font:12px/1.5 system-ui;background:var(--surface-2);color:var(--ink-2);padding:6px max(16px,calc((100vw - 1192px)/2));border-bottom:1px solid var(--border)}
+html[data-site-area]:not([data-site-area=home]){--bg:var(--page);--paper:var(--surface);--line:var(--border);--green:var(--s1);--pale:var(--accent-wash)}
+html[data-site-area]:not([data-site-area=home]) body{margin:0;padding:0;max-width:none;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-site-area]:not([data-site-area=home]) main{max-width:1240px;margin:auto;padding:26px 24px 52px}
+html[data-site-area=assistant] main,html[data-site-area=library] main,html[data-site-area=study] main,html[data-site-area=gaps] main,html[data-site-area=row] main{max-width:1040px}
+html[data-site-area]:not([data-site-area=home]) main h1{font-size:clamp(29px,4vw,45px);line-height:1.12;letter-spacing:-.045em;color:var(--ink)}
+html[data-site-area]:not([data-site-area=home]) main a{color:var(--s1)}
+html[data-site-area]:not([data-site-area=home]) :where(.context,.eyebrow,.kicker){color:var(--s1)}
+html[data-site-area]:not([data-site-area=home]) :is(.panel,.answer,.box,.graph-panel),html[data-site-area=gaps] main :is(section,details),html[data-site-area=library] main section,html[data-site-area=study] main section{border-color:var(--border);background:var(--surface);box-shadow:var(--card-shadow)}
+html[data-site-area=assistant] .panel,html[data-site-area=gaps] .feature{border-top:4px solid var(--s1)}
+html[data-site-area]:not([data-site-area=home]) main :is(.sub,.small,.fine,.quiet,.ci,.eyebrow,footer,small,.badge){color:var(--ink-2)}
+html[data-site-area]:not([data-site-area=home]) main :is(select,textarea),html[data-site-area=assistant] .examples button,html[data-site-area=brands] .tabs button{color:var(--ink);background:var(--surface);border-color:var(--axis)}
+html[data-site-area=brands] .tabs button[aria-pressed=true],html[data-site-area=assistant] .send{color:white;background:#225bbd;border-color:#225bbd}
+html[data-site-area=gaps] main .explain,html[data-site-area=study] tbody tr:last-child{background:var(--surface-2);color:var(--ink)}
+html[data-site-area=gaps] .bar span:first-child,html[data-site-area=gaps] .k1{background:var(--s1)}
+html[data-site-area=gaps] .bar span:last-child,html[data-site-area=gaps] .k2{background:var(--s2)}
+html[data-site-area=brands] .graph-workbench,html[data-site-area=brands] .inspector,html[data-site-area=brands] .graph-filters label,html[data-site-area=brands] #graph-dialog{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+html[data-site-area=brands] .graph-filters select{background:transparent}
+html[data-site-area=brands] :is(.detail-copy,.detail-context,.mini-caption,.stickylabel,.detail-note,.inspector-head h3){color:var(--ink-2)}
+html[data-site-area=brands] :is(.expand-action,.step-controls button,.return-graph){background:var(--surface);color:var(--ink);border-color:var(--axis)}
+html[data-site-area=brands] .mini-comparison{border-color:var(--border)}
+html[data-site-area=brands] .mini-rail,html[data-site-area=brands] .benchrail,html[data-site-area=brands] .track{background:var(--grid)}
+html[data-site-area=brands] .mini-rail i{background:var(--s3)}html[data-site-area=brands] .mini-current .mini-rail i{background:var(--s1)}
+html[data-site-area=brands] summary,html[data-site-area=study] summary,html[data-site-area=library] summary{color:var(--s1)}
+html[data-site-area=row] table{max-width:100%;width:100%;overflow-wrap:anywhere;border-collapse:collapse}html[data-site-area=row] :is(td,th){padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+@media(max-width:900px){.project-row{flex-wrap:wrap;gap:8px;padding:10px 16px}.project-links{order:3;width:100%}.project-links a{padding:7px 8px}}
+@media(max-width:640px){html[data-site-area]:not([data-site-area=home]) main{padding:18px 12px 40px}.project-row{gap:5px}.project-links{gap:2px}.project-links a{font-size:12px}.project-id{font-size:14px}}
+@media print{.project-bar,.offline-help{display:none}}
+.context-card{margin:18px 0;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow)}
+.context-card h3{margin:0 0 7px;font-size:20px;color:var(--ink)}.context-card p{color:var(--ink-2);margin:6px 0}
+.context-controls{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:12px 0}
+.context-controls label{display:grid;gap:4px;color:var(--ink-2);font-weight:600;font-size:13px}
+.context-controls select{padding:7px 9px;border:1px solid var(--axis);border-radius:6px;color:var(--ink);background:var(--surface);font:inherit;max-width:100%}
+.context-card table{width:100%;border-collapse:collapse;font-size:14px}.context-card :is(td,th){text-align:left;padding:6px 4px;border-bottom:1px solid var(--grid)}
+.context-share{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}.context-rail{width:min(55%,200px);height:5px;border-radius:4px;background:var(--grid)}.context-rail i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.context-source{display:grid;gap:3px;margin:10px 0 0;font-size:13px;color:var(--ink-2)}.context-source a,.context-card a{color:var(--s1);text-underline-offset:3px}
+.context-readout{margin:10px 0}.context-readout strong{font-size:22px;color:var(--ink)}
+
+.section-menu{display:none}
+@media(min-width:761px){.site .tabs{flex-wrap:wrap;row-gap:2px}}
+@media(max-width:760px){.site .tabs{display:none}.section-menu{display:flex;align-items:center;gap:10px;padding-bottom:12px}.section-menu label{font-size:13px;color:var(--ink-2);font-weight:600}.section-menu select{font:600 14px system-ui;color:var(--ink);max-width:55%;border:1px solid var(--axis);padding:6px 9px;background:var(--surface);border-radius:6px}}
+@media print{.section-menu{display:none}}
+</style></head><body><!-- digital-site-nav --><div class="project-bar"><div class="project-row"><a class="project-id" href="Digital Device Spending Dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M6 17v-4m6 4V7m6 10v-7" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Device Spending in India</a><nav class="project-links" aria-label="Project navigation"><a data-page="home" href="Digital Device Spending Dashboard.html">Dashboard</a><a data-page="gaps" href="Device Spending Gap Explorer.html" aria-current="page">Spending gaps</a><a data-page="brands" href="Brand evidence graph.html#evidence-graph">Brand graph</a><a data-page="assistant" href="http://127.0.0.1:18746/assistant">Ask AI</a><a data-page="library" href="http://127.0.0.1:18746/library">Sources</a><a data-page="study" href="http://127.0.0.1:18746/study">RAG evaluation</a></nav><button type="button" class="site-theme" data-theme-control>Dark mode</button></div></div><div class="offline-help">To use Ask AI, Sources and RAG evaluation, start the local website with <strong>Start Evidence Assistant.command</strong> in the dashboard folder.</div><!-- /digital-site-nav --><main>
+<header><p class="eyebrow">India · Household Consumption Expenditure Survey 2022–23</p><h1>Device spending gap explorer</h1><p class="sub">How much of a spending gap comes from how many households buy, and how much from what buyers spend?</p></header>
+<div class="filters">
+<label>Household comparison<select id="pair"><option value="sector">Urban and rural households</option><option value="quintiles">Top and bottom consumption fifths</option></select></label>
+<label>Device category<select id="category"><option value="basket">All three device categories</option><option value="mobile">Mobile handsets · 623</option><option value="computer">Computers, tablets and peripherals · 622</option><option value="audio">Audio and Bluetooth devices · 035</option></select></label>
+</div>
+<p id="status" role="status" class="sr"></p>
+<section class="feature" id="result"><p id="direction" class="eyebrow"></p><h2>Annual acquisition spending gap</h2>
+<div class="lead"><div class="big" id="gap"></div><div class="quiet">per household over 365 days</div></div>
+<p class="ci" id="gapci"></p><div aria-hidden="true" class="bar"><span id="bar1"></span><span id="bar2"></span></div>
+<div class="twocol"><div><div><span class="key k1"></span>Difference in share buying</div><p class="amount" id="part"></p><p class="ci" id="partci"></p></div><div><div><span class="key k2"></span>Difference in spending per buyer</div><p class="amount" id="outlay"></p><p class="ci" id="outlayci"></p></div></div>
+<p class="explain" id="readout"></p><p class="sub" id="sensitivity"></p></section>
+<section id="sparse" hidden><h2>Too few buyers for a reliable comparison</h2><p id="smallMessage" class="sub"></p></section>
+<section><h2>Households behind the estimate</h2><table><thead><tr><th scope="col">Measure</th><th scope="col" id="col1"></th><th scope="col" id="col0"></th></tr></thead><tbody id="inputs"></tbody></table></section>
+<details><summary>How to read and reproduce the comparison</summary>
+<p>Annual acquisition spending includes first-hand and second-hand purchases. Repair costs are recorded separately. Category 622 groups PCs, laptops, tablets, peripherals and software. Category 035 groups headphones, earphones and Bluetooth devices or speakers.</p>
+<p>Average purchases per household equal the share that bought (p) multiplied by mean acquisition spending among buyers (m). For groups 1 and 0, the participation contribution is (p₁ − p₀) × (m₁ + m₀)/2. The buyer-spending contribution is (m₁ − m₀) × (p₁ + p₀)/2. The average of the two calculation orders splits their interaction equally. Both rupee contributions add exactly before rounding.</p>
+<p>All estimates use household survey weights. The approximate 95% confidence intervals use joint Taylor linearisation over the survey strata and first-stage sampling units. Fifths use national household-weighted monthly consumption per person after subtracting the device basket. Their intervals hold the estimated fifth boundaries fixed. The all-device buying rate counts each buying household once across the basket.</p>
+<p>These are observed group differences in 2022–23. The survey records an annual total per household, which can include multiple items. Brand, unit prices and the effect of a retail pilot cannot be inferred. The explorer withholds estimates if either group has fewer than <span id="threshold"></span> sampled buyers.</p>
+<p>Calculation in <strong>08_spending_gap.py</strong>. Table <strong>T15_spending_gap.csv</strong> contains the estimates and intervals. Group inputs are checked against project tables T03 and T04.</p></details>
+<footer>Source · <a href="https://microdata.gov.in/NADA/index.php/catalog/224">MoSPI HCES 2022–23, catalogue 224</a> · Household estimates for India</footer>
+<noscript>Enable JavaScript to select a comparison and view estimates.</noscript></main>
+<script>
+const data = {"rows": [{"pair": "sector", "category": "basket", "group1": "Urban", "group0": "Rural", "g1_n": 106732, "g1_buyers": 42669, "g1_p": 0.4028200065777497, "g1_m": 5561.5030663449725, "g1_per_hh": 2240.284701767257, "g0_n": 155014, "g0_buyers": 49774, "g0_p": 0.3196562815286656, "g0_m": 3747.378485060791, "g0_per_hh": 1197.8730720150568, "sparse": false, "gap": 1042.4116297522, "gap_lo": 908.9623459171509, "gap_hi": 1175.8609135872491, "participation": 387.0806329277999, "participation_lo": 332.39781345310496, "participation_hi": 441.76345240249486, "outlay": 655.3309968244002, "outlay_lo": 540.412705621191, "outlay_hi": 770.2492880276095, "outlay_minus_participation": 268.25036389660033, "outlay_minus_participation_lo": 147.48556173368587, "outlay_minus_participation_hi": 389.0151660595148, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.3547491516820461, "omission_part_share_max": 0.405601883845212}, {"pair": "sector", "category": "mobile", "group1": "Urban", "group0": "Rural", "g1_n": 106732, "g1_buyers": 12708, "g1_p": 0.123866811551149, "g1_m": 14453.246114494705, "g1_per_hh": 1790.277512766493, "g0_n": 155014, "g0_buyers": 16673, "g0_p": 0.1084552302936406, "g0_m": 9551.79973536892, "g0_per_hh": 1035.942640018172, "sparse": false, "gap": 754.334872748321, "gap_lo": 653.5637991207859, "gap_hi": 855.1059463758561, "participation": 184.9778573526943, "participation_lo": 102.62535699817812, "participation_hi": 267.33035770721045, "outlay": 569.3570153956267, "outlay_lo": 491.0619129460929, "outlay_hi": 647.6521178451605, "outlay_minus_participation": 384.3791580429324, "outlay_minus_participation_lo": 259.20206155798803, "outlay_minus_participation_hi": 509.5562545278768, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.2142732446956687, "omission_part_share_max": 0.3087356628182001}, {"pair": "sector", "category": "computer", "group1": "Urban", "group0": "Rural", "g1_n": 106732, "g1_buyers": 841, "g1_p": 0.0067958849363564, "g1_m": 33425.46099880681, "g1_per_hh": 227.15558689256235, "g0_n": 155014, "g0_buyers": 272, "g0_p": 0.0018666942035561, "g0_m": 32885.254126733635, "g0_per_hh": 61.38671326084447, "sparse": false, "gap": 165.7688736317179, "gap_lo": 112.39095987752358, "gap_hi": 219.1467873859122, "participation": 163.42908124108862, "participation_lo": 119.15193679724564, "participation_hi": 207.7062256849316, "outlay": 2.3397923906292757, "outlay_lo": -46.48506772489126, "outlay_hi": 51.164652506149814, "outlay_minus_participation": -161.08928885045935, "outlay_minus_participation_lo": -237.5056699087899, "outlay_minus_participation_hi": -84.6729077921288, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.8707171864231863, "omission_part_share_max": 1.08543654373736}, {"pair": "sector", "category": "audio", "group1": "Urban", "group0": "Rural", "g1_n": 106732, "g1_buyers": 35412, "g1_p": 0.3324465515033551, "g1_m": 670.3381373650752, "g1_per_hh": 222.8516021082017, "g0_n": 155014, "g0_buyers": 39014, "g0_p": 0.250245685764393, "g0_m": 401.78002841057, "g0_per_hh": 100.5437187360404, "sparse": false, "gap": 122.30788337216124, "gap_lo": 111.79245639142836, "gap_hi": 132.8233103528941, "participation": 44.0645207006131, "participation_lo": 37.87031173020014, "participation_hi": 50.25872967102606, "outlay": 78.24336267154814, "outlay_lo": 70.78852612039778, "outlay_hi": 85.6981992226985, "outlay_minus_participation": 34.17884197093504, "outlay_minus_participation_lo": 25.386150633244455, "outlay_minus_participation_hi": 42.971533308625624, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.3391268477998685, "omission_part_share_max": 0.3931996061733146}, {"pair": "quintiles", "category": "basket", "group1": "Top fifth", "group0": "Bottom fifth", "g1_n": 60405, "g1_buyers": 26690, "g1_p": 0.4434220062510896, "g1_m": 7533.954144269566, "g1_per_hh": 3340.721061655722, "g0_n": 45130, "g0_buyers": 10913, "g0_p": 0.2423118163465938, "g0_m": 2224.4500713575453, "g0_per_hh": 539.0105371629571, "sparse": false, "gap": 2801.710524492765, "gap_lo": 2565.0201844145763, "gap_hi": 3038.400864570954, "participation": 981.2572624848004, "participation_lo": 885.1726589073238, "participation_hi": 1077.3418660622767, "outlay": 1820.453262007965, "outlay_lo": 1650.4978388891393, "outlay_hi": 1990.40868512679, "outlay_minus_participation": 839.1959995231643, "outlay_minus_participation_lo": 697.0275195497514, "outlay_minus_participation_hi": 981.3644794965772, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.3371718528497905, "omission_part_share_max": 0.4032635068975589}, {"pair": "quintiles", "category": "mobile", "group1": "Top fifth", "group0": "Bottom fifth", "g1_n": 60405, "g1_buyers": 9301, "g1_p": 0.1598324745696632, "g1_m": 16149.775485445414, "g1_per_hh": 2581.258579583225, "g0_n": 45130, "g0_buyers": 3123, "g0_p": 0.0720231770237172, "g0_m": 6787.761797353712, "g0_per_hh": 488.8761695256315, "sparse": false, "gap": 2092.382410057594, "gap_lo": 1949.7455180892064, "gap_hi": 2235.0193020259812, "participation": 1007.0645181182692, "participation_lo": 914.3634599959448, "participation_hi": 1099.765576240594, "outlay": 1085.3178919393245, "outlay_lo": 994.2491892277674, "outlay_hi": 1176.3865946508815, "outlay_minus_participation": 78.2533738210551, "outlay_minus_participation_lo": -37.62892262981653, "outlay_minus_participation_hi": 194.13567027192676, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.4647329907958571, "omission_part_share_max": 0.5049438574461327}, {"pair": "quintiles", "category": "computer", "group1": "Top fifth", "group0": "Bottom fifth", "g1_n": 60405, "g1_buyers": 803, "g1_p": null, "g1_m": null, "g1_per_hh": null, "g0_n": 45130, "g0_buyers": 8, "g0_p": null, "g0_m": null, "g0_per_hh": null, "sparse": true, "gap": null, "gap_lo": null, "gap_hi": null, "participation": null, "participation_lo": null, "participation_hi": null, "outlay": null, "outlay_lo": null, "outlay_hi": null, "outlay_minus_participation": null, "outlay_minus_participation_lo": null, "outlay_minus_participation_hi": null, "omissions_total": null, "omissions_valid": null, "omission_part_share_min": null, "omission_part_share_max": null}, {"pair": "quintiles", "category": "audio", "group1": "Top fifth", "group0": "Bottom fifth", "g1_n": 60405, "g1_buyers": 21426, "g1_p": 0.3525636058203767, "g1_m": 837.8941470251227, "g1_per_hh": 295.4109817709662, "g0_n": 45130, "g0_buyers": 8670, "g0_p": 0.1906562679882801, "g0_m": 251.43925605149323, "g0_per_hh": 47.93847018452728, "sparse": false, "gap": 247.4725115864389, "gap_lo": 232.48319703308903, "gap_hi": 262.4618261397888, "participation": 88.18553565185658, "participation_lo": 79.81352823430424, "participation_hi": 96.55754306940892, "outlay": 159.28697593458233, "outlay_lo": 149.6776985213275, "outlay_hi": 168.89625334783716, "outlay_minus_participation": 71.10144028272575, "outlay_minus_participation_lo": 61.092549713356185, "outlay_minus_participation_hi": 81.11033085209532, "omissions_total": 36.0, "omissions_valid": 36.0, "omission_part_share_min": 0.3408189982504974, "omission_part_share_max": 0.4115140999672034}], "categories": {"basket": "All three device categories", "mobile": "Mobile handsets", "computer": "Computers, tablets and peripherals", "audio": "Audio and Bluetooth devices"}, "sample": 261746, "small": 100};
+const el = id => document.getElementById(id);
+const number = new Intl.NumberFormat('en-IN', {maximumFractionDigits:0});
+const inr = n => (n < 0 ? '−₹' : '₹') + number.format(Math.abs(n));
+const pct = n => (100 * n).toFixed(1) + '%';
+const interval = (r,k) => '95% CI ' + inr(r[k+'_lo']) + ' to ' + inr(r[k+'_hi']);
+function show() {
+  const r = data.rows.find(x=>x.pair===el('pair').value && x.category===el('category').value);
+  const context = r.group1+' minus '+r.group0+' · '+data.categories[r.category];
+  el('direction').textContent=context;
+  el('result').hidden=r.sparse;
+  el('sparse').hidden=!r.sparse;
+  el('status').textContent=context+'. '+(r.sparse?'Too few buyers for a reliable comparison.':'Gap '+inr(r.gap)+' per household.');
+  el('col1').textContent=r.group1; el('col0').textContent=r.group0;
+  const rows=[['Sample households','n',v=>number.format(v)],['Sample households buying','buyers',v=>number.format(v)]];
+  if(r.sparse) {
+    el('smallMessage').textContent='Only '+Math.min(r.g1_buyers,r.g0_buyers)+' sampled households bought in the smaller buyer group. This display requires at least '+data.small+' buyers in each group. Choose another comparison to see estimates.';
+  } else {
+    el('gap').textContent=inr(r.gap); el('gapci').textContent=interval(r,'gap');
+    el('part').textContent=inr(r.participation)+' · '+pct(r.participation/r.gap);
+    el('outlay').textContent=inr(r.outlay)+' · '+pct(r.outlay/r.gap);
+    el('partci').textContent=interval(r,'participation'); el('outlayci').textContent=interval(r,'outlay');
+    el('bar1').style.width=pct(r.participation/r.gap);
+    el('bar2').style.width=pct(r.outlay/r.gap);
+    const larger=r.outlay>r.participation?'spending per buying household':'the share of households buying';
+    const differenceClear=r.outlay_minus_participation_lo>0 || r.outlay_minus_participation_hi<0;
+    el('readout').textContent='The larger estimated contribution comes from '+larger+'. '+(differenceClear?'The 95% interval for the difference between the two contributions excludes zero.':'The 95% interval for the difference between the contributions includes zero, so their ordering is uncertain.');
+    const offset=r.omission_part_share_max>1?' A share above 100% means the buyer-spending component offsets part of the participation gap.':'';
+    el('sensitivity').textContent='Leaving out one state or union territory at a time, the share attributed to participation ranges from '+pct(r.omission_part_share_min)+' to '+pct(r.omission_part_share_max)+' across '+r.omissions_valid+' eligible comparisons out of '+r.omissions_total+'.'+offset;
+    rows.push(['Households buying','p',pct],['Mean spending per buyer','m',inr],['Mean spending per household','per_hh',inr]);
+  }
+  el('inputs').replaceChildren(...rows.map(([label,key,format])=>{
+    const tr=document.createElement('tr'), th=document.createElement('th');
+    th.scope='row'; th.textContent=label; tr.append(th);
+    for(const group of ['g1','g0']) {const td=document.createElement('td'); td.textContent=format(r[group+'_'+key]); tr.append(td);}
+    return tr;
+  }));
+}
+const params=new URLSearchParams(location.search);
+for(const key of ['pair','category']){
+  if(Array.from(el(key).options).some(o=>o.value===params.get(key))) el(key).value=params.get(key);
+}
+el('threshold').textContent=data.small;
+el('category').addEventListener('change',show); el('pair').addEventListener('change',show); show();
+</script><script>(() => {
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  const control = document.querySelector('[data-theme-control]');
+  let choice;
+  try { choice = localStorage.getItem('dds-theme'); } catch { /* Standalone file storage can be disabled. */ }
+  function paint() {
+    const dark = choice === 'dark' || (choice !== 'light' && preference.matches);
+    root.dataset.color = dark ? 'dark' : 'light';
+    control.textContent = dark ? 'Light mode' : 'Dark mode';
+    control.setAttribute('aria-pressed', String(dark));
+  }
+  control.addEventListener('click', () => {
+    choice = root.dataset.color === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dds-theme', choice); } catch { /* Keep this page's choice. */ }
+    paint();
+  });
+  preference.addEventListener('change', paint);
+  paint();
+})();
+</script></body></html>

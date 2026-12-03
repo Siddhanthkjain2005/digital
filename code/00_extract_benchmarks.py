@@ -4,7 +4,7 @@ These official numbers are used only to VALIDATE our own processing of the
 unit-level data (sample counts, MPCE, durable-goods spending, standard errors).
 They are never used as analysis inputs.
 
-Source PDF : output/sources/HCES Report 591.pdf
+Source PDF : data/sources/HCES Report 591.pdf
 Tables used: Table 1.1 (p. 11), Statement 1 (p. S1), Statements 3R/3U rows 30 and 32
              (pp. S4-S15), Table C1 (p. C1).
 Requires   : the `pdftotext` command (poppler). Run once; outputs go to code/reference/.

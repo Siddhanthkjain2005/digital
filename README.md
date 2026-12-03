@@ -2,6 +2,14 @@
 
 Phase II of the Principles of Management and Economics project at RV College of Engineering. Using India's Household Consumption Expenditure Survey (HCES) 2022–23, the study examines which households buy mobile phones, computers or tablets, and audio accessories, how much they spend, and how these patterns vary across household spending groups and states.
 
+## Open the website
+
+From the repository root, run `python3 code/assistant/serve.py --open` or double-click `dashboard/Start Evidence Assistant.command` on macOS. The [local website](http://127.0.0.1:18746/) includes the dashboard, spending-gap explorer, brand evidence graph, [AI question box](http://127.0.0.1:18746/assistant), source library and RAG evaluation. The checked-in results are sufficient to start the site.
+
+Use **Market brief** or **Company planner** to compare published Indian shipment shares in Q1 and Q2 2023. Select a vendor to trace the figure to its publication and the corresponding HCES item. **What they buy** shows national brand context alongside each household category. **Who buys** breaks annual spending differences into purchase participation and spending per buyer. The planner keeps its capture assumptions independent of the external national market shares.
+
+The dashboard, gap explorer and graph also open as standalone HTML files in the `dashboard` folder. AI answers and the source library use the local server. Set the server-side `GROQ_API_KEY` for Groq answers. Without a key the assistant retrieves and cites local evidence. The optional dense retrieval setup and matched evaluations are documented in [the research brief](reports/Document%20linked%20RAG%20benchmark.md).
+
 ## Start here
 
 1. **Get the project overview.** Download the [Phase II presentation](presentation/Digital%20Device%20Expenditure%20-%20Phase%20II%20Presentation.pptx) for the research question, methods and findings.
@@ -53,5 +61,7 @@ python code/07_dashboard.py --build
 ```
 
 The expanded comparison uses shared survey-cluster folds. Its tables appear after the comparison run completes.
+
+The [brand observations](data/sources/india_brand_shipments_2023.csv) and [source register](data/sources/india_brand_sources.json) give the quarter, tracker and publication for each figure. Rebuild the two offline explorers using `python code/08_spending_gap.py --build` and `python code/assistant/export_graph.py`. After recreating the household file, `python code/09_brand_context.py` adds the national benchmarks and category links.
 
 **Project team** · Rajath V Shanbhogue and Siddhanth K Jain, with faculty guidance from Prof. Nandini B.

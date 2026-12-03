@@ -1,0 +1,6 @@
+method,k,n_answerable,recall_at_3,full_at_3,mrr_at_3,pilot_n,pilot_exact,pilot_supported_exact,pilot_supported_n,pilot_outside_correct,pilot_outside_n
+BM25,3,28,0.5357,14,0.494,10,6,4,8,2,2
+Dense MiniLM,3,28,0.6607,16,0.5893,10,7,5,8,2,2
+Hybrid RRF,3,28,0.6071,14,0.6071,10,6,4,8,2,2
+Earlier assistant,3,28,0.6607,16,0.75,10,7,5,8,2,2
+Document-linked RAG,3,28,0.8929,25,0.8929,10,8,6,8,2,2

@@ -1,0 +1,65 @@
+/* Digital Device Spending dashboard - styles.
+   Colours follow a validated chart palette (categorical slots blue / orange / aqua, a one-hue blue
+   ramp for magnitude, blue-red diverging with a grey midpoint); dark mode has its own steps. */
+:root {
+  color-scheme: light;
+  --page: #eef3f9;
+  --surface: #ffffff;
+  --surface-2: #edf3f9;
+  --ink: #122139;
+  --ink-2: #455771;
+  --muted: #586a83;
+  --grid: #e0e8f3;
+  --axis: #aabbd0;
+  --border: #d8e3ef;
+  --s1: #225bbd;
+  --s2: #b75222;
+  --s3: #007e6d;
+  --gray-mark: #9baec4;
+  --accent-wash: #e7f0ff;
+  --div-neg: #b83d4d;
+  --div-mid: #eef2f8;
+  --div-pos: #225bbd;
+  --seq-1: #e3edff;
+  --seq-2: #bfd5ff;
+  --seq-3: #8db7fa;
+  --seq-4: #558ae1;
+  --seq-5: #316bc6;
+  --seq-6: #1c4e9e;
+  --good: #007259;
+  --header-wash: #dceaff;
+  --hero-glow: #c7e4f7;
+  --card-shadow: 0 1px 2px #1c3c6408, 0 7px 18px #1c3c6406;
+  --shadow: 0 8px 28px #19385928;
+}
+:root[data-color="dark"] {
+  color-scheme: dark;
+  --page: #0a1524;
+  --surface: #121e31;
+  --surface-2: #192940;
+  --ink: #f2f6fc;
+  --ink-2: #b5c6db;
+  --muted: #95abc5;
+  --grid: #263850;
+  --axis: #506780;
+  --border: #293d55;
+  --s1: #94baff;
+  --s2: #ffb484;
+  --s3: #68d8bf;
+  --gray-mark: #506782;
+  --accent-wash: #243d62;
+  --div-neg: #f18090;
+  --div-mid: #2c3d51;
+  --div-pos: #94baff;
+  --seq-1: #203959;
+  --seq-2: #2a4f7b;
+  --seq-3: #38669a;
+  --seq-4: #527fb7;
+  --seq-5: #73a1df;
+  --seq-6: #a6c8fa;
+  --good: #6bd6b6;
+  --header-wash: #203a61;
+  --hero-glow: #263a61;
+  --card-shadow: 0 1px 2px #0003, 0 7px 18px #0002;
+  --shadow: 0 8px 29px #0007;
+}

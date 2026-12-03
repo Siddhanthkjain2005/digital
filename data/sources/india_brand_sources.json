@@ -1,0 +1,39 @@
+{
+  "cp-phones": {
+    "publisher": "Counterpoint Research",
+    "title": "India smartphone shipments by brand",
+    "locator": "Historical table Q4 2022–Q1 2024 · columns Q1 and Q2 2023",
+    "url": "https://counterpointresearch.com/en/insights/india-smartphone-share",
+    "coverage": "Top five named brands and Others. Percentages use the Q4 2022–Q1 2024 table vintage."
+  },
+  "canalys-pc-q1": {
+    "publisher": "Canalys",
+    "title": "India PC shipments including tablets, Q1 2023",
+    "locator": "Canalys vendor table reproduced by Display Daily · Q1 2023 market share (%)",
+    "url": "https://displaydaily.com/indian-pc-market-plunges-by-35-in-q123-yet-optimism-abounds-for-future-growth/",
+    "publisher_url": "https://omdia.tech.informa.com/om140602/indian-pc-shipments-above-prepandemic-levels-despite-35-fall-in-q1-2023",
+    "coverage": "Desktops, notebooks and tablets, including commercial shipments. Percentages are rounded."
+  },
+  "canalys-pc-q2": {
+    "publisher": "Canalys",
+    "title": "India PC shipments including tablets, Q2 2023",
+    "locator": "Canalys vendor table reproduced by Display Daily · Q2 2023 market share",
+    "url": "https://displaydaily.com/indian-pc-shipments-drop-by-15-import-restrictions-set-to-impact-market/",
+    "coverage": "Desktops, notebooks and tablets, including commercial shipments. Percentages are rounded."
+  },
+  "cp-tws-q1": {
+    "publisher": "Counterpoint Research",
+    "title": "India TWS Shipment by Model Tracker, Q1 2023",
+    "locator": "Public report overview · boAt rank and Boult Audio share",
+    "url": "https://counterpointresearch.com/en/reports/india-tws-shipment-by-model-tracker-q1-2023",
+    "coverage": "Public overview reports the leader and the runner-up’s share. The remaining percentages are unavailable here."
+  },
+  "cp-tws-q2": {
+    "publisher": "Counterpoint Research",
+    "title": "India true wireless earbud shipments, Q2 2023",
+    "locator": "Counterpoint tracker figures reported by ETTelecom · top five brands",
+    "url": "https://telecom.economictimes.indiatimes.com/amp/news/devices/oneplus-captures-third-rank-for-first-time-in-indias-tws-market-in-q2-2023-counterpoint/103600148",
+    "publisher_url": "https://counterpointresearch.com/en/reports/indias-q2-2023-tws-shipments-up-34-captures-15-global-share",
+    "coverage": "Named top five brands only. The unreported remainder is excluded."
+  }
+}

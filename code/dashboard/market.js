@@ -23,7 +23,7 @@
   };
   const crore = n => (n < 0 ? '−' : '') + '₹' + (Math.abs(n) / 1e7).toLocaleString('en-IN', {maximumFractionDigits: 2}) + ' cr';
   const interval = (lo, hi, format) => format(lo) + '–' + format(hi);
-  const aboutSource = 'HCES 2022–23 state aggregates. Projected numbers apply your assumptions to the historical survey-period annual market; no brand share, recent sales or future growth is measured.';
+  const aboutSource = 'HCES 2022–23 state aggregates. Projected numbers apply your assumptions to the historical survey-period annual market; company capture is a planning assumption. National shipment benchmarks appear separately below.';
   const categoryNames = { mobile: 'Mobile handsets', computer: 'Computers & tablets', audio: 'Personal audio' };
   const people = r => r.est_households_mn * 1e6;
   const volume = r => people(r) * r.participation_pct / 100;
@@ -137,7 +137,9 @@
     const categoryBars = node('div', { class: 'market-category-bars' });
     categories.append(categorySettings, categoryStatus, categoryBars, compare,
       text('p', 'One household can buy in several categories. Use each row for assortment and inventory planning without summing the buyer counts across rows.', 'digital-note'));
-    panel.append(node('div', { class: 'digital-stack' }, assumptions, geographyCard, list, categories));
+    const planningSections = node('div', { class: 'digital-stack' }, assumptions, geographyCard, list, categories);
+    panel.append(planningSections);
+    const setSurveyPopulation = window.deviceEvidence.vendorCard(planningSections);
     let args = { reach: 0.2, share: 0.02, margin: 0.18, cost: 2e7 };
 
     function plan(row) {
@@ -198,6 +200,7 @@
     }
 
     function renderCategories() {
+      setSurveyPopulation(sector.control.value);
       const rows = tables.E08_category_profiles.filter(r => r.sector === sector.control.value && r.group === quintile.control.value);
       const maximum = Math.max(...rows.map(r => r.participation_pct_hi), 1);
       categoryBars.replaceChildren(...rows.map(r => {

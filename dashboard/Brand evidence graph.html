@@ -1,0 +1,543 @@
+<!doctype html><html data-site-area="brands" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brand market explorer · India</title>
+<style>
+:root{--ink:#172f2a;--muted:#466059;--green:#12604f;--sand:#99541f;--line:#cddbd2;--paper:#f7f7f2;--radius:10px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:26px 28px 54px}a{color:var(--green);text-underline-offset:3px}nav,.downloads,.tabs,.controls,.legend{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}nav{font-size:14px}.intro{padding:28px 0 20px}.kicker{margin:0;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.05em}h1{font-size:clamp(35px,5vw,57px);font-weight:650;letter-spacing:-.055em;line-height:1.04;margin:7px 0 10px}h2{font-size:23px;letter-spacing:-.03em;line-height:1.2;margin:0 0 5px}h3{font-size:17px;margin:0}.intro p:last-child{max-width:760px;color:var(--muted);margin:0}.tabs{gap:8px;margin:0 0 15px}.tabs button,select{font:inherit}.tabs button{border:1px solid var(--line);border-radius:22px;background:white;padding:7px 15px;color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}:focus-visible{outline:3px solid #247eac;outline-offset:3px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.box{background:#fff;padding:20px;border:1px solid var(--line);border-radius:var(--radius);min-width:0}.sub,.fine{color:var(--muted);margin:4px 0 12px}.fine,summary,.legend{font-size:13px}.legend{margin:12px 0}.sw{width:12px;height:9px;display:inline-block;margin-right:5px;border-radius:2px}.q1{background:var(--sand)}.q2{background:var(--green)}.bars{display:grid;gap:8px}.brandrow{display:grid;grid-template-columns:73px 1fr;align-items:center;gap:8px}.brandname{font-size:14px;font-weight:600}.barline{display:flex;align-items:center;gap:6px;min-height:19px;font-size:12px;font-variant-numeric:tabular-nums}.bar{height:7px;display:inline-block;border-radius:3px}.barvalue{white-space:nowrap}.blank{font-size:11px;color:var(--muted)}.legendline{padding:2px 0}.section{margin-top:16px}.stickylabel{display:block;font-size:12px;font-weight:650;color:var(--muted)}select{margin-top:4px;background:white;color:var(--ink);padding:6px 16px 6px 9px;border:1px solid #9aafa5;border-radius:5px;max-width:100%}.controls{margin:15px 0}.hhrow{margin:16px 0}.hhtop{display:flex;justify-content:space-between;font-size:14px}.track{height:5px;background:#e9eee8;position:relative;margin:7px 0}.interval{position:absolute;top:0;height:5px;background:#609581}.point{position:absolute;top:-3px;width:11px;height:11px;background:var(--green);border-radius:50%;transform:translateX(-50%)}.hhtop b{font-variant-numeric:tabular-nums}.call{border-left:3px solid var(--green);padding-left:12px}.diagram{width:100%;height:auto;background:#f6f9f6;border:1px solid var(--line);border-radius:7px;display:block}.trail{padding-left:22px;color:var(--muted);font-size:14px}.trail li{margin:4px 0}.sourcebox{margin-top:10px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}summary{color:var(--green);cursor:pointer;font-weight:650;margin:10px 0}.downloads{margin:16px 0}.badge{color:var(--muted);font-size:13px}.sronly{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}.benchrow{display:grid;grid-template-columns:105px 1fr 48px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.benchrail{height:9px;background:#e6eee7;border-radius:4px}.benchfill{display:block;height:100%;background:#749387;border-radius:4px}.benchrow:last-child .benchfill{background:var(--green)}@media(max-width:740px){main{padding:18px 12px 40px}.grid{grid-template-columns:1fr}.box{padding:16px}.intro{padding-top:20px}.trail{color:var(--ink)}.controls{gap:10px}.tabs{gap:5px}.tabs button{padding:7px 10px;font-size:14px}}@media print{main{padding:0}.tabs,.controls,nav,.downloads{display:none}.box{break-inside:avoid}.diagram{max-height:195px}}
+.graph-panel{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;padding:22px;scroll-margin:10px}
+.graph-heading,.dialog-heading,.inspector-head,.network-bar,.mini-caption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.graph-heading h2,.dialog-heading h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.045em;line-height:1.1}
+.graph-heading .sub{margin:6px 0 0;font-size:14px}
+.expand-action,.step-controls button,.return-graph{background:#fff;border:1px solid #c6d4ca;border-radius:7px;color:#26483e;font:600 13px/1.2 system-ui;cursor:pointer}
+.expand-action{padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.expand-action span{font-size:17px}.expand-action:hover,.step-controls button:hover,.return-graph:hover{background:#edf4ee}
+.graph-filters{margin:18px 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.graph-filters label{display:flex;align-items:center;gap:6px;border:1px solid #d4ded6;border-radius:7px;background:#fbfcf8;padding:0 6px 0 10px}
+.graph-filters select{background:transparent;padding:6px 4px 6px 0;cursor:pointer;margin:0;border:0;font-size:13px;font-weight:650}
+.graph-filters .stickylabel{font-size:12px;font-weight:500;color:#4b655b}
+.graph-workbench{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(260px,1fr);gap:0;overflow:hidden;border:1px solid #c8d5cc;border-radius:12px;background:#f7f9f4}
+.network{min-width:0;display:flex;flex-direction:column;justify-content:space-between;color:#f0f7f5;position:relative;isolation:isolate;background-color:#10262b;background-image:radial-gradient(ellipse at 40% 26%,rgba(54,100,92,.22),transparent 65%),radial-gradient(circle at 1px 1px,rgba(151,191,181,.13) .8px,transparent 1px);background-size:auto,15px 15px}
+.network-bar{padding:16px 16px 0;flex-wrap:wrap;gap:8px}.map-title{font-size:13px;font-weight:650;display:flex;align-items:center;gap:6px;color:#dcece7}.map-symbol{font-size:17px;color:#86c4b4}
+.lenses{display:inline-flex;gap:2px;padding:3px;border:1px solid #42605e;background:#122c30;border-radius:20px}
+.lenses button{cursor:pointer;font:550 12px/1.3 system-ui;color:#c3d7d1;background:transparent;border:0;border-radius:18px;padding:6px 10px}
+.lenses button:hover{background:#254347}.lenses button[aria-pressed=true]{background:#d9eee7;color:#14372e}
+.network :focus-visible{outline:3px solid #faf0b2;outline-offset:2px}
+#diagram{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.map-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:0 16px 14px;color:#c6dbd5;font-size:11px}
+.map-key span{display:inline-flex;align-items:center;gap:6px}.key-point{width:8px;height:8px;border-radius:50%}.market-key{background:#f5c07e}.source-key{background:#cdbbfa}.survey-key{background:#89e3d2}.overlap-key i{display:inline-block;width:17px;border-top:2px dashed #91ada5}
+.net-node{cursor:pointer;outline:none!important}.net-node,.net-link{transition:opacity .18s ease}
+.net-node .halo{fill:none;stroke:var(--node-color);stroke-width:1;opacity:.2}
+.net-node .core{fill:var(--node-fill);stroke:var(--node-color);stroke-width:1.6}
+.net-node .glyph{fill:none;stroke:var(--node-color);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.net-node text,.net-link text{font-family:system-ui,-apple-system,sans-serif;text-anchor:middle}
+.net-node .node-value{font-size:16px;font-weight:680;fill:#f7fbf6}
+.net-node .node-kind{font-size:11.5px;fill:#b5cdc5}.net-node .monogram{fill:var(--node-color);font-size:22px;font-weight:700}
+.net-node .active-ring{stroke:var(--node-color);fill:none;stroke-width:2;opacity:0}
+.net-node[aria-pressed=true] .active-ring,.net-node:hover .active-ring{opacity:.95}
+.net-node[aria-pressed=true] .core{fill:var(--node-color)}.net-node[aria-pressed=true] .glyph{stroke:#153334}.net-node[aria-pressed=true] .monogram{fill:#153334}
+.net-node:focus-visible .active-ring{stroke:white;stroke-width:3;opacity:1;stroke-dasharray:4 2}
+.net-node.is-muted{opacity:.42}.net-node.is-muted:hover,.net-node.is-muted:focus-visible{opacity:.9}
+.net-link path{fill:none;stroke-width:1.7}.net-link text{fill:#c1d3cc;font-size:11px;paint-order:stroke;stroke:#142c30;stroke-width:5px;stroke-linejoin:round}
+.net-link.is-linked path{stroke-width:2.6}.net-link.is-muted{opacity:.2}
+
+.inspector{min-width:0;display:flex;flex-direction:column;padding:18px 19px 16px;background:linear-gradient(135deg,#f4f7ef,#fbfcf7)}
+.inspector-head h3{font-size:13px;font-weight:650;color:#4e665b;line-height:1.25}.step-controls{display:flex;gap:4px}.step-controls button{width:28px;height:28px;display:grid;place-items:center;font:22px/1 system-ui;padding:0}
+#node-detail{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.detail-value{margin:12px 0 3px;font-size:clamp(26px,3vw,38px);font-weight:650;letter-spacing:-.05em;line-height:1.05;overflow-wrap:anywhere}
+.detail-value.numeric{font-size:clamp(40px,4.1vw,57px);font-variant-numeric:tabular-nums}.detail-context{color:#406658;font-size:13px;font-weight:650;margin:0}
+.detail-copy{color:#364d43;font-size:14px;line-height:1.45;margin:10px 0}
+.mini-comparison{align-self:stretch;border-top:1px solid #d6dfd4;margin:1px 0 12px;padding-top:9px}
+.mini-caption{font-size:11px;color:#425d50;font-weight:650;line-height:1.4;margin:0 0 7px}
+.mini-row{display:grid;grid-template-columns:22px 1fr auto;gap:7px;align-items:center;font-size:12px;line-height:1.5}
+.mini-row b{font-weight:650;min-width:41px;text-align:right;font-variant-numeric:tabular-nums}
+.mini-rail{background:#dce5db;height:5px;border-radius:4px}.mini-rail i{display:block;background:#81a79b;height:100%;border-radius:4px}.mini-current .mini-rail i{background:#287861}
+.detail-note{margin:0 0 12px;color:#53685e;font-size:12px}.detail-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;margin-top:auto;padding:4px 0;text-underline-offset:4px}
+.return-graph{display:none}.source-trail{margin-top:13px}.source-trail summary{margin:0;padding:2px 0}
+#graph-dialog{margin:auto;border:1px solid #c2d2c8;padding:20px;border-radius:15px;width:min(1360px,95vw);max-width:96vw;max-height:94dvh;overflow:auto;background:#f8faf5;color:var(--ink)}
+#graph-dialog::backdrop{background:rgba(6,27,27,.8)}.dialog-heading{margin-bottom:16px}body:has(#graph-dialog[open]){overflow:hidden}
+@media(min-width:941px){#graph-dialog .inspector{padding:24px}#graph-dialog #diagram{max-height:57vh;min-height:280px}}
+@media(max-width:940px){.graph-workbench{grid-template-columns:1fr}.inspector{padding:15px 18px}.inspector-head{margin-bottom:0}.detail-value,.detail-value.numeric{margin-top:4px}.mini-comparison{max-width:360px}.return-graph{display:block;padding:6px 9px;margin:7px 0 0;align-self:flex-start;font-size:12px}}
+@media(min-width:641px) and (max-width:940px){#diagram{max-height:340px}}
+@media(max-width:640px){.graph-panel{padding:13px;border-radius:12px}.graph-heading{align-items:flex-start;gap:6px}.graph-heading h2{font-size:23px}.graph-heading .sub{font-size:13px}.expand-action{padding:6px 8px;font-size:12px}.graph-filters{gap:5px;margin:12px 0}.graph-filters label{padding-left:7px;gap:4px}.network-bar{padding:12px 12px 0;gap:9px}.map-title{font-size:12px}.lenses button{padding:6px 8px}.map-key{padding:0 12px 11px;font-size:10.5px;gap:4px 10px}.inspector{padding:12px 14px}.source-trail summary{font-size:12px}#graph-dialog{padding:10px;width:98vw;max-width:98vw}#graph-dialog .dialog-heading h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.net-node,.net-link{transition:none}}
+@media print{.network{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lenses,.step-controls,.expand-action,.return-graph{display:none}.graph-workbench{break-inside:avoid}}
+</style><style>/* Digital Device Spending dashboard - styles.
+   Colours follow a validated chart palette (categorical slots blue / orange / aqua, a one-hue blue
+   ramp for magnitude, blue-red diverging with a grey midpoint); dark mode has its own steps. */
+:root {
+  color-scheme: light;
+  --page: #eef3f9;
+  --surface: #ffffff;
+  --surface-2: #edf3f9;
+  --ink: #122139;
+  --ink-2: #455771;
+  --muted: #586a83;
+  --grid: #e0e8f3;
+  --axis: #aabbd0;
+  --border: #d8e3ef;
+  --s1: #225bbd;
+  --s2: #b75222;
+  --s3: #007e6d;
+  --gray-mark: #9baec4;
+  --accent-wash: #e7f0ff;
+  --div-neg: #b83d4d;
+  --div-mid: #eef2f8;
+  --div-pos: #225bbd;
+  --seq-1: #e3edff;
+  --seq-2: #bfd5ff;
+  --seq-3: #8db7fa;
+  --seq-4: #558ae1;
+  --seq-5: #316bc6;
+  --seq-6: #1c4e9e;
+  --good: #007259;
+  --header-wash: #dceaff;
+  --hero-glow: #c7e4f7;
+  --card-shadow: 0 1px 2px #1c3c6408, 0 7px 18px #1c3c6406;
+  --shadow: 0 8px 28px #19385928;
+}
+:root[data-color="dark"] {
+  color-scheme: dark;
+  --page: #0a1524;
+  --surface: #121e31;
+  --surface-2: #192940;
+  --ink: #f2f6fc;
+  --ink-2: #b5c6db;
+  --muted: #95abc5;
+  --grid: #263850;
+  --axis: #506780;
+  --border: #293d55;
+  --s1: #94baff;
+  --s2: #ffb484;
+  --s3: #68d8bf;
+  --gray-mark: #506782;
+  --accent-wash: #243d62;
+  --div-neg: #f18090;
+  --div-mid: #2c3d51;
+  --div-pos: #94baff;
+  --seq-1: #203959;
+  --seq-2: #2a4f7b;
+  --seq-3: #38669a;
+  --seq-4: #527fb7;
+  --seq-5: #73a1df;
+  --seq-6: #a6c8fa;
+  --good: #6bd6b6;
+  --header-wash: #203a61;
+  --hero-glow: #263a61;
+  --card-shadow: 0 1px 2px #0003, 0 7px 18px #0002;
+  --shadow: 0 8px 29px #0007;
+}
+.project-bar{background:var(--surface);border-bottom:1px solid var(--border);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.project-row{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.project-id{display:inline-flex;gap:9px;align-items:center;flex-shrink:0;color:var(--ink);text-decoration:none;font-weight:720;letter-spacing:-.025em}
+.project-id svg{width:26px;height:26px;color:#225bbd}
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:0;padding:0}
+.project-links a,.site-theme{border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 9px;text-decoration:none;font:600 13px/1.3 system-ui;color:var(--ink-2);white-space:nowrap}
+.project-links a:hover,.site-theme:hover{background:var(--surface-2);color:var(--ink)}
+.project-links a[aria-current=page]{background:var(--accent-wash);color:var(--s1)}
+.site-theme{margin-left:auto;cursor:pointer;border-color:var(--border);color:var(--ink)}
+.project-bar :focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.offline-help{font:12px/1.5 system-ui;background:var(--surface-2);color:var(--ink-2);padding:6px max(16px,calc((100vw - 1192px)/2));border-bottom:1px solid var(--border)}
+html[data-site-area]:not([data-site-area=home]){--bg:var(--page);--paper:var(--surface);--line:var(--border);--green:var(--s1);--pale:var(--accent-wash)}
+html[data-site-area]:not([data-site-area=home]) body{margin:0;padding:0;max-width:none;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-site-area]:not([data-site-area=home]) main{max-width:1240px;margin:auto;padding:26px 24px 52px}
+html[data-site-area=assistant] main,html[data-site-area=library] main,html[data-site-area=study] main,html[data-site-area=gaps] main,html[data-site-area=row] main{max-width:1040px}
+html[data-site-area]:not([data-site-area=home]) main h1{font-size:clamp(29px,4vw,45px);line-height:1.12;letter-spacing:-.045em;color:var(--ink)}
+html[data-site-area]:not([data-site-area=home]) main a{color:var(--s1)}
+html[data-site-area]:not([data-site-area=home]) :where(.context,.eyebrow,.kicker){color:var(--s1)}
+html[data-site-area]:not([data-site-area=home]) :is(.panel,.answer,.box,.graph-panel),html[data-site-area=gaps] main :is(section,details),html[data-site-area=library] main section,html[data-site-area=study] main section{border-color:var(--border);background:var(--surface);box-shadow:var(--card-shadow)}
+html[data-site-area=assistant] .panel,html[data-site-area=gaps] .feature{border-top:4px solid var(--s1)}
+html[data-site-area]:not([data-site-area=home]) main :is(.sub,.small,.fine,.quiet,.ci,.eyebrow,footer,small,.badge){color:var(--ink-2)}
+html[data-site-area]:not([data-site-area=home]) main :is(select,textarea),html[data-site-area=assistant] .examples button,html[data-site-area=brands] .tabs button{color:var(--ink);background:var(--surface);border-color:var(--axis)}
+html[data-site-area=brands] .tabs button[aria-pressed=true],html[data-site-area=assistant] .send{color:white;background:#225bbd;border-color:#225bbd}
+html[data-site-area=gaps] main .explain,html[data-site-area=study] tbody tr:last-child{background:var(--surface-2);color:var(--ink)}
+html[data-site-area=gaps] .bar span:first-child,html[data-site-area=gaps] .k1{background:var(--s1)}
+html[data-site-area=gaps] .bar span:last-child,html[data-site-area=gaps] .k2{background:var(--s2)}
+html[data-site-area=brands] .graph-workbench,html[data-site-area=brands] .inspector,html[data-site-area=brands] .graph-filters label,html[data-site-area=brands] #graph-dialog{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+html[data-site-area=brands] .graph-filters select{background:transparent}
+html[data-site-area=brands] :is(.detail-copy,.detail-context,.mini-caption,.stickylabel,.detail-note,.inspector-head h3){color:var(--ink-2)}
+html[data-site-area=brands] :is(.expand-action,.step-controls button,.return-graph){background:var(--surface);color:var(--ink);border-color:var(--axis)}
+html[data-site-area=brands] .mini-comparison{border-color:var(--border)}
+html[data-site-area=brands] .mini-rail,html[data-site-area=brands] .benchrail,html[data-site-area=brands] .track{background:var(--grid)}
+html[data-site-area=brands] .mini-rail i{background:var(--s3)}html[data-site-area=brands] .mini-current .mini-rail i{background:var(--s1)}
+html[data-site-area=brands] summary,html[data-site-area=study] summary,html[data-site-area=library] summary{color:var(--s1)}
+html[data-site-area=row] table{max-width:100%;width:100%;overflow-wrap:anywhere;border-collapse:collapse}html[data-site-area=row] :is(td,th){padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+@media(max-width:900px){.project-row{flex-wrap:wrap;gap:8px;padding:10px 16px}.project-links{order:3;width:100%}.project-links a{padding:7px 8px}}
+@media(max-width:640px){html[data-site-area]:not([data-site-area=home]) main{padding:18px 12px 40px}.project-row{gap:5px}.project-links{gap:2px}.project-links a{font-size:12px}.project-id{font-size:14px}}
+@media print{.project-bar,.offline-help{display:none}}
+.context-card{margin:18px 0;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--card-shadow)}
+.context-card h3{margin:0 0 7px;font-size:20px;color:var(--ink)}.context-card p{color:var(--ink-2);margin:6px 0}
+.context-controls{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:12px 0}
+.context-controls label{display:grid;gap:4px;color:var(--ink-2);font-weight:600;font-size:13px}
+.context-controls select{padding:7px 9px;border:1px solid var(--axis);border-radius:6px;color:var(--ink);background:var(--surface);font:inherit;max-width:100%}
+.context-card table{width:100%;border-collapse:collapse;font-size:14px}.context-card :is(td,th){text-align:left;padding:6px 4px;border-bottom:1px solid var(--grid)}
+.context-share{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}.context-rail{width:min(55%,200px);height:5px;border-radius:4px;background:var(--grid)}.context-rail i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.context-source{display:grid;gap:3px;margin:10px 0 0;font-size:13px;color:var(--ink-2)}.context-source a,.context-card a{color:var(--s1);text-underline-offset:3px}
+.context-readout{margin:10px 0}.context-readout strong{font-size:22px;color:var(--ink)}
+
+.section-menu{display:none}
+@media(min-width:761px){.site .tabs{flex-wrap:wrap;row-gap:2px}}
+@media(max-width:760px){.site .tabs{display:none}.section-menu{display:flex;align-items:center;gap:10px;padding-bottom:12px}.section-menu label{font-size:13px;color:var(--ink-2);font-weight:600}.section-menu select{font:600 14px system-ui;color:var(--ink);max-width:55%;border:1px solid var(--axis);padding:6px 9px;background:var(--surface);border-radius:6px}}
+@media print{.section-menu{display:none}}
+</style></head><body><!-- digital-site-nav --><div class="project-bar"><div class="project-row"><a class="project-id" href="Digital Device Spending Dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M6 17v-4m6 4V7m6 10v-7" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Device Spending in India</a><nav class="project-links" aria-label="Project navigation"><a data-page="home" href="Digital Device Spending Dashboard.html">Dashboard</a><a data-page="gaps" href="Device Spending Gap Explorer.html">Spending gaps</a><a data-page="brands" href="Brand evidence graph.html#evidence-graph" aria-current="page">Brand graph</a><a data-page="assistant" href="http://127.0.0.1:18746/assistant">Ask AI</a><a data-page="library" href="http://127.0.0.1:18746/library">Sources</a><a data-page="study" href="http://127.0.0.1:18746/study">RAG evaluation</a></nav><button type="button" class="site-theme" data-theme-control>Dark mode</button></div></div><div class="offline-help">To use Ask AI, Sources and RAG evaluation, start the local website with <strong>Start Evidence Assistant.command</strong> in the dashboard folder.</div><!-- /digital-site-nav --><main>
+<header class="intro"><p class="kicker">INDIA · JANUARY–JUNE 2023</p><h1>Brand market explorer</h1><p>Compare national vendor shipments across two quarters. Follow a brand through the evidence graph to the corresponding household survey category.</p></header>
+<div id="tabs" class="tabs" role="group" aria-label="Device market"></div><section id="evidence-graph" class="graph-panel" aria-labelledby="graph-heading">
+  <div class="graph-heading">
+    <div><h2 id="graph-heading">Brand evidence graph</h2><p class="sub">Select a point to inspect its evidence, or follow a path to its source.</p></div>
+    <button type="button" class="expand-action" id="expand-graph" aria-haspopup="dialog"><span aria-hidden="true">⛶</span> Expand graph</button>
+  </div>
+  <div class="controls graph-filters">
+    <label><span class="stickylabel">Brand</span><select id="brand"></select></label>
+    <label><span class="stickylabel">Quarter</span><select id="quarter"><option value="2023Q1">Q1 2023</option><option value="2023Q2" selected>Q2 2023</option></select></label>
+    <label><span class="stickylabel">Survey population</span><select id="group"><option>All India</option><option>Rural</option><option>Urban</option></select></label>
+  </div>
+  <div id="workbench-slot">
+    <div class="graph-workbench" id="workbench">
+      <div class="network">
+        <div class="network-bar">
+          <div class="map-title"><svg class="map-symbol" width="18" height="18" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 12 5-6 6 10-11-4"/><circle cx="5" cy="12" r="2.5" fill="#10262b"/><circle cx="11" cy="5" r="2.5" fill="#10262b"/><circle cx="17" cy="16" r="2.5" fill="#10262b"/></svg> Evidence paths</div>
+          <div id="lenses" class="lenses" role="group" aria-label="Highlight an evidence path">
+            <button type="button" data-lens="all" aria-pressed="true">All paths</button>
+            <button type="button" data-lens="source" aria-pressed="false">Shipment source</button>
+            <button type="button" data-lens="survey" aria-pressed="false">Survey link</button>
+          </div>
+        </div>
+        <svg id="diagram" role="group" aria-label="Interactive brand evidence graph. Select a point to inspect it. Arrow keys move between points."></svg>
+        <div class="map-key" aria-label="Point and line meanings">
+          <span><i class="key-point market-key"></i>Market tracker</span><span><i class="key-point source-key"></i>Publication</span>
+          <span><i class="key-point survey-key"></i>Household survey</span><span class="overlap-key"><i></i>Category overlap</span>
+        </div>
+      </div>
+      <aside class="inspector" aria-labelledby="detail-type">
+        <header class="inspector-head"><h3 id="detail-type"></h3><div class="step-controls">
+          <button type="button" id="prev-node" aria-label="Previous evidence point">‹</button>
+          <button type="button" id="next-node" aria-label="Next evidence point">›</button>
+        </div></header>
+        <div id="node-detail" role="region" aria-label="Selected evidence"></div>
+        <button type="button" class="return-graph" id="return-graph">↑ Back to selected point</button>
+      </aside>
+      <span class="sronly" id="graph-announcement" role="status"></span>
+    </div>
+  </div>
+  <details class="source-trail"><summary>Read the evidence trail and open the documents</summary><ol class="trail" id="trail"></ol><div id="links" class="downloads sourcebox"></div></details>
+</section>
+<dialog id="graph-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title">Brand evidence graph</h2><button type="button" class="expand-action" id="close-graph">Close <span aria-hidden="true">×</span></button></div><div id="dialog-slot"></div></dialog>
+<div class="grid" id="shipment-comparison"><section class="box"><h2 id="market-title"></h2><p class="sub">Share of units shipped in India</p><div class="legend"><span><i class="sw q1"></i>Q1 · Jan–Mar</span><span><i class="sw q2"></i>Q2 · Apr–Jun</span></div><div id="bars" class="bars"></div><p id="coverage" class="fine"></p><details><summary>Exact values and changes</summary><div class="scroll"><table><thead><tr><th>Brand</th><th>Q1</th><th>Q2</th><th>Change (pp)</th></tr></thead><tbody id="table"></tbody></table></div></details></section>
+<section class="box"><h2>Household purchases</h2><p class="sub" id="measure"></p><div id="hh"></div><p class="fine">Dot = survey-weighted estimate. Line = 95% confidence interval. Each household reported purchases over the previous 365 days.</p><p class="call" id="definition"></p><a href="/document/survey#page=219" target="_blank" rel="noopener">Read the official questionnaire, p. D47</a></section></div>
+
+<section class="box section"><h2>How well does the graph retrieve evidence?</h2><p class="sub">Questions with every required source among the first four results.</p><div id="bench"></div><p class="fine">Twelve project-authored questions about these brands, periods and survey links. Each method searched the same 278 records. This measures retrieval on this curated task set. Generalisation to new questions requires an independent test.</p><a href="/market/benchmark.csv" download>Inspect all benchmark results (CSV)</a></section>
+<div class="downloads"><a href="/market/observations.csv" download>Download brand observations (CSV)</a><a href="/market/graph.json" download>Download evidence graph (JSON)</a><a href="/market/figure.png" download>Download comparison figure (PNG)</a></div><p class="badge">Market shares repeat as national benchmarks in the enriched household file. Use the brand observations CSV for market totals or rankings.</p></main>
+<script type="application/json" id="graph-data">{"benchmark": [{"method": "BM25", "n": 12, "complete": 7}, {"method": "Dense MiniLM", "n": 12, "complete": 8}, {"method": "Brand graph", "n": 12, "complete": 12}], "observations": [{"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Samsung", "shipment_share_pct": "20", "named_brand_rank": "1", "source_id": "cp-phones", "id": "market-mobile-2023Q1-samsung", "line": 2}, {"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "vivo", "shipment_share_pct": "17", "named_brand_rank": "2", "source_id": "cp-phones", "id": "market-mobile-2023Q1-vivo", "line": 3}, {"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Xiaomi", "shipment_share_pct": "16", "named_brand_rank": "3", "source_id": "cp-phones", "id": "market-mobile-2023Q1-xiaomi", "line": 4}, {"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "OPPO", "shipment_share_pct": "12", "named_brand_rank": "4", "source_id": "cp-phones", "id": "market-mobile-2023Q1-oppo", "line": 5}, {"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "realme", "shipment_share_pct": "9", "named_brand_rank": "5", "source_id": "cp-phones", "id": "market-mobile-2023Q1-realme", "line": 6}, {"geography": "India", "quarter": "2023Q1", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Others", "shipment_share_pct": "26", "named_brand_rank": "", "source_id": "cp-phones", "id": "market-mobile-2023Q1-others", "line": 7}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Samsung", "shipment_share_pct": "18", "named_brand_rank": "1", "source_id": "cp-phones", "id": "market-mobile-2023Q2-samsung", "line": 8}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "vivo", "shipment_share_pct": "17", "named_brand_rank": "2", "source_id": "cp-phones", "id": "market-mobile-2023Q2-vivo", "line": 9}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Xiaomi", "shipment_share_pct": "15", "named_brand_rank": "3", "source_id": "cp-phones", "id": "market-mobile-2023Q2-xiaomi", "line": 10}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "realme", "shipment_share_pct": "12", "named_brand_rank": "4", "source_id": "cp-phones", "id": "market-mobile-2023Q2-realme", "line": 11}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "OPPO", "shipment_share_pct": "11", "named_brand_rank": "5", "source_id": "cp-phones", "id": "market-mobile-2023Q2-oppo", "line": 12}, {"geography": "India", "quarter": "2023Q2", "market": "Smartphones", "hces_category": "mobile", "hces_item_code": "623", "brand": "Others", "shipment_share_pct": "27", "named_brand_rank": "", "source_id": "cp-phones", "id": "market-mobile-2023Q2-others", "line": 13}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "HP", "shipment_share_pct": "25.6", "named_brand_rank": "1", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-hp", "line": 14}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Lenovo", "shipment_share_pct": "15.2", "named_brand_rank": "2", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-lenovo", "line": 15}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Dell", "shipment_share_pct": "12.1", "named_brand_rank": "3", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-dell", "line": 16}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Acer", "shipment_share_pct": "11.3", "named_brand_rank": "4", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-acer", "line": 17}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Samsung", "shipment_share_pct": "7.9", "named_brand_rank": "5", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-samsung", "line": 18}, {"geography": "India", "quarter": "2023Q1", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Others", "shipment_share_pct": "27.8", "named_brand_rank": "", "source_id": "canalys-pc-q1", "id": "market-computer-2023Q1-others", "line": 19}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "HP", "shipment_share_pct": "25.3", "named_brand_rank": "1", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-hp", "line": 20}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Lenovo", "shipment_share_pct": "16.5", "named_brand_rank": "2", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-lenovo", "line": 21}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Dell", "shipment_share_pct": "10.5", "named_brand_rank": "3", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-dell", "line": 22}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Acer", "shipment_share_pct": "10.1", "named_brand_rank": "4", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-acer", "line": 23}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Apple", "shipment_share_pct": "8.2", "named_brand_rank": "5", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-apple", "line": 24}, {"geography": "India", "quarter": "2023Q2", "market": "PCs including tablets", "hces_category": "computer", "hces_item_code": "622", "brand": "Others", "shipment_share_pct": "29.4", "named_brand_rank": "", "source_id": "canalys-pc-q2", "id": "market-computer-2023Q2-others", "line": 25}, {"geography": "India", "quarter": "2023Q1", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "boAt", "shipment_share_pct": "", "named_brand_rank": "1", "source_id": "cp-tws-q1", "id": "market-audio-2023Q1-boat", "line": 26}, {"geography": "India", "quarter": "2023Q1", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "Boult Audio", "shipment_share_pct": "12", "named_brand_rank": "2", "source_id": "cp-tws-q1", "id": "market-audio-2023Q1-boult-audio", "line": 27}, {"geography": "India", "quarter": "2023Q2", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "boAt", "shipment_share_pct": "40.1", "named_brand_rank": "1", "source_id": "cp-tws-q2", "id": "market-audio-2023Q2-boat", "line": 28}, {"geography": "India", "quarter": "2023Q2", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "Boult Audio", "shipment_share_pct": "9.6", "named_brand_rank": "2", "source_id": "cp-tws-q2", "id": "market-audio-2023Q2-boult-audio", "line": 29}, {"geography": "India", "quarter": "2023Q2", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "OnePlus", "shipment_share_pct": "8.4", "named_brand_rank": "3", "source_id": "cp-tws-q2", "id": "market-audio-2023Q2-oneplus", "line": 30}, {"geography": "India", "quarter": "2023Q2", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "Noise", "shipment_share_pct": "7.1", "named_brand_rank": "4", "source_id": "cp-tws-q2", "id": "market-audio-2023Q2-noise", "line": 31}, {"geography": "India", "quarter": "2023Q2", "market": "True wireless earbuds", "hces_category": "audio", "hces_item_code": "035", "brand": "Mivi", "shipment_share_pct": "4.9", "named_brand_rank": "5", "source_id": "cp-tws-q2", "id": "market-audio-2023Q2-mivi", "line": 32}], "markets": {"mobile": "Smartphones", "computer": "PCs including tablets", "audio": "True wireless earbuds"}, "codes": {"mobile": "623", "computer": "622", "audio": "035"}, "relations": {"mobile": "HCES mobile handsets include smartphones and feature phones.", "computer": "HCES combines PCs, laptops, tablets, peripherals and software. The tracker covers desktops, notebooks and tablets, including commercial shipments.", "audio": "HCES combines headphones, earphones, Bluetooth devices and speakers. The tracker covers true wireless earbuds."}, "sources": {"cp-phones": {"publisher": "Counterpoint Research", "title": "India smartphone shipments by brand", "locator": "Historical table Q4 2022–Q1 2024 · columns Q1 and Q2 2023", "url": "https://counterpointresearch.com/en/insights/india-smartphone-share", "coverage": "Top five named brands and Others. Percentages use the Q4 2022–Q1 2024 table vintage."}, "canalys-pc-q1": {"publisher": "Canalys", "title": "India PC shipments including tablets, Q1 2023", "locator": "Canalys vendor table reproduced by Display Daily · Q1 2023 market share (%)", "url": "https://displaydaily.com/indian-pc-market-plunges-by-35-in-q123-yet-optimism-abounds-for-future-growth/", "publisher_url": "https://omdia.tech.informa.com/om140602/indian-pc-shipments-above-prepandemic-levels-despite-35-fall-in-q1-2023", "coverage": "Desktops, notebooks and tablets, including commercial shipments. Percentages are rounded."}, "canalys-pc-q2": {"publisher": "Canalys", "title": "India PC shipments including tablets, Q2 2023", "locator": "Canalys vendor table reproduced by Display Daily · Q2 2023 market share", "url": "https://displaydaily.com/indian-pc-shipments-drop-by-15-import-restrictions-set-to-impact-market/", "coverage": "Desktops, notebooks and tablets, including commercial shipments. Percentages are rounded."}, "cp-tws-q1": {"publisher": "Counterpoint Research", "title": "India TWS Shipment by Model Tracker, Q1 2023", "locator": "Public report overview · boAt rank and Boult Audio share", "url": "https://counterpointresearch.com/en/reports/india-tws-shipment-by-model-tracker-q1-2023", "coverage": "Public overview reports the leader and the runner-up’s share. The remaining percentages are unavailable here."}, "cp-tws-q2": {"publisher": "Counterpoint Research", "title": "India true wireless earbud shipments, Q2 2023", "locator": "Counterpoint tracker figures reported by ETTelecom · top five brands", "url": "https://telecom.economictimes.indiatimes.com/amp/news/devices/oneplus-captures-third-rank-for-first-time-in-indias-tws-market-in-q2-2023-counterpoint/103600148", "publisher_url": "https://counterpointresearch.com/en/reports/indias-q2-2023-tws-shipments-up-34-captures-15-global-share", "coverage": "Named top five brands only. The unreported remainder is excluded."}}, "survey": {"mobile": [{"id": "purchase-mobile-All India", "group": "All India", "pct": 11.33054081567864, "lo": 11.022924703585929, "hi": 11.638156927771352, "text": "All India: 11.33% of households bought from the mobile handsets category in the 365-day reference period (95% interval 11.02% to 11.64%)."}, {"id": "purchase-mobile-Rural", "group": "Rural", "pct": 10.845523029364065, "lo": 10.498698744119233, "hi": 11.192347314608899, "text": "Rural: 10.85% of households bought from the mobile handsets category in the 365-day reference period (95% interval 10.50% to 11.19%)."}, {"id": "purchase-mobile-Urban", "group": "Urban", "pct": 12.386681155114907, "lo": 11.776429185441787, "hi": 12.996933124788029, "text": "Urban: 12.39% of households bought from the mobile handsets category in the 365-day reference period (95% interval 11.78% to 13.00%)."}], "computer": [{"id": "purchase-computer-All India", "group": "All India", "pct": 0.3417959539408935, "lo": 0.2830390925651833, "hi": 0.4005528153166037, "text": "All India: 0.34% of households bought from the computers, tablets, peripherals and software category in the 365-day reference period (95% interval 0.28% to 0.40%)."}, {"id": "purchase-computer-Rural", "group": "Rural", "pct": 0.18666942035561448, "lo": 0.11156310611985296, "hi": 0.26177573459137604, "text": "Rural: 0.19% of households bought from the computers, tablets, peripherals and software category in the 365-day reference period (95% interval 0.11% to 0.26%)."}, {"id": "purchase-computer-Urban", "group": "Urban", "pct": 0.6795884936356484, "lo": 0.5877459523930391, "hi": 0.7714310348782577, "text": "Urban: 0.68% of households bought from the computers, tablets, peripherals and software category in the 365-day reference period (95% interval 0.59% to 0.77%)."}], "audio": [{"id": "purchase-audio-All India", "group": "All India", "pct": 27.611511555728274, "lo": 27.01675953463302, "hi": 28.206263576823527, "text": "All India: 27.61% of households bought from the audio and bluetooth devices category in the 365-day reference period (95% interval 27.02% to 28.21%)."}, {"id": "purchase-audio-Rural", "group": "Rural", "pct": 25.0245685764393, "lo": 24.284747511260445, "hi": 25.76438964161816, "text": "Rural: 25.02% of households bought from the audio and bluetooth devices category in the 365-day reference period (95% interval 24.28% to 25.76%)."}, {"id": "purchase-audio-Urban", "group": "Urban", "pct": 33.24465515033552, "lo": 32.36107262957715, "hi": 34.12823767109388, "text": "Urban: 33.24% of households bought from the audio and bluetooth devices category in the 365-day reference period (95% interval 32.36% to 34.13%)."}]}, "edges": {"brand:Samsung": {"reported_in": ["market-mobile-2023Q1-samsung", "market-mobile-2023Q2-samsung", "market-computer-2023Q1-samsung"]}, "market:mobile": {"observations": ["market-mobile-2023Q1-samsung", "market-mobile-2023Q1-vivo", "market-mobile-2023Q1-xiaomi", "market-mobile-2023Q1-oppo", "market-mobile-2023Q1-realme", "market-mobile-2023Q1-others", "market-mobile-2023Q2-samsung", "market-mobile-2023Q2-vivo", "market-mobile-2023Q2-xiaomi", "market-mobile-2023Q2-realme", "market-mobile-2023Q2-oppo", "market-mobile-2023Q2-others"], "overlaps_hces_item": ["item:623"]}, "period:2023Q1": {"observations": ["market-mobile-2023Q1-samsung", "market-mobile-2023Q1-vivo", "market-mobile-2023Q1-xiaomi", "market-mobile-2023Q1-oppo", "market-mobile-2023Q1-realme", "market-mobile-2023Q1-others", "market-computer-2023Q1-hp", "market-computer-2023Q1-lenovo", "market-computer-2023Q1-dell", "market-computer-2023Q1-acer", "market-computer-2023Q1-samsung", "market-computer-2023Q1-others", "market-audio-2023Q1-boat", "market-audio-2023Q1-boult-audio"]}, "market-mobile-2023Q1-samsung": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:vivo": {"reported_in": ["market-mobile-2023Q1-vivo", "market-mobile-2023Q2-vivo"]}, "market-mobile-2023Q1-vivo": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:Xiaomi": {"reported_in": ["market-mobile-2023Q1-xiaomi", "market-mobile-2023Q2-xiaomi"]}, "market-mobile-2023Q1-xiaomi": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:OPPO": {"reported_in": ["market-mobile-2023Q1-oppo", "market-mobile-2023Q2-oppo"]}, "market-mobile-2023Q1-oppo": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:realme": {"reported_in": ["market-mobile-2023Q1-realme", "market-mobile-2023Q2-realme"]}, "market-mobile-2023Q1-realme": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:Others": {"reported_in": ["market-mobile-2023Q1-others", "market-mobile-2023Q2-others", "market-computer-2023Q1-others", "market-computer-2023Q2-others"]}, "market-mobile-2023Q1-others": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "period:2023Q2": {"observations": ["market-mobile-2023Q2-samsung", "market-mobile-2023Q2-vivo", "market-mobile-2023Q2-xiaomi", "market-mobile-2023Q2-realme", "market-mobile-2023Q2-oppo", "market-mobile-2023Q2-others", "market-computer-2023Q2-hp", "market-computer-2023Q2-lenovo", "market-computer-2023Q2-dell", "market-computer-2023Q2-acer", "market-computer-2023Q2-apple", "market-computer-2023Q2-others", "market-audio-2023Q2-boat", "market-audio-2023Q2-boult-audio", "market-audio-2023Q2-oneplus", "market-audio-2023Q2-noise", "market-audio-2023Q2-mivi"]}, "market-mobile-2023Q2-samsung": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "market-mobile-2023Q2-vivo": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "market-mobile-2023Q2-xiaomi": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "market-mobile-2023Q2-realme": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "market-mobile-2023Q2-oppo": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "market-mobile-2023Q2-others": {"published_by": ["source:cp-phones"], "in_market": ["market:mobile"]}, "brand:HP": {"reported_in": ["market-computer-2023Q1-hp", "market-computer-2023Q2-hp"]}, "market:computer": {"observations": ["market-computer-2023Q1-hp", "market-computer-2023Q1-lenovo", "market-computer-2023Q1-dell", "market-computer-2023Q1-acer", "market-computer-2023Q1-samsung", "market-computer-2023Q1-others", "market-computer-2023Q2-hp", "market-computer-2023Q2-lenovo", "market-computer-2023Q2-dell", "market-computer-2023Q2-acer", "market-computer-2023Q2-apple", "market-computer-2023Q2-others"], "overlaps_hces_item": ["item:622"]}, "market-computer-2023Q1-hp": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "brand:Lenovo": {"reported_in": ["market-computer-2023Q1-lenovo", "market-computer-2023Q2-lenovo"]}, "market-computer-2023Q1-lenovo": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "brand:Dell": {"reported_in": ["market-computer-2023Q1-dell", "market-computer-2023Q2-dell"]}, "market-computer-2023Q1-dell": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "brand:Acer": {"reported_in": ["market-computer-2023Q1-acer", "market-computer-2023Q2-acer"]}, "market-computer-2023Q1-acer": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "market-computer-2023Q1-samsung": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "market-computer-2023Q1-others": {"published_by": ["source:canalys-pc-q1"], "in_market": ["market:computer"]}, "market-computer-2023Q2-hp": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "market-computer-2023Q2-lenovo": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "market-computer-2023Q2-dell": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "market-computer-2023Q2-acer": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "brand:Apple": {"reported_in": ["market-computer-2023Q2-apple"]}, "market-computer-2023Q2-apple": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "market-computer-2023Q2-others": {"published_by": ["source:canalys-pc-q2"], "in_market": ["market:computer"]}, "brand:boAt": {"reported_in": ["market-audio-2023Q1-boat", "market-audio-2023Q2-boat"]}, "market:audio": {"observations": ["market-audio-2023Q1-boat", "market-audio-2023Q1-boult-audio", "market-audio-2023Q2-boat", "market-audio-2023Q2-boult-audio", "market-audio-2023Q2-oneplus", "market-audio-2023Q2-noise", "market-audio-2023Q2-mivi"], "overlaps_hces_item": ["item:035"]}, "market-audio-2023Q1-boat": {"published_by": ["source:cp-tws-q1"], "in_market": ["market:audio"]}, "brand:Boult Audio": {"reported_in": ["market-audio-2023Q1-boult-audio", "market-audio-2023Q2-boult-audio"]}, "market-audio-2023Q1-boult-audio": {"published_by": ["source:cp-tws-q1"], "in_market": ["market:audio"]}, "market-audio-2023Q2-boat": {"published_by": ["source:cp-tws-q2"], "in_market": ["market:audio"]}, "market-audio-2023Q2-boult-audio": {"published_by": ["source:cp-tws-q2"], "in_market": ["market:audio"]}, "brand:OnePlus": {"reported_in": ["market-audio-2023Q2-oneplus"]}, "market-audio-2023Q2-oneplus": {"published_by": ["source:cp-tws-q2"], "in_market": ["market:audio"]}, "brand:Noise": {"reported_in": ["market-audio-2023Q2-noise"]}, "market-audio-2023Q2-noise": {"published_by": ["source:cp-tws-q2"], "in_market": ["market:audio"]}, "brand:Mivi": {"reported_in": ["market-audio-2023Q2-mivi"]}, "market-audio-2023Q2-mivi": {"published_by": ["source:cp-tws-q2"], "in_market": ["market:audio"]}, "item:623": {"defined_by": ["scope"], "measured_by": ["purchase-mobile-All India", "purchase-mobile-Rural", "purchase-mobile-Urban"]}, "item:622": {"defined_by": ["scope"], "measured_by": ["purchase-computer-All India", "purchase-computer-Rural", "purchase-computer-Urban"]}, "item:035": {"defined_by": ["scope"], "measured_by": ["purchase-audio-All India", "purchase-audio-Rural", "purchase-audio-Urban"]}, "region:Andaman & Nicobar Islands": {"basket_measure": ["purchase-basket-Andaman & Nicobar Islands"]}, "region:Andhra Pradesh": {"basket_measure": ["purchase-basket-Andhra Pradesh"]}, "region:Arunachal Pradesh": {"basket_measure": ["purchase-basket-Arunachal Pradesh"]}, "region:Assam": {"basket_measure": ["purchase-basket-Assam"]}, "region:Bihar": {"basket_measure": ["purchase-basket-Bihar"]}, "region:Chandigarh": {"basket_measure": ["purchase-basket-Chandigarh"]}, "region:Chhattisgarh": {"basket_measure": ["purchase-basket-Chhattisgarh"]}, "region:Dadra & Nagar Haveli and Daman & Diu": {"basket_measure": ["purchase-basket-Dadra & Nagar Haveli and Daman & Diu"]}, "region:Delhi": {"basket_measure": ["purchase-basket-Delhi"]}, "region:Goa": {"basket_measure": ["purchase-basket-Goa"]}, "region:Gujarat": {"basket_measure": ["purchase-basket-Gujarat"]}, "region:Haryana": {"basket_measure": ["purchase-basket-Haryana"]}, "region:Himachal Pradesh": {"basket_measure": ["purchase-basket-Himachal Pradesh"]}, "region:Jammu & Kashmir": {"basket_measure": ["purchase-basket-Jammu & Kashmir"]}, "region:Jharkhand": {"basket_measure": ["purchase-basket-Jharkhand"]}, "region:Karnataka": {"basket_measure": ["purchase-basket-Karnataka"]}, "region:Kerala": {"basket_measure": ["purchase-basket-Kerala"]}, "region:Ladakh": {"basket_measure": ["purchase-basket-Ladakh"]}, "region:Lakshadweep": {"basket_measure": ["purchase-basket-Lakshadweep"]}, "region:Madhya Pradesh": {"basket_measure": ["purchase-basket-Madhya Pradesh"]}, "region:Maharashtra": {"basket_measure": ["purchase-basket-Maharashtra"]}, "region:Manipur": {"basket_measure": ["purchase-basket-Manipur"]}, "region:Meghalaya": {"basket_measure": ["purchase-basket-Meghalaya"]}, "region:Mizoram": {"basket_measure": ["purchase-basket-Mizoram"]}, "region:Nagaland": {"basket_measure": ["purchase-basket-Nagaland"]}, "region:Odisha": {"basket_measure": ["purchase-basket-Odisha"]}, "region:Puducherry": {"basket_measure": ["purchase-basket-Puducherry"]}, "region:Punjab": {"basket_measure": ["purchase-basket-Punjab"]}, "region:Rajasthan": {"basket_measure": ["purchase-basket-Rajasthan"]}, "region:Sikkim": {"basket_measure": ["purchase-basket-Sikkim"]}, "region:Tamil Nadu": {"basket_measure": ["purchase-basket-Tamil Nadu"]}, "region:Telangana": {"basket_measure": ["purchase-basket-Telangana"]}, "region:Tripura": {"basket_measure": ["purchase-basket-Tripura"]}, "region:Uttar Pradesh": {"basket_measure": ["purchase-basket-Uttar Pradesh"]}, "region:Uttarakhand": {"basket_measure": ["purchase-basket-Uttarakhand"]}, "region:West Bengal": {"basket_measure": ["purchase-basket-West Bengal"]}}}</script><script>
+const data=JSON.parse(document.getElementById('graph-data').textContent), get=id=>document.getElementById(id);
+const quarter=get('quarter'),brand=get('brand'),group=get('group');
+const params=new URLSearchParams(location.search);let category=Object.hasOwn(data.markets,params.get('market'))?params.get('market'):'mobile';
+if(['2023Q1','2023Q2'].includes(params.get('quarter')))quarter.value=params.get('quarter');
+if(['All India','Rural','Urban'].includes(params.get('group')))group.value=params.get('group');
+const pretty=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+const offline=location.protocol==='file:';
+const fileLinks={
+ '/assistant':'http://127.0.0.1:18746/assistant', '/library':'http://127.0.0.1:18746/library',
+ '/document/survey#page=219':'../data/sources/HCES Report 591.pdf#page=219',
+ '/market/observations.csv':'../data/sources/india_brand_shipments_2023.csv',
+ '/market/benchmark.csv':'../outputs/rag-comparison/brand_graph_benchmark.csv',
+ '/market/figure.png':'../outputs/figures/India brand shipment comparison.png'
+};
+function resolveLink(url){
+ if(!offline)return url;
+ if(url.startsWith('/row/'))return '../outputs/tables/T04_categories.csv';
+ return fileLinks[url]||url;
+}
+function anchor(text,url){const a=el('a',text);a.href=resolveLink(url);a.target='_blank';a.rel='noopener';return a}
+if(offline){
+ fileLinks['/market/graph.json']=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ for(const a of document.querySelectorAll('a[href^="/"]')){
+   if(a.getAttribute('href')==='/market/graph.json')a.download='brand-evidence-graph.json';
+   a.href=resolveLink(a.getAttribute('href'));
+ }
+}
+function clear(id){const e=get(id);e.replaceChildren();return e}
+function related(node,rel){return data.edges[node]?.[rel]||[]}
+const obs=new Map(data.observations.map(r=>[r.id,r]));
+function cell(r){return !r?'Unreported':r.shipment_share_pct===''?'Rank '+r.named_brand_rank+' only':pretty(r.shipment_share_pct)+'%'}
+function renderMarket(){
+ for(const b of get('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.cat===category));
+ get('market-title').textContent=data.markets[category];const rows=related('market:'+category,'observations').map(id=>obs.get(id));
+ const brands=[...new Set(rows.map(r=>r.brand))].sort((a,b)=>a==='Others'?1:b==='Others'?-1:Math.max(...rows.filter(r=>r.brand===b).map(r=>Number(r.shipment_share_pct)))-Math.max(...rows.filter(r=>r.brand===a).map(r=>Number(r.shipment_share_pct))));
+ const bars=clear('bars'),table=clear('table');
+ for(const name of brands){const row=el('div',undefined,'brandrow'),pair=el('div'),tr=el('tr');row.append(el('span',name,'brandname'),pair);tr.append(el('td',name));const vals=[];
+  for(const [i,q] of ['2023Q1','2023Q2'].entries()){const r=rows.find(r=>r.brand===name&&r.quarter===q);const line=el('div',undefined,'barline');vals.push(r&&r.shipment_share_pct!==''?Number(r.shipment_share_pct):null);
+   if(vals[i]!==null){const bar=el('span',undefined,'bar q'+(i+1));bar.style.width=(vals[i]*1.65)+'%';line.append(bar,el('span',cell(r),'barvalue'))}else line.append(el('span','Q'+(i+1)+' · '+cell(r),'blank'));
+   line.setAttribute('aria-label',name+' '+q+' '+cell(r));pair.append(line);tr.append(el('td',cell(r)))}
+  const delta=vals.includes(null)?null:Math.round((vals[1]-vals[0])*10)/10;tr.append(el('td',delta===null?'—':(delta>0?'+':'')+delta.toFixed(1)));table.append(tr);bars.append(row)}
+ get('coverage').textContent=category==='audio'?'The Q1 public overview gives boAt’s rank and Boult Audio’s share. Q2 reports five shares. A blank means the percentage was unavailable.':category==='computer'?'The top-five roster changes between quarters. Others combines all remaining vendors, and totals can differ from 100% through rounding.':'Others combines the remaining vendors. Q1 and Q2 use the same historical Counterpoint table.';
+ const hh=clear('hh');get('measure').textContent='Households buying from HCES item '+data.codes[category]+' · 2022–23';get('definition').textContent=data.relations[category];
+ const h=data.survey[category];const max=Math.max(...h.map(x=>x.hi))*1.15;
+ for(const r of h){const wrap=el('div',undefined,'hhrow'),top=el('div',undefined,'hhtop'),track=el('div',undefined,'track'),interval=el('i',undefined,'interval'),point=el('i',undefined,'point');
+ top.append(anchor(r.group,'/row/'+encodeURIComponent(r.id)),el('b',pretty(r.pct)+'%'));interval.style.left=(100*r.lo/max)+'%';interval.style.width=(100*(r.hi-r.lo)/max)+'%';point.style.left=(100*r.pct/max)+'%';track.append(interval,point);
+ wrap.append(top,track,el('small','95% interval '+pretty(r.lo)+'–'+pretty(r.hi)+'%','fine'));hh.append(wrap)}
+ refreshBrands()
+}
+function refreshBrands(){const prior=brand.value;brand.replaceChildren();const ids=new Set(related('period:'+quarter.value,'observations'));for(const id of related('market:'+category,'observations')){const r=obs.get(id);if(ids.has(id)&&r.brand!=='Others')brand.add(new Option(r.brand,r.brand))}
+ if([...brand.options].some(o=>o.value===prior))brand.value=prior;renderTrace()}
+const compactMap = matchMedia('(max-width:640px)');
+const stackedDetail = matchMedia('(max-width:940px)');
+const pointOrder = ['brand','shipment','publication','market','item','household'];
+const pathPoints = {
+  all: pointOrder,
+  source: ['brand','shipment','publication'],
+  survey: ['brand','shipment','market','item','household']
+};
+const graphTypes = {
+  market: {color:'#f5c07e', fill:'#3b352c'},
+  source: {color:'#d1bdff', fill:'#353448'},
+  survey: {color:'#88e2d2', fill:'#18413f'}
+};
+const icons = {
+  shipment: 'M-11 9H11 M-8 5V-1 M-1 5V-7 M6 5V-12',
+  publication: 'M-8-10H4L9-5V10H-8Z M3-10V-4H9 M-4 0H5 M-4 5H4',
+  market: 'M0-11 11-5 0 1-11-5Z M-11 0 0 6 11 0 M-11 5 0 11 11 5',
+  item: 'M-10-8H2L11 1 1 11-10 0Z M-5-3H-4',
+  household: 'M-12 0 0-10 12 0 M-8-2V10H8V-2 M-2 10V3H2V10'
+};
+const layouts = {
+  wide: {
+    view:'0 0 640 305',
+    xy:[[85,71],[275,71],[525,43],[497,187],[280,230],[85,230]],
+    edges:[
+      ['M116 71H239',177,63],['M306 65C367 63 411 39 489 43',399,45],
+      ['M307 77C386 83 396 168 461 183',411,119],['M465 190C410 192 382 227 316 230',390,204],
+      ['M249 230H121',185,221]
+    ]
+  },
+  narrow: {
+    view:'0 0 345 338',
+    xy:[[77,45],[252,45],[252,150],[77,150],[77,258],[252,258]],
+    edges:[
+      ['M107 45H218',162,36],['M282 45C324 45 324 150 287 150',309,103],
+      ['M221 51C175 52 152 132 111 145',166,107],['M47 150C11 150 11 258 42 258',35,210],
+      ['M107 258H218',163,248]
+    ]
+  }
+};
+const connections = [
+  ['brand','shipment','reported','market'],['shipment','publication','published by','source'],
+  ['shipment','market','covers','market'],['market','item','overlaps','survey'],
+  ['item','household','measured by','survey']
+];
+let activePath = Object.hasOwn(pathPoints,params.get('path')) ? params.get('path') : 'all';
+let selected = pathPoints[activePath].includes(params.get('point')) ? params.get('point') :
+  activePath==='source' ? 'publication' : activePath==='survey' ? 'household' : 'shipment';
+let details = null;
+const svgNS = 'http://www.w3.org/2000/svg';
+function svgChild(parent, tag, attributes = {}, value) {
+  const child = document.createElementNS(svgNS,tag);
+  for (const [key,val] of Object.entries(attributes)) child.setAttribute(key,val);
+  if (value !== undefined) child.textContent = value;
+  parent.append(child);
+  return child;
+}
+function writeViewURL() {
+  if (offline) return;
+  const url = new URL(location.href);
+  for (const [key,value] of Object.entries({market:category,quarter:quarter.value,brand:brand.value,group:group.value})) url.searchParams.set(key,value);
+  if (activePath==='all') url.searchParams.delete('path'); else url.searchParams.set('path',activePath);
+  if (selected==='shipment' && activePath==='all') url.searchParams.delete('point'); else url.searchParams.set('point',selected);
+  history.replaceState(history.state,'',url);
+}
+function buildDetails(r,src,h,marketNode) {
+  const q = r.quarter.slice(-2)+' 2023', market = data.markets[category], code = data.codes[category];
+  const share = cell(r), measured = r.shipment_share_pct!=='', householdValue=pretty(h.pct)+'%';
+  const marketGoods = {mobile:'smartphones',computer:'PCs and tablets',audio:'true wireless earbuds'};
+  const pop = h.group==='All India'?'Indian':h.group.toLowerCase();
+  const itemNames = {mobile:'Mobile handsets',computer:'Computers & related goods',audio:'Audio & Bluetooth devices'};
+  const marketNote = data.relations[category], rowLink='/row/'+encodeURIComponent(h.id);
+  const points = {
+    brand:{kind:'market', label:r.brand, type:'Brand', title:r.brand, context:market+' · India',
+      copy:'This tracker lists '+r.brand+' among the named vendors in '+q+'. Follow its shipment figure to see the period and publication.',
+      link:['Read the shipment source',src.url]},
+    shipment:{kind:'market',label:share,type:measured?'Shipment share':'Shipment rank',title:share,context:r.brand+' · '+q+' · India',
+      copy:measured ? 'Of all '+marketGoods[category]+' shipped in India that quarter, '+share+' were from '+r.brand+'.' :
+        'The public tracker ranks '+r.brand+' '+(r.named_brand_rank==='1'?'first':'at number '+r.named_brand_rank)+' for this quarter and does not give a percentage.',
+      link:['Open the shipment source',src.url]},
+    publication:{kind:'source',label:src.publisher,type:'Publication',title:src.publisher,context:src.title,
+      copy:src.locator+'.',note:src.coverage,link:['Open the cited publication',src.url]},
+    market:{kind:'market',label:market,shortLabel:{computer:'PCs & tablets',audio:'Wireless earbuds'}[category],type:'Tracked market',title:market,context:'India · '+q,
+      copy:marketNote,note:'The dashed link shows how the tracker category overlaps with the survey definition.',
+      link:['Read the tracker coverage',src.url]},
+    item:{kind:'survey',label:'Item '+code,type:'Survey category',title:itemNames[category],context:'HCES item '+code+' · 2022–23',
+      copy:marketNote,note:'HCES records purchases at the item level. Household brand choices are unavailable.',
+      link:['Open the questionnaire · p. D47','/document/survey#page=219']},
+    household:{kind:'survey',label:householdValue,type:'Households buying',title:householdValue,context:h.group+' · HCES 2022–23',
+      copy:'An estimated '+householdValue+' of '+pop+' households bought an item in this survey category during the previous 365 days.',
+      note:'95% confidence interval '+pretty(h.lo)+'–'+pretty(h.hi)+'%. The estimate covers all brands combined.',
+      link:[offline?'Open the household table (CSV)':'Open the household evidence row',rowLink]}
+  };
+  const series = ['2023Q1','2023Q2'].map(qtr=>related(marketNode,'observations').map(id=>obs.get(id)).find(row=>row.quarter===qtr && row.brand===r.brand));
+  return {points,series,r,src,h};
+}
+function quarterComparison(container) {
+  const {series,r} = details;
+  const values=series.map(row=>row && row.shipment_share_pct!=='' ? Number(row.shipment_share_pct) : null);
+  const comparison=el('div',undefined,'mini-comparison'), caption=el('div',undefined,'mini-caption');
+  caption.append(el('span','Share of shipments'));
+  if (values.every(v=>v!==null)) {
+    const delta=Math.round((values[1]-values[0])*10)/10;
+    caption.append(el('span',(delta>0?'+':'')+pretty(delta)+' pp · Q2 vs Q1'));
+  }
+  comparison.append(caption);
+  const ceiling=Math.max(...values.filter(v=>v!==null),1);
+  series.forEach((row,index)=>{
+    const line=el('div',undefined,'mini-row'+(r.quarter.endsWith(String(index+1))?' mini-current':''));
+    const rail=el('span',undefined,'mini-rail');
+    rail.setAttribute('aria-hidden','true');
+    if (values[index]!==null) {
+      const bar=el('i');bar.style.width=(100*values[index]/ceiling)+'%';rail.append(bar);
+    } else rail.style.visibility='hidden';
+    line.append(el('span','Q'+(index+1)),rail,el('b',cell(row)));
+    comparison.append(line);
+  });
+  container.append(comparison);
+}
+function drawMap() {
+  const svg=clear('diagram'), layout=compactMap.matches?layouts.narrow:layouts.wide;
+  svg.setAttribute('viewBox',layout.view);
+  const defs=svgChild(svg,'defs');
+  for (const [key,style] of Object.entries(graphTypes)) {
+    const marker=svgChild(defs,'marker',{id:'arrow-'+key,viewBox:'0 0 8 8',refX:7,refY:4,
+      markerUnits:'userSpaceOnUse',markerWidth:7,markerHeight:7,orient:'auto'});
+    svgChild(marker,'path',{d:'M0 0 8 4 0 8 2.3 4Z',fill:style.color});
+  }
+  connections.forEach(([from,to,label,kind],i)=>{
+    const group=svgChild(svg,'g',{class:'net-link','data-from':from,'data-to':to,'aria-hidden':'true'});
+    const [d,x,y]=layout.edges[i];
+    const attrs={d,stroke:graphTypes[kind].color,'stroke-opacity':.85,'marker-end':'url(#arrow-'+kind+')'};
+    if (from==='market') attrs['stroke-dasharray']='4 5';
+    svgChild(group,'path',attrs);
+    // The two outer loops on narrow screens leave room for the point labels.
+    if (!compactMap.matches || (i!==1 && i!==3)) svgChild(group,'text',{x,y},label);
+  });
+  pointOrder.forEach((id,i)=>{
+    const point=details.points[id], [x,y]=layout.xy[i],style=graphTypes[point.kind];
+    const node=svgChild(svg,'g',{class:'net-node',transform:'translate('+x+' '+y+')',
+      role:'button','data-point':id,'aria-controls':'node-detail','aria-label':point.type+', '+point.label,
+      style:'--node-color:'+style.color+';--node-fill:'+style.fill});
+    svgChild(node,'title',{},point.type+' · '+point.label);
+    svgChild(node,'rect',{x:-69,y:-29,width:138,height:87,rx:9,fill:'transparent','pointer-events':'all'});
+    svgChild(node,'circle',{class:'active-ring',r:26});
+    svgChild(node,'circle',{class:'halo',r:22.5});
+    svgChild(node,'circle',{class:'core',r:19.5});
+    if (id==='brand') svgChild(node,'text',{class:'monogram',y:7},point.label.slice(0,1).toUpperCase());
+    else svgChild(node,'path',{class:'glyph',d:icons[id]});
+    const displayLabel=compactMap.matches && point.shortLabel ? point.shortLabel : point.label;
+    svgChild(node,'text',{class:'node-value',y:40},displayLabel);
+    svgChild(node,'text',{class:'node-kind',y:56},point.type);
+  });
+}
+function showPoint(announce=false) {
+  const point=details.points[selected],visible=pathPoints[activePath];
+  for(const node of get('diagram').querySelectorAll('.net-node')) {
+    const id=node.dataset.point,active=id===selected;
+    node.setAttribute('aria-pressed',String(active));
+    node.setAttribute('tabindex',active?'0':'-1');
+    node.classList.toggle('is-muted',!visible.includes(id));
+  }
+  for(const edge of get('diagram').querySelectorAll('.net-link')) {
+    const {from,to}=edge.dataset;
+    edge.classList.toggle('is-muted',!visible.includes(from)||!visible.includes(to));
+    edge.classList.toggle('is-linked',activePath!=='all'||from===selected||to===selected);
+  }
+  for(const button of get('lenses').children) button.setAttribute('aria-pressed',String(button.dataset.lens===activePath));
+  get('detail-type').textContent=point.type;
+  const panel=clear('node-detail'), title=el('p',point.title,'detail-value'+(['shipment','household'].includes(selected)?' numeric':''));
+  panel.append(title,el('p',point.context,'detail-context'),el('p',point.copy,'detail-copy'));
+  if(selected==='shipment'||selected==='brand') quarterComparison(panel);
+  if(point.note) panel.append(el('p',point.note,'detail-note'));
+  const link=anchor(point.link[0],point.link[1]);link.className='detail-link';const arrow=el('span','↗');arrow.setAttribute('aria-hidden','true');link.append(arrow);panel.append(link);
+  if(announce) {
+    get('graph-announcement').textContent=point.type+'. '+point.title+'. '+point.context;
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches && panel.animate) {
+      panel.animate([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:160});
+    }
+  }
+}
+function choosePoint(id,focus=false) {
+  if (!pathPoints[activePath].includes(id)) activePath='all';
+  selected=id;showPoint(true);writeViewURL();
+  if(focus) get('diagram').querySelector('[data-point="'+id+'"]').focus({preventScroll:true});
+}
+function stepPoint(direction,focus=false) {
+  const order=pathPoints[activePath],current=order.indexOf(selected);
+  choosePoint(order[(current+direction+order.length)%order.length],focus);
+}
+function renderTrace() {
+  const period=quarter.value, marketNode='market:'+category;
+  const id=related('brand:'+brand.value,'reported_in').find(n=>related('period:'+period,'observations').includes(n)&&related(marketNode,'observations').includes(n));
+  if(!id) return;
+  const r=obs.get(id),item=related(marketNode,'overlaps_hces_item')[0],src=data.sources[related(id,'published_by')[0].slice(7)];
+  const h=data.survey[category].find(row=>row.group===group.value && related(item,'measured_by').includes(row.id));
+  details=buildDetails(r,src,h,marketNode);
+  const trail=clear('trail'),links=clear('links');
+  for (const line of [r.brand+' → '+data.markets[category]+', '+period.slice(-2)+' 2023 in India: '+cell(r)+'.',
+    'Shipment evidence → '+src.publisher+', '+src.title+'.',
+    'Market → HCES item '+data.codes[category]+'. '+data.relations[category],
+    'Survey item → '+h.text]) trail.append(el('li',line));
+  links.append(anchor('Open the shipment source',src.url),anchor(offline?'Open the household source table (CSV)':'Open the household row','/row/'+encodeURIComponent(h.id)),anchor('Open the item definition','/document/survey#page=219'));
+  if(src.publisher_url)links.append(anchor('Publisher’s report',src.publisher_url));
+  drawMap();showPoint();writeViewURL();
+}
+get('diagram').addEventListener('click',event=>{
+  const node=event.target.closest('.net-node');if(!node)return;
+  choosePoint(node.dataset.point,true);
+  if(stackedDetail.matches) get('node-detail').parentElement.scrollIntoView({block:'nearest'});
+});
+get('diagram').addEventListener('keydown',event=>{
+  if(!event.target.closest('.net-node'))return;
+  if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(event.key)) {
+    event.preventDefault();stepPoint(['ArrowRight','ArrowDown'].includes(event.key)?1:-1,true);
+  } else if([' ','Enter'].includes(event.key)) {
+    event.preventDefault();choosePoint(event.target.closest('.net-node').dataset.point);
+    if(stackedDetail.matches) get('node-detail').parentElement.scrollIntoView({block:'nearest'});
+  }
+});
+get('lenses').addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  activePath=button.dataset.lens;
+  choosePoint(activePath==='source'?'publication':activePath==='survey'?'household':'shipment');
+});
+get('prev-node').onclick=()=>stepPoint(-1);
+get('next-node').onclick=()=>stepPoint(1);
+get('return-graph').onclick=()=>{
+  const point=get('diagram').querySelector('[aria-pressed="true"]');
+  point.focus({preventScroll:true});point.scrollIntoView({block:'center'});
+};
+const expanded=get('graph-dialog');
+get('expand-graph').onclick=()=>{
+  get('dialog-slot').append(get('workbench'));expanded.showModal();get('close-graph').focus();
+};
+get('close-graph').onclick=()=>expanded.close();
+expanded.addEventListener('close',()=>{
+  get('workbench-slot').append(get('workbench'));get('expand-graph').focus();
+});
+for(const [key,title] of Object.entries(data.markets)){const b=el('button',title);b.dataset.cat=key;b.onclick=()=>{category=key;renderMarket()};get('tabs').append(b)}
+compactMap.addEventListener('change',()=>{if(details){drawMap();showPoint()}});
+quarter.onchange=refreshBrands;brand.onchange=renderTrace;group.onchange=renderTrace;renderMarket();
+if([...brand.options].some(o=>o.value===params.get('brand'))){brand.value=params.get('brand');renderTrace()}
+for(const v of data.benchmark){const row=el('div',undefined,'benchrow'),rail=el('span',undefined,'benchrail'),fill=el('span',undefined,'benchfill');fill.style.width=100*v.complete/v.n+'%';rail.append(fill);row.append(el('span',v.method),rail,el('b',v.complete+'/'+v.n));get('bench').append(row)}
+</script><script>(() => {
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  const control = document.querySelector('[data-theme-control]');
+  let choice;
+  try { choice = localStorage.getItem('dds-theme'); } catch { /* Standalone file storage can be disabled. */ }
+  function paint() {
+    const dark = choice === 'dark' || (choice !== 'light' && preference.matches);
+    root.dataset.color = dark ? 'dark' : 'light';
+    control.textContent = dark ? 'Light mode' : 'Dark mode';
+    control.setAttribute('aria-pressed', String(dark));
+  }
+  control.addEventListener('click', () => {
+    choice = root.dataset.color === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dds-theme', choice); } catch { /* Keep this page's choice. */ }
+    paint();
+  });
+  preference.addEventListener('change', paint);
+  paint();
+})();
+</script></body></html>

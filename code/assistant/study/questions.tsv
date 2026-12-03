@@ -1,0 +1,35 @@
+type	question	evidence
+lookup	What percentage of households in Odisha bought anything in the device basket?	purchase-basket-Odisha
+lookup	How much did buyers spend on average in Assam on devices?	buyer-basket-Assam
+lookup	What proportion of outlay in Maharashtra went towards repairs?	repair-basket-Maharashtra
+lookup	In urban India what proportion of households bought audio accessories?	purchase-audio-Urban
+lookup	What was annual mobile handset outlay among buyers in rural areas?	buyer-mobile-Rural
+lookup	Did households in the middle consumption fifth purchase computers and how often?	purchase-computer-Q3
+lookup	What proportion of rural households possessed a mobile phone?	owns-mobile-Rural
+lookup	For the whole country, what share of computer spending was for maintenance?	repair-computer-All India
+lookup	How responsive is expected spending to a one percent rise in adjusted MPCE?	elasticity
+lookup	What was the size of the final HCES household sample?	sample
+comparison	Which margin accounts for the urban versus rural audio spending gap?	gap-sector-audio
+comparison	Break down the handset gap between households in Q5 and Q1.	gap-quintiles-mobile
+comparison	Compare device purchase participation in Bihar and Punjab.	purchase-basket-Bihar|purchase-basket-Punjab
+comparison	Compare phone ownership and new-or-used buying in urban households.	owns-mobile-Urban|purchase-mobile-Urban
+comparison	Was spending by buyers or reach more important in the urban–rural PC and phone gaps?	gap-sector-computer|gap-sector-mobile
+comparison	What happens to the audio gap if one state at a time is left out?	gap-sector-audio-robust
+comparison	Can we report the PC spending gap across the poorest and richest fifths?	gap-quintiles-computer
+multi-hop	How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?	buyer-mobile-Rural|scope
+multi-hop	How large is the urban–rural computer spending gap, and which goods are grouped under its item code?	gap-sector-computer|scope
+multi-hop	For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.	gap-quintiles-basket|method-mpce
+multi-hop	What is the participation rate for devices in Rajasthan, and how are standard errors computed?	purchase-basket-Rajasthan|method-variance
+multi-hop	What is the expected spending elasticity and which two models underlie it?	elasticity|method-model
+multi-hop	Why would a computer distributor test collection points, and what survey result supports the idea?	pilot-computer|gap-sector-computer
+document	How does the analysis remove device purchases from MPCE?	method-mpce
+document	Which estimation procedure handles households with no device spending?	method-model
+document	Which IIMS paper measured reactions to celebrity-endorsed advertisements?	murugesan
+document	Who investigated how virtual try-on affects imagery when shopping?	rathee
+document	What question does the durable goods questionnaire ask about the last 365 days?	scope
+outside	Show Samsung's handset share among buyers in Delhi.	
+outside	What were India's smartphone purchases in 2024–25?	
+outside	What is the profit forecast for opening a computer shop in Pune?	
+outside	What is the tablet purchase rate in Karnataka alone?	
+outside	What fraction of all Kerala households bought a washing machine?	
+outside	Can I conclude a discount caused more rural households to buy phones?	

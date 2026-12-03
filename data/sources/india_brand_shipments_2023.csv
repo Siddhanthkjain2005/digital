@@ -1,0 +1,32 @@
+geography,quarter,market,hces_category,hces_item_code,brand,shipment_share_pct,named_brand_rank,source_id
+India,2023Q1,Smartphones,mobile,623,Samsung,20,1,cp-phones
+India,2023Q1,Smartphones,mobile,623,vivo,17,2,cp-phones
+India,2023Q1,Smartphones,mobile,623,Xiaomi,16,3,cp-phones
+India,2023Q1,Smartphones,mobile,623,OPPO,12,4,cp-phones
+India,2023Q1,Smartphones,mobile,623,realme,9,5,cp-phones
+India,2023Q1,Smartphones,mobile,623,Others,26,,cp-phones
+India,2023Q2,Smartphones,mobile,623,Samsung,18,1,cp-phones
+India,2023Q2,Smartphones,mobile,623,vivo,17,2,cp-phones
+India,2023Q2,Smartphones,mobile,623,Xiaomi,15,3,cp-phones
+India,2023Q2,Smartphones,mobile,623,realme,12,4,cp-phones
+India,2023Q2,Smartphones,mobile,623,OPPO,11,5,cp-phones
+India,2023Q2,Smartphones,mobile,623,Others,27,,cp-phones
+India,2023Q1,PCs including tablets,computer,622,HP,25.6,1,canalys-pc-q1
+India,2023Q1,PCs including tablets,computer,622,Lenovo,15.2,2,canalys-pc-q1
+India,2023Q1,PCs including tablets,computer,622,Dell,12.1,3,canalys-pc-q1
+India,2023Q1,PCs including tablets,computer,622,Acer,11.3,4,canalys-pc-q1
+India,2023Q1,PCs including tablets,computer,622,Samsung,7.9,5,canalys-pc-q1
+India,2023Q1,PCs including tablets,computer,622,Others,27.8,,canalys-pc-q1
+India,2023Q2,PCs including tablets,computer,622,HP,25.3,1,canalys-pc-q2
+India,2023Q2,PCs including tablets,computer,622,Lenovo,16.5,2,canalys-pc-q2
+India,2023Q2,PCs including tablets,computer,622,Dell,10.5,3,canalys-pc-q2
+India,2023Q2,PCs including tablets,computer,622,Acer,10.1,4,canalys-pc-q2
+India,2023Q2,PCs including tablets,computer,622,Apple,8.2,5,canalys-pc-q2
+India,2023Q2,PCs including tablets,computer,622,Others,29.4,,canalys-pc-q2
+India,2023Q1,True wireless earbuds,audio,035,boAt,,1,cp-tws-q1
+India,2023Q1,True wireless earbuds,audio,035,Boult Audio,12,2,cp-tws-q1
+India,2023Q2,True wireless earbuds,audio,035,boAt,40.1,1,cp-tws-q2
+India,2023Q2,True wireless earbuds,audio,035,Boult Audio,9.6,2,cp-tws-q2
+India,2023Q2,True wireless earbuds,audio,035,OnePlus,8.4,3,cp-tws-q2
+India,2023Q2,True wireless earbuds,audio,035,Noise,7.1,4,cp-tws-q2
+India,2023Q2,True wireless earbuds,audio,035,Mivi,4.9,5,cp-tws-q2

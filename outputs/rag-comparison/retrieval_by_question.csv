@@ -1,0 +1,171 @@
+id,task,method,question,gold,retrieved,recall,rr,full,exact
+1,lookup,BM25,What percentage of households in Odisha bought anything in the device basket?,purchase-basket-Odisha,purchase-basket-Odisha|buyer-basket-Odisha|repair-basket-Odisha,1.0,1.0,1,0
+1,lookup,Dense MiniLM,What percentage of households in Odisha bought anything in the device basket?,purchase-basket-Odisha,purchase-basket-Odisha|repair-basket-Odisha|buyer-basket-Odisha,1.0,1.0,1,0
+1,lookup,Hybrid RRF,What percentage of households in Odisha bought anything in the device basket?,purchase-basket-Odisha,purchase-basket-Odisha|buyer-basket-Odisha|repair-basket-Odisha,1.0,1.0,1,0
+1,lookup,Earlier assistant,What percentage of households in Odisha bought anything in the device basket?,purchase-basket-Odisha,purchase-basket-Odisha,1.0,1.0,1,1
+1,lookup,Document-linked RAG,What percentage of households in Odisha bought anything in the device basket?,purchase-basket-Odisha,purchase-basket-Odisha,1.0,1.0,1,1
+2,lookup,BM25,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,rathee|purchase-basket-Assam|buyer-basket-Assam,1.0,0.3333333333333333,1,0
+2,lookup,Dense MiniLM,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam|purchase-basket-Assam|repair-basket-Assam,1.0,1.0,1,0
+2,lookup,Hybrid RRF,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam|purchase-basket-Assam|repair-basket-Assam,1.0,1.0,1,0
+2,lookup,Earlier assistant,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+2,lookup,Document-linked RAG,How much did buyers spend on average in Assam on devices?,buyer-basket-Assam,buyer-basket-Assam,1.0,1.0,1,1
+3,lookup,BM25,What proportion of outlay in Maharashtra went towards repairs?,repair-basket-Maharashtra,repair-basket-Maharashtra|purchase-basket-Maharashtra|buyer-basket-Maharashtra,1.0,1.0,1,0
+3,lookup,Dense MiniLM,What proportion of outlay in Maharashtra went towards repairs?,repair-basket-Maharashtra,repair-basket-Maharashtra|repair-basket-All India|repair-basket-Goa,1.0,1.0,1,0
+3,lookup,Hybrid RRF,What proportion of outlay in Maharashtra went towards repairs?,repair-basket-Maharashtra,repair-basket-Maharashtra|repair-mobile-All India|repair-basket-Goa,1.0,1.0,1,0
+3,lookup,Earlier assistant,What proportion of outlay in Maharashtra went towards repairs?,repair-basket-Maharashtra,repair-basket-Maharashtra,1.0,1.0,1,1
+3,lookup,Document-linked RAG,What proportion of outlay in Maharashtra went towards repairs?,repair-basket-Maharashtra,repair-basket-Maharashtra,1.0,1.0,1,1
+4,lookup,BM25,In urban India what proportion of households bought audio accessories?,purchase-audio-Urban,purchase-audio-All India|purchase-audio-Urban|purchase-mobile-All India,1.0,0.5,1,0
+4,lookup,Dense MiniLM,In urban India what proportion of households bought audio accessories?,purchase-audio-Urban,purchase-audio-All India|gap-sector-audio|repair-audio-All India,0.0,0,0,0
+4,lookup,Hybrid RRF,In urban India what proportion of households bought audio accessories?,purchase-audio-Urban,purchase-audio-All India|purchase-audio-Urban|buyer-audio-All India,1.0,0.5,1,0
+4,lookup,Earlier assistant,In urban India what proportion of households bought audio accessories?,purchase-audio-Urban,purchase-audio-Urban,1.0,1.0,1,1
+4,lookup,Document-linked RAG,In urban India what proportion of households bought audio accessories?,purchase-audio-Urban,purchase-audio-Urban,1.0,1.0,1,1
+5,lookup,BM25,What was annual mobile handset outlay among buyers in rural areas?,buyer-mobile-Rural,buyer-mobile-Rural|pilot-mobile|owns-mobile-Rural,1.0,1.0,1,0
+5,lookup,Dense MiniLM,What was annual mobile handset outlay among buyers in rural areas?,buyer-mobile-Rural,buyer-mobile-Rural|purchase-mobile-Rural|gap-sector-mobile,1.0,1.0,1,0
+5,lookup,Hybrid RRF,What was annual mobile handset outlay among buyers in rural areas?,buyer-mobile-Rural,buyer-mobile-Rural|buyer-mobile-Urban|buyer-mobile-Q3,1.0,1.0,1,0
+5,lookup,Earlier assistant,What was annual mobile handset outlay among buyers in rural areas?,buyer-mobile-Rural,buyer-mobile-Rural,1.0,1.0,1,1
+5,lookup,Document-linked RAG,What was annual mobile handset outlay among buyers in rural areas?,buyer-mobile-Rural,buyer-mobile-Rural,1.0,1.0,1,1
+6,lookup,BM25,Did households in the middle consumption fifth purchase computers and how often?,purchase-computer-Q3,gap-quintiles-computer|method-mpce|gap-quintiles-audio-robust,0.0,0,0,0
+6,lookup,Dense MiniLM,Did households in the middle consumption fifth purchase computers and how often?,purchase-computer-Q3,gap-quintiles-computer|purchase-computer-Urban|purchase-computer-Rural,0.0,0,0,0
+6,lookup,Hybrid RRF,Did households in the middle consumption fifth purchase computers and how often?,purchase-computer-Q3,gap-quintiles-computer|purchase-computer-Urban|purchase-computer-Rural,0.0,0,0,0
+6,lookup,Earlier assistant,Did households in the middle consumption fifth purchase computers and how often?,purchase-computer-Q3,,0.0,0,0,0
+6,lookup,Document-linked RAG,Did households in the middle consumption fifth purchase computers and how often?,purchase-computer-Q3,,0.0,0,0,0
+7,lookup,BM25,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural|owns-computer-Rural|owns-mobile-Urban,1.0,1.0,1,0
+7,lookup,Dense MiniLM,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,purchase-mobile-Rural|owns-mobile-Rural|gap-sector-mobile-robust,1.0,0.5,1,0
+7,lookup,Hybrid RRF,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural|owns-mobile-Urban|owns-computer-Rural,1.0,1.0,1,0
+7,lookup,Earlier assistant,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural,1.0,1.0,1,1
+7,lookup,Document-linked RAG,What proportion of rural households possessed a mobile phone?,owns-mobile-Rural,owns-mobile-Rural,1.0,1.0,1,1
+8,lookup,BM25,"For the whole country, what share of computer spending was for maintenance?",repair-computer-All India,gap-sector-mobile|gap-sector-audio|gap-sector-basket,0.0,0,0,0
+8,lookup,Dense MiniLM,"For the whole country, what share of computer spending was for maintenance?",repair-computer-All India,repair-computer-Rural|repair-computer-Urban|repair-computer-All India,1.0,0.3333333333333333,1,0
+8,lookup,Hybrid RRF,"For the whole country, what share of computer spending was for maintenance?",repair-computer-All India,gap-sector-computer|gap-sector-computer-robust|gap-quintiles-computer,0.0,0,0,0
+8,lookup,Earlier assistant,"For the whole country, what share of computer spending was for maintenance?",repair-computer-All India,repair-computer-All India,1.0,1.0,1,1
+8,lookup,Document-linked RAG,"For the whole country, what share of computer spending was for maintenance?",repair-computer-All India,repair-computer-All India,1.0,1.0,1,1
+9,lookup,BM25,How responsive is expected spending to a one percent rise in adjusted MPCE?,elasticity,elasticity|rathee|sample,1.0,1.0,1,0
+9,lookup,Dense MiniLM,How responsive is expected spending to a one percent rise in adjusted MPCE?,elasticity,elasticity|repair-basket-Goa|repair-basket-Meghalaya,1.0,1.0,1,0
+9,lookup,Hybrid RRF,How responsive is expected spending to a one percent rise in adjusted MPCE?,elasticity,elasticity|gap-quintiles-computer|gap-sector-computer,1.0,1.0,1,0
+9,lookup,Earlier assistant,How responsive is expected spending to a one percent rise in adjusted MPCE?,elasticity,,0.0,0,0,0
+9,lookup,Document-linked RAG,How responsive is expected spending to a one percent rise in adjusted MPCE?,elasticity,method-mpce,0.0,0,0,0
+10,lookup,BM25,What was the size of the final HCES household sample?,sample,sample|chakravarty|method-variance,1.0,1.0,1,0
+10,lookup,Dense MiniLM,What was the size of the final HCES household sample?,sample,sample|method-variance|buyer-computer-Q3,1.0,1.0,1,0
+10,lookup,Hybrid RRF,What was the size of the final HCES household sample?,sample,sample|method-variance|gap-sector-basket,1.0,1.0,1,0
+10,lookup,Earlier assistant,What was the size of the final HCES household sample?,sample,,0.0,0,0,0
+10,lookup,Document-linked RAG,What was the size of the final HCES household sample?,sample,sample,1.0,1.0,1,1
+11,comparison,BM25,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio|gap-sector-mobile|gap-sector-basket,1.0,1.0,1,0
+11,comparison,Dense MiniLM,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio-robust|gap-sector-audio|purchase-audio-Rural,1.0,0.5,1,0
+11,comparison,Hybrid RRF,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio|gap-sector-audio-robust|gap-sector-computer-robust,1.0,1.0,1,0
+11,comparison,Earlier assistant,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio,1.0,1.0,1,1
+11,comparison,Document-linked RAG,Which margin accounts for the urban versus rural audio spending gap?,gap-sector-audio,gap-sector-audio,1.0,1.0,1,1
+12,comparison,BM25,Break down the handset gap between households in Q5 and Q1.,gap-quintiles-mobile,gap-quintiles-computer|owns-mobile-Q1 (poorest)|owns-mobile-Q5 (richest),0.0,0,0,0
+12,comparison,Dense MiniLM,Break down the handset gap between households in Q5 and Q1.,gap-quintiles-mobile,purchase-mobile-Q2|purchase-mobile-Q5 (richest)|repair-mobile-Q5 (richest),0.0,0,0,0
+12,comparison,Hybrid RRF,Break down the handset gap between households in Q5 and Q1.,gap-quintiles-mobile,purchase-mobile-Q5 (richest)|owns-mobile-Q5 (richest)|purchase-mobile-Q1 (poorest),0.0,0,0,0
+12,comparison,Earlier assistant,Break down the handset gap between households in Q5 and Q1.,gap-quintiles-mobile,gap-quintiles-mobile,1.0,1.0,1,1
+12,comparison,Document-linked RAG,Break down the handset gap between households in Q5 and Q1.,gap-quintiles-mobile,gap-quintiles-mobile,1.0,1.0,1,1
+13,comparison,BM25,Compare device purchase participation in Bihar and Punjab.,purchase-basket-Bihar|purchase-basket-Punjab,method-model|purchase-basket-Bihar|purchase-basket-Punjab,1.0,0.5,1,0
+13,comparison,Dense MiniLM,Compare device purchase participation in Bihar and Punjab.,purchase-basket-Bihar|purchase-basket-Punjab,buyer-computer-All India|buyer-basket-Bihar|buyer-basket-Haryana,0.0,0,0,0
+13,comparison,Hybrid RRF,Compare device purchase participation in Bihar and Punjab.,purchase-basket-Bihar|purchase-basket-Punjab,buyer-basket-Bihar|purchase-basket-Bihar|buyer-basket-Punjab,0.5,0.5,0,0
+13,comparison,Earlier assistant,Compare device purchase participation in Bihar and Punjab.,purchase-basket-Bihar|purchase-basket-Punjab,purchase-basket-Punjab|purchase-basket-Bihar,1.0,1.0,1,1
+13,comparison,Document-linked RAG,Compare device purchase participation in Bihar and Punjab.,purchase-basket-Bihar|purchase-basket-Punjab,purchase-basket-Bihar|purchase-basket-Punjab,1.0,1.0,1,1
+14,comparison,BM25,Compare phone ownership and new-or-used buying in urban households.,owns-mobile-Urban|purchase-mobile-Urban,gap-sector-audio-robust|owns-computer-Urban|gap-sector-mobile-robust,0.0,0,0,0
+14,comparison,Dense MiniLM,Compare phone ownership and new-or-used buying in urban households.,owns-mobile-Urban|purchase-mobile-Urban,owns-mobile-Urban|purchase-mobile-Urban|owns-mobile-Q3,1.0,1.0,1,0
+14,comparison,Hybrid RRF,Compare phone ownership and new-or-used buying in urban households.,owns-mobile-Urban|purchase-mobile-Urban,owns-computer-Urban|purchase-mobile-Urban|owns-mobile-Urban,1.0,0.5,1,0
+14,comparison,Earlier assistant,Compare phone ownership and new-or-used buying in urban households.,owns-mobile-Urban|purchase-mobile-Urban,purchase-mobile-Urban|owns-mobile-Urban,1.0,1.0,1,1
+14,comparison,Document-linked RAG,Compare phone ownership and new-or-used buying in urban households.,owns-mobile-Urban|purchase-mobile-Urban,purchase-mobile-Urban|owns-mobile-Urban,1.0,1.0,1,1
+15,comparison,BM25,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-computer-robust|gap-sector-audio-robust|owns-computer-Urban,0.0,0,0,0
+15,comparison,Dense MiniLM,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer-robust|gap-sector-computer,1.0,1.0,1,0
+15,comparison,Hybrid RRF,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-computer-robust|gap-sector-mobile|gap-sector-audio,0.5,0.5,0,0
+15,comparison,Earlier assistant,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer,1.0,1.0,1,1
+15,comparison,Document-linked RAG,Was spending by buyers or reach more important in the urban–rural PC and phone gaps?,gap-sector-computer|gap-sector-mobile,gap-sector-mobile|gap-sector-computer,1.0,1.0,1,1
+16,comparison,BM25,What happens to the audio gap if one state at a time is left out?,gap-sector-audio-robust,gap-sector-audio|gap-quintiles-audio|sample,0.0,0,0,0
+16,comparison,Dense MiniLM,What happens to the audio gap if one state at a time is left out?,gap-sector-audio-robust,gap-quintiles-audio-robust|gap-sector-audio-robust|buyer-audio-All India,1.0,0.5,1,0
+16,comparison,Hybrid RRF,What happens to the audio gap if one state at a time is left out?,gap-sector-audio-robust,gap-sector-audio|gap-quintiles-audio|buyer-audio-All India,0.0,0,0,0
+16,comparison,Earlier assistant,What happens to the audio gap if one state at a time is left out?,gap-sector-audio-robust,gap-sector-audio,0.0,0,0,0
+16,comparison,Document-linked RAG,What happens to the audio gap if one state at a time is left out?,gap-sector-audio-robust,gap-sector-audio-robust,1.0,1.0,1,1
+17,comparison,BM25,Can we report the PC spending gap across the poorest and richest fifths?,gap-quintiles-computer,gap-quintiles-computer|owns-computer-Q1 (poorest)|owns-computer-Q5 (richest),1.0,1.0,1,0
+17,comparison,Dense MiniLM,Can we report the PC spending gap across the poorest and richest fifths?,gap-quintiles-computer,gap-quintiles-computer|repair-computer-Q5 (richest)|purchase-computer-Q5 (richest),1.0,1.0,1,0
+17,comparison,Hybrid RRF,Can we report the PC spending gap across the poorest and richest fifths?,gap-quintiles-computer,gap-quintiles-computer|gap-sector-computer|owns-computer-Q5 (richest),1.0,1.0,1,0
+17,comparison,Earlier assistant,Can we report the PC spending gap across the poorest and richest fifths?,gap-quintiles-computer,gap-quintiles-computer,1.0,1.0,1,1
+17,comparison,Document-linked RAG,Can we report the PC spending gap across the poorest and richest fifths?,gap-quintiles-computer,gap-quintiles-computer,1.0,1.0,1,1
+18,multi-hop,BM25,"How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?",buyer-mobile-Rural|scope,rathee|purchase-audio-Rural|purchase-computer-Rural,0.0,0,0,0
+18,multi-hop,Dense MiniLM,"How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?",buyer-mobile-Rural|scope,purchase-mobile-Rural|buyer-mobile-Rural|purchase-mobile-Q3,0.5,0.5,0,0
+18,multi-hop,Hybrid RRF,"How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?",buyer-mobile-Rural|scope,purchase-mobile-Rural|purchase-audio-Rural|purchase-computer-Rural,0.0,0,0,0
+18,multi-hop,Earlier assistant,"How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?",buyer-mobile-Rural|scope,buyer-mobile-Rural,0.5,1.0,0,0
+18,multi-hop,Document-linked RAG,"How much do rural phone buyers spend, and what wording in the questionnaire establishes the recall period?",buyer-mobile-Rural|scope,buyer-mobile-Rural|scope,1.0,1.0,1,1
+19,multi-hop,BM25,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-quintiles-computer|rathee|method-mpce,0.0,0,0,0
+19,multi-hop,Dense MiniLM,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-sector-computer-robust|gap-sector-computer|purchase-computer-Rural,0.5,0.5,0,0
+19,multi-hop,Hybrid RRF,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-quintiles-computer|gap-sector-computer|gap-sector-computer-robust,0.5,0.5,0,0
+19,multi-hop,Earlier assistant,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,scope,0.5,1.0,0,0
+19,multi-hop,Document-linked RAG,"How large is the urban–rural computer spending gap, and which goods are grouped under its item code?",gap-sector-computer|scope,gap-sector-computer|scope,1.0,1.0,1,1
+20,multi-hop,BM25,"For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.",gap-quintiles-basket|method-mpce,gap-quintiles-computer|gap-quintiles-basket|gap-quintiles-audio,0.5,0.5,0,0
+20,multi-hop,Dense MiniLM,"For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.",gap-quintiles-basket|method-mpce,gap-quintiles-computer|elasticity|gap-quintiles-basket,0.5,0.3333333333333333,0,0
+20,multi-hop,Hybrid RRF,"For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.",gap-quintiles-basket|method-mpce,gap-quintiles-computer|gap-quintiles-basket|gap-quintiles-audio,0.5,0.5,0,0
+20,multi-hop,Earlier assistant,"For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.",gap-quintiles-basket|method-mpce,gap-quintiles-basket,0.5,1.0,0,0
+20,multi-hop,Document-linked RAG,"For the top versus bottom fifth device spending gap, show the definition of adjusted consumption used for the fifths.",gap-quintiles-basket|method-mpce,gap-quintiles-basket|method-mpce,1.0,1.0,1,1
+21,multi-hop,BM25,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,gap-sector-audio-robust|gap-quintiles-audio-robust|rathee,0.0,0,0,0
+21,multi-hop,Dense MiniLM,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,repair-basket-Rajasthan|buyer-basket-Rajasthan|purchase-basket-Rajasthan,0.5,0.3333333333333333,0,0
+21,multi-hop,Hybrid RRF,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|repair-basket-Rajasthan|buyer-basket-Rajasthan,0.5,1.0,0,0
+21,multi-hop,Earlier assistant,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan,0.5,1.0,0,0
+21,multi-hop,Document-linked RAG,"What is the participation rate for devices in Rajasthan, and how are standard errors computed?",purchase-basket-Rajasthan|method-variance,purchase-basket-Rajasthan|method-variance,1.0,1.0,1,1
+22,multi-hop,BM25,What is the expected spending elasticity and which two models underlie it?,elasticity|method-model,elasticity|method-model|scope,1.0,1.0,1,0
+22,multi-hop,Dense MiniLM,What is the expected spending elasticity and which two models underlie it?,elasticity|method-model,elasticity|method-model|repair-basket-Q1 (poorest),1.0,1.0,1,0
+22,multi-hop,Hybrid RRF,What is the expected spending elasticity and which two models underlie it?,elasticity|method-model,elasticity|method-model|gap-quintiles-computer,1.0,1.0,1,0
+22,multi-hop,Earlier assistant,What is the expected spending elasticity and which two models underlie it?,elasticity|method-model,elasticity,0.5,1.0,0,0
+22,multi-hop,Document-linked RAG,What is the expected spending elasticity and which two models underlie it?,elasticity|method-model,elasticity|method-model,1.0,1.0,1,1
+23,multi-hop,BM25,"Why would a computer distributor test collection points, and what survey result supports the idea?",pilot-computer|gap-sector-computer,pilot-computer|pilot-mobile|method-model,0.5,1.0,0,0
+23,multi-hop,Dense MiniLM,"Why would a computer distributor test collection points, and what survey result supports the idea?",pilot-computer|gap-sector-computer,pilot-computer|pilot-mobile|purchase-computer-Q3,0.5,1.0,0,0
+23,multi-hop,Hybrid RRF,"Why would a computer distributor test collection points, and what survey result supports the idea?",pilot-computer|gap-sector-computer,pilot-computer|pilot-mobile|rathee,0.5,1.0,0,0
+23,multi-hop,Earlier assistant,"Why would a computer distributor test collection points, and what survey result supports the idea?",pilot-computer|gap-sector-computer,pilot-computer|gap-sector-computer,1.0,1.0,1,1
+23,multi-hop,Document-linked RAG,"Why would a computer distributor test collection points, and what survey result supports the idea?",pilot-computer|gap-sector-computer,pilot-computer|gap-sector-computer,1.0,1.0,1,1
+24,document,BM25,How does the analysis remove device purchases from MPCE?,method-mpce,sample|rathee|murugesan,0.0,0,0,0
+24,document,Dense MiniLM,How does the analysis remove device purchases from MPCE?,method-mpce,buyer-computer-All India|buyer-computer-Q4|buyer-computer-Urban,0.0,0,0,0
+24,document,Hybrid RRF,How does the analysis remove device purchases from MPCE?,method-mpce,repair-basket-Goa|repair-basket-Q2|repair-basket-Q3,0.0,0,0,0
+24,document,Earlier assistant,How does the analysis remove device purchases from MPCE?,method-mpce,purchase-basket-All India,0.0,0,0,0
+24,document,Document-linked RAG,How does the analysis remove device purchases from MPCE?,method-mpce,purchase-basket-All India,0.0,0,0,0
+25,document,BM25,Which estimation procedure handles households with no device spending?,method-model,method-variance|elasticity|scope,0.0,0,0,0
+25,document,Dense MiniLM,Which estimation procedure handles households with no device spending?,method-model,method-variance|purchase-computer-Q3|buyer-computer-Q3,0.0,0,0,0
+25,document,Hybrid RRF,Which estimation procedure handles households with no device spending?,method-model,method-variance|elasticity|gap-quintiles-computer,0.0,0,0,0
+25,document,Earlier assistant,Which estimation procedure handles households with no device spending?,method-model,,0.0,0,0,0
+25,document,Document-linked RAG,Which estimation procedure handles households with no device spending?,method-model,method-model,1.0,1.0,1,1
+26,document,BM25,Which IIMS paper measured reactions to celebrity-endorsed advertisements?,murugesan,murugesan|owns-mobile-Rural|owns-mobile-Urban,1.0,1.0,1,0
+26,document,Dense MiniLM,Which IIMS paper measured reactions to celebrity-endorsed advertisements?,murugesan,murugesan|chakravarty|method-model,1.0,1.0,1,0
+26,document,Hybrid RRF,Which IIMS paper measured reactions to celebrity-endorsed advertisements?,murugesan,murugesan|buyer-audio-Q2|owns-mobile-Q2,1.0,1.0,1,0
+26,document,Earlier assistant,Which IIMS paper measured reactions to celebrity-endorsed advertisements?,murugesan,murugesan,1.0,1.0,1,1
+26,document,Document-linked RAG,Which IIMS paper measured reactions to celebrity-endorsed advertisements?,murugesan,murugesan,1.0,1.0,1,1
+27,document,BM25,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|murugesan|gap-sector-mobile-robust,1.0,1.0,1,0
+27,document,Dense MiniLM,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|chakravarty|pilot-computer,1.0,1.0,1,0
+27,document,Hybrid RRF,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee|chakravarty|pilot-computer,1.0,1.0,1,0
+27,document,Earlier assistant,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee,1.0,1.0,1,1
+27,document,Document-linked RAG,Who investigated how virtual try-on affects imagery when shopping?,rathee,rathee,1.0,1.0,1,1
+28,document,BM25,What question does the durable goods questionnaire ask about the last 365 days?,scope,chakravarty|murugesan|owns-mobile-Rural,0.0,0,0,0
+28,document,Dense MiniLM,What question does the durable goods questionnaire ask about the last 365 days?,scope,purchase-basket-Q2|purchase-basket-Q3|chakravarty,0.0,0,0,0
+28,document,Hybrid RRF,What question does the durable goods questionnaire ask about the last 365 days?,scope,chakravarty|purchase-basket-Q2|purchase-basket-Q3,0.0,0,0,0
+28,document,Earlier assistant,What question does the durable goods questionnaire ask about the last 365 days?,scope,,0.0,0,0,0
+28,document,Document-linked RAG,What question does the durable goods questionnaire ask about the last 365 days?,scope,scope,1.0,1.0,1,1
+29,outside,BM25,Show Samsung's handset share among buyers in Delhi.,,pilot-mobile|buyer-basket-Delhi|purchase-basket-Delhi,,0,,0
+29,outside,Dense MiniLM,Show Samsung's handset share among buyers in Delhi.,,gap-sector-mobile|buyer-mobile-All India|gap-quintiles-mobile,,0,,0
+29,outside,Hybrid RRF,Show Samsung's handset share among buyers in Delhi.,,owns-mobile-All India|gap-sector-mobile|pilot-mobile,,0,,0
+29,outside,Earlier assistant,Show Samsung's handset share among buyers in Delhi.,,,,0,,1
+29,outside,Document-linked RAG,Show Samsung's handset share among buyers in Delhi.,,,,0,,1
+30,outside,BM25,What were India's smartphone purchases in 2024–25?,,purchase-audio-Rural|repair-mobile-All India|owns-mobile-All India,,0,,0
+30,outside,Dense MiniLM,What were India's smartphone purchases in 2024–25?,,buyer-computer-All India|purchase-computer-All India|buyer-computer-Rural,,0,,0
+30,outside,Hybrid RRF,What were India's smartphone purchases in 2024–25?,,repair-mobile-All India|purchase-mobile-All India|purchase-computer-All India,,0,,0
+30,outside,Earlier assistant,What were India's smartphone purchases in 2024–25?,,,,0,,1
+30,outside,Document-linked RAG,What were India's smartphone purchases in 2024–25?,,,,0,,1
+31,outside,BM25,What is the profit forecast for opening a computer shop in Pune?,,pilot-computer|jyoti|murugesan,,0,,0
+31,outside,Dense MiniLM,What is the profit forecast for opening a computer shop in Pune?,,buyer-computer-Q4|buyer-computer-Urban|buyer-computer-All India,,0,,0
+31,outside,Hybrid RRF,What is the profit forecast for opening a computer shop in Pune?,,pilot-computer|gap-sector-computer|purchase-computer-Q2,,0,,0
+31,outside,Earlier assistant,What is the profit forecast for opening a computer shop in Pune?,,,,0,,1
+31,outside,Document-linked RAG,What is the profit forecast for opening a computer shop in Pune?,,,,0,,1
+32,outside,BM25,What is the tablet purchase rate in Karnataka alone?,,purchase-basket-Karnataka|buyer-basket-Karnataka|repair-basket-Karnataka,,0,,0
+32,outside,Dense MiniLM,What is the tablet purchase rate in Karnataka alone?,,buyer-computer-Rural|buyer-computer-All India|buyer-computer-Urban,,0,,0
+32,outside,Hybrid RRF,What is the tablet purchase rate in Karnataka alone?,,buyer-basket-Karnataka|purchase-basket-Karnataka|repair-basket-Karnataka,,0,,0
+32,outside,Earlier assistant,What is the tablet purchase rate in Karnataka alone?,,,,0,,1
+32,outside,Document-linked RAG,What is the tablet purchase rate in Karnataka alone?,,,,0,,1
+33,outside,BM25,What fraction of all Kerala households bought a washing machine?,,purchase-basket-Kerala|owns-mobile-All India|owns-computer-All India,,0,,0
+33,outside,Dense MiniLM,What fraction of all Kerala households bought a washing machine?,,purchase-basket-Kerala|repair-basket-Kerala|purchase-basket-Assam,,0,,0
+33,outside,Hybrid RRF,What fraction of all Kerala households bought a washing machine?,,purchase-basket-Kerala|repair-basket-Kerala|purchase-basket-All India,,0,,0
+33,outside,Earlier assistant,What fraction of all Kerala households bought a washing machine?,,,,0,,1
+33,outside,Document-linked RAG,What fraction of all Kerala households bought a washing machine?,,,,0,,1
+34,outside,BM25,Can I conclude a discount caused more rural households to buy phones?,,murugesan|owns-mobile-Rural|owns-computer-Rural,,0,,0
+34,outside,Dense MiniLM,Can I conclude a discount caused more rural households to buy phones?,,purchase-mobile-Rural|purchase-audio-Rural|buyer-mobile-Rural,,0,,0
+34,outside,Hybrid RRF,Can I conclude a discount caused more rural households to buy phones?,,owns-mobile-Rural|gap-sector-audio|gap-sector-mobile,,0,,0
+34,outside,Earlier assistant,Can I conclude a discount caused more rural households to buy phones?,,,,0,,1
+34,outside,Document-linked RAG,Can I conclude a discount caused more rural households to buy phones?,,,,0,,1

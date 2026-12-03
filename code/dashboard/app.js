@@ -786,8 +786,11 @@
     }));
     const st = STATES.slice().sort((a, b) => a.participation_pct - b.participation_pct);
     const f = card(grid, { title: 'Key findings', wide: true });
+    const totals = T.T15_spending_gap.find(row => row.pair === 'sector' && row.category === 'basket');
     const own = OWN['All India'];
     f.body.append(h('ul', { class: 'findings' },
+      h('li', {}, `Urban households spent ${rs(totals.gap)} more per year on device purchases than rural households. Differences in spending per buyer accounted for ${pct(100 * totals.outlay / totals.gap, 0)} of that gap. `,
+        h('a', { href: document.querySelector('[data-page="gaps"]').href, text: 'Inspect the spending gap' })),
       h('li', { text: `Most purchases are small: ${pct(CATS.audio['All India'].participation_pct)} of households bought earphones or speakers, ${pct(CATS.mobile['All India'].participation_pct)} bought a phone and only ${pct(CATS.computer['All India'].participation_pct, 2)} bought a computer.` }),
       h('li', { text: `Device spending rises faster than income: when a household's total spending rises by 10%, its device spending rises by about ${nf(elast.est * 10, 0)}% (elasticity ${nf(elast.est, 2)}). For computers the response is the strongest (${nf(CATM['computer (all households)'].elast_overall, 2)}).` }),
       h('li', { text: `Town and city households buy more often (${pct(G.Urban.participation_pct)} against ${pct(G.Rural.participation_pct)} in villages), but households with the same spending and family profile buy at about the same rate in both.` }),
@@ -813,6 +816,11 @@
     const grid = h('div', { class: 'grid' });
     panel.append(grid);
 
+    const shipments = DATA.brandMarket.observations;
+    const shareCount = shipments.filter(row => row.shipment_share_pct !== '').length;
+    const evidence = card(grid, { title: 'Coverage of the external brand data', wide: true });
+    evidence.body.append(h('p', { text: `The Q1 and Q2 2023 shipment data cover ${new Set(shipments.map(row => row.hces_category)).size} device markets in India. Of ${shipments.length} market observations, ${shareCount} report a shipment share and ${shipments.length - shareCount} report only a rank. Each observation is counted once, including published “Others” rows.` }),
+      h('a', { href: document.querySelector('[data-page="brands"]').href, text: 'Compare vendors and inspect their sources' }));
     const cut = T.E05_quintile_cutoffs;
     entries.push(chartCard(grid, {
       title: 'How much do households spend each month?', subtitle: '% of households by monthly spending per person (devices excluded)',
@@ -890,6 +898,7 @@
       return { columns: ['Comparison', 'Gap (points)', '95% CI', 'p-value'], rows: data.map(d => [d.label, signed(d.est), range(d.lo, d.hi, v => signed(v)), nf(d.p, 3)]) };
     }));
 
+    window.deviceEvidence.gapCard(panel);
     let char = 'quintile', sector = 'All India';
     const filt = h('div', { class: 'filters' });
     panel.append(filt);
@@ -953,6 +962,7 @@
           tile(tl, 'Share of device purchases', pct(t4.share_of_basket_A_pct, 1), 'of all money spent buying devices');
           tile(tl, 'Spent on repairs', pct(e8.share_repair_pct, 1), 'of this device type’s spending');
           body.append(tl);
+          window.deviceEvidence.productComparison(body, c, sector);
           if (c === 'mobile') body.append(h('p', { class: 'note', text: `${pct(t4.hire_pct_of_new_buyers)} of households buying a new phone used hire purchase (instalments).` }));
           if (c === 'computer') body.append(h('p', { class: 'note', text: `Only ${nf(e8.n_buyers)} buying households in the sample, so these figures are less precise.` }));
           if (c === 'audio') body.append(h('p', { class: 'note', text: 'The survey records values but not quantities for audio items.' }));
@@ -1259,7 +1269,8 @@
   function buildBrief(panel) {
     const P = palette();
     const entries = [];
-    section(panel, 'Market brief', 'A one-page view for firms that make, sell, finance or repair devices. Figures are for device categories: the survey does not record brands or shops.');
+    section(panel, 'Market brief', 'Household spending shows where buyers and expenditure are concentrated. National shipment trackers show the vendors active in each device market.');
+    window.deviceEvidence.vendorCard(panel);
     const grid = h('div', { class: 'grid' });
     panel.append(grid);
     const SEG = T.T12_segments;
@@ -1315,6 +1326,7 @@
     add('h3', 'Data');
     add('p', `Household Consumption Expenditure Survey (HCES) 2022–23, run by the National Statistics Office (Ministry of Statistics and Programme Implementation) from August 2022 to July 2023. The unit-level files cover ${nf(SAMPLE.households.value)} households in ${nf(SAMPLE.psus.value)} villages and urban blocks across ${nf(SAMPLE.states.value)} States and UTs. They are a free download from microdata.gov.in (catalogue 224).`);
     add('p', 'Devices studied: mobile handsets (item 623); PCs, laptops, tablets, peripherals and software (622); headphones, earphones, Bluetooth devices and speakers (035). For each, the survey records spending in the last 365 days on new purchases, second-hand purchases and repairs.');
+    window.deviceEvidence.about(p);
     add('h3', 'Method in plain words');
     p.append(h('ul', {},
       h('li', { text: 'Survey weights: each surveyed household stands for many similar households, so all percentages and averages are weighted to represent all of India.' }),
@@ -1335,7 +1347,7 @@
     add('h3', 'How to reproduce');
     add('p', 'From the project folder output/phase2/code (Python 3.9+ with numpy, pandas and matplotlib):');
     p.append(h('pre', { class: 'cmd', text: 'python run_all.py              # all steps, raw data to dashboard\npython 07_dashboard.py --build  # rebuild this page from outputs/tables' }));
-    add('p', `Every number on this page is read from the CSV files in outputs/tables (${DATA.meta.tables.length} tables). Page built on ${DATA.meta.built}.`);
+    add('p', `Survey results come from the CSV files in outputs/tables (${DATA.meta.tables.length} tables). Page built on ${DATA.meta.built}.`);
     add('h3', 'Project');
     add('p', 'Geographic and Socioeconomic Patterns in Digital Device Expenditure in India. Experiential Learning, Principles of Management and Economics (HS25ITA), V Semester CS-CD, RV College of Engineering, 2026-27. Team: Rajath V Shanbhogue (1RV24CD039) and Siddhanth K Jain (1RV24CD051). Faculty: Prof. Nandini B.');
     add('p', 'Built with Python (pandas, NumPy) and D3.js. AI assistance used in this project is described in the team’s AI-use declaration.');
@@ -1353,6 +1365,7 @@
   function showPanel(id, focus) {
     if (!PANELS.some(p => p[0] === id)) id = 'overview';
     current = id;
+    sectionPicker.value = id;
     for (const [pid] of PANELS) {
       const on = pid === id;
       const tab = document.getElementById('tab-' + pid);
@@ -1372,6 +1385,9 @@
     if (tabBox.left < navBox.left) nav.scrollLeft -= navBox.left - tabBox.left;
   }
   const tabs = PANELS.map(p => document.getElementById('tab-' + p[0]));
+  const sectionPicker = document.getElementById('section-picker');
+  tabs.forEach((tab, index) => sectionPicker.add(new Option(tab.textContent, PANELS[index][0])));
+  sectionPicker.addEventListener('change', () => showPanel(sectionPicker.value));
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => showPanel(PANELS[i][0]));
     t.addEventListener('keydown', e => {
@@ -1407,6 +1423,13 @@
     rt = setTimeout(() => renderPanel(current), 160);
   });
   window.addEventListener('beforeprint', () => renderPanel(current));
+  function openQuestionBookmark() {
+    if (location.pathname !== '/' || location.hash !== '#question') return false;
+    location.replace('/assistant#question');
+    return true;
+  }
+  window.addEventListener('hashchange', openQuestionBookmark);
+  if (openQuestionBookmark()) return;
   const [initialPanel, initialComparisonView] = location.hash.slice(1).split('/');
   showPanel(initialPanel || 'overview');
   if (initialPanel === 'compare' && initialComparisonView) {

@@ -1,0 +1,8 @@
+model,label,settings,numpy_version,pandas_version,sklearn_version
+logit_gamma,Logit + Gamma,"Core predictors, unpenalized logit and Gamma with log link",2.5.5,3.1.1,1.9.1
+logit_lognormal,Logit + lognormal,"Core logit, weighted log-OLS with weighted Duan smearing",2.5.5,3.1.1,1.9.1
+logit_gamma_quadratic,Quadratic logit + Gamma,"Core logit and Gamma, with squared log adjusted MPCE in both parts",2.5.5,3.1.1,1.9.1
+intercept_only,Intercept only,Training-fold weighted purchase rate and mean spending among buyers,2.5.5,3.1.1,1.9.1
+cell_means,State × sector × MPCE quintile means,"Weighted cell means, training-fold MPCE quintiles, overall fallback",2.5.5,3.1.1,1.9.1
+gradient_boosted_two_part,Gradient-boosted two-part model,"Log-loss classifier, Poisson-loss regressor, 100 iterations, 15 leaf nodes, min 50 rows per leaf, learning rate 0.08, L2 regularization 1.0, no early stopping",2.5.5,3.1.1,1.9.1
+tweedie,Direct Tweedie GLM,"Core predictors, log link, power 1.5, L2 alpha 0.001, maximum 300 iterations",2.5.5,3.1.1,1.9.1

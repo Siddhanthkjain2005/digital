@@ -14,6 +14,7 @@ Outputs (outputs/tables): T07_logit.csv, T08_gamma.csv, T09_two_part_effects.csv
 T09b_category_models.csv, T09c_engel_curve.csv, T10_diagnostics.csv, T10b_calibration.csv,
 T11_sensitivity.csv; outputs/logs/models_summary.md
 """
+import json
 import sys
 
 import numpy as np
@@ -289,22 +290,19 @@ def main():
     X, names = tp["X"], tp["names"]
     log(f"Logit converged: {tp['f1']['converged']} ({tp['f1']['iterations']} it.); "
         f"Gamma converged: {tp['f2']['converged']} ({tp['f2']['iterations']} it.)")
-    tp2_cache = {}
-
-    def get_tp2():
-        if "tp2" not in tp2_cache:
-            spec2 = Spec(ms, extended=True)
-            tp2_cache["tp2"] = fit_two_part(ms, d, *spec2.X(ms))
-        return tp2_cache["tp2"]
-
     if "core" in parts:
+        spec2 = Spec(ms, extended=True)
+        tp2 = fit_two_part(ms, d, *spec2.X(ms))
         # ---------- coefficient tables
         t7 = sv.coef_table(tp["f1"]).assign(model="Core")
-        t7b = sv.coef_table(get_tp2()["f1"]).assign(model="Extended")
+        t7b = sv.coef_table(tp2["f1"]).assign(model="Extended")
         pd.concat([t7, t7b]).to_csv(C.TABLES / "T07_logit.csv", index=False)
         t8 = sv.coef_table(tp["f2"]).assign(model="Core")
-        t8b = sv.coef_table(get_tp2()["f2"]).assign(model="Extended")
+        t8b = sv.coef_table(tp2["f2"]).assign(model="Extended")
         pd.concat([t8, t8b]).to_csv(C.TABLES / "T08_gamma.csv", index=False)
+        with (C.TABLES / "dashboard_scoring.json").open("w", encoding="utf-8") as scoring:
+            json.dump({"Core": spec.center, "Extended": spec2.center}, scoring, indent=2)
+            scoring.write("\n")
         st_idx = [i for i, n in enumerate(names) if n.startswith("State: ")]
         if st_idx:
             wl1, wl2 = sv.wald_test(tp["f1"], st_idx), sv.wald_test(tp["f2"], st_idx)

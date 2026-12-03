@@ -1,5 +1,5 @@
 # Cleaning and construction log - HCES 2022-23 digital-device expenditure
-Run started 2026-11-06 13:39
+Run started 2026-12-03 12:32
 
 ## Level 01 - households and survey design
   [flow] Households in LEVEL 01: 261,746 (dictionary: 261,746)
@@ -41,4 +41,4 @@ Run started 2026-11-06 13:39
   [flow] Valid adjusted MPCE (analysis sample): 261,746 
   [flow] Households recording device acquisition (A > 0): 92,443 
 
-Written hces2022_dde_household.csv.gz: 261,746 households x 117 variables (66 s)
+Written hces2022_dde_household.csv.gz: 261,746 households x 117 variables (48 s)

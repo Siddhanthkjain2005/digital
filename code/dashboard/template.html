@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Device Spending Dashboard</title>
 <meta name="description" content="Household spending on mobile phones, computers and audio devices in India, from the HCES 2022-23 unit-level data: exploratory analysis, results and market brief.">
+<link rel="icon" href="data:,">
 <style>/*__STYLES__*/</style>
 </head>
 <body>
@@ -30,6 +31,10 @@
     <button role="tab" type="button" id="tab-model" aria-controls="panel-model">What drives spending</button>
     <button role="tab" type="button" id="tab-brief" aria-controls="panel-brief">Market brief</button>
     <button role="tab" type="button" id="tab-about" aria-controls="panel-about">About the data</button>
+    <button role="tab" type="button" id="tab-compare" aria-controls="panel-compare">Model comparison</button>
+    <button role="tab" type="button" id="tab-scenario" aria-controls="panel-scenario">Household scenario</button>
+    <button role="tab" type="button" id="tab-surface" aria-controls="panel-surface">3D response</button>
+    <button role="tab" type="button" id="tab-market" aria-controls="panel-market">Company planner</button>
   </nav>
 </header>
 <main id="main" class="wrap">
@@ -41,6 +46,10 @@
   <section id="panel-model" role="tabpanel" aria-labelledby="tab-model" tabindex="-1" hidden></section>
   <section id="panel-brief" role="tabpanel" aria-labelledby="tab-brief" tabindex="-1" hidden></section>
   <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1" hidden></section>
+  <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="-1" hidden></section>
+  <section id="panel-scenario" role="tabpanel" aria-labelledby="tab-scenario" tabindex="-1" hidden></section>
+  <section id="panel-surface" role="tabpanel" aria-labelledby="tab-surface" tabindex="-1" hidden></section>
+  <section id="panel-market" role="tabpanel" aria-labelledby="tab-market" tabindex="-1" hidden></section>
 </main>
 <footer class="wrap foot">
   Source: Household Consumption Expenditure Survey 2022–23, unit-level data (MoSPI, catalogue 224). Survey-weighted estimates; spending refers to the 365 days before the interview. Page built on __BUILD_DATE__ by <code>code/07_dashboard.py</code> from the CSV files in <code>outputs/tables</code>.
@@ -48,6 +57,9 @@
 <div id="tooltip" class="tooltip" hidden></div>
 <script>/*__D3__*/</script>
 <script>/*__DATA__*/</script>
+<script>/*__COMPARISON__*/</script>
+<script>/*__SCENARIO__*/</script>
+<script>/*__MARKET__*/</script>
 <script>/*__APP__*/</script>
 </body>
 </html>

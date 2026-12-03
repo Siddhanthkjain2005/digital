@@ -1,11 +1,11 @@
 check,ours,published,ours_rse_pct,published_rse_pct,diff_pct
 Households surveyed - Rural,155014.0,155014.0,,,0.0
-Average MPCE (Rs) - Rural,3773.052260395321,3773.05,0.5676523270423656,0.55,5.990896809525687e-05
+Average MPCE (Rs) - Rural,3773.0522603953214,3773.05,0.5676523270423656,0.55,5.990896810730938e-05
 "Durable goods per person, 30 days (Rs) - Rural",260.10312026789467,260.1,1.289302508035952,,0.001199641635772494
 MPCE if imputed rent (item 539) were included - Rural,3888.4791822047073,3773.05,,,3.0593069851898886
-Mean imputed rent per person (Rs) - Rural,115.42692180938631,,,,
+Mean imputed rent per person (Rs) - Rural,115.42692180938634,,,,
 Households surveyed - Urban,106732.0,106732.0,,,0.0
-Average MPCE (Rs) - Urban,6458.69160243497,6458.69,0.7880863072348285,0.64,2.481052613864476e-05
-"Durable goods per person, 30 days (Rs) - Urban",462.96233009690553,462.96,2.258778881139134,,0.0005033041527459471
-MPCE if imputed rent (item 539) were included - Urban,7408.8669282305555,6458.69,,,14.711604493024991
-Mean imputed rent per person (Rs) - Urban,950.1753257955829,,,,
+Average MPCE (Rs) - Urban,6458.691602434972,6458.69,0.7880863072348281,0.64,2.48105261668082e-05
+"Durable goods per person, 30 days (Rs) - Urban",462.9623300969056,462.96,2.258778881139133,,0.0005033041527582253
+MPCE if imputed rent (item 539) were included - Urban,7408.866928230554,6458.69,,,14.711604493024964
+Mean imputed rent per person (Rs) - Urban,950.175325795583,,,,

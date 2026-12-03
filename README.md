@@ -17,6 +17,10 @@ Phase II of the Principles of Management and Economics project at RV College of 
 
 ![Survey-weighted device purchase participation by household spending quintile](outputs/figures/fig1_participation_by_quintile.png)
 
+- **Model comparison.** Inspect survey-weighted held-out results, sensitivity fits and numerical comparisons with published research.
+- **Household scenario and 3D response.** Edit the input profile, inspect the pipeline and Shapley contributions, test a participation hurdle, and rotate the response surface. With the archived tables, the default prediction uses a survey-anchored intercept. A new core fit exports the original design centres for exact fitted scores.
+- **Company planner.** Use the Samsung India planning example to compare states and device categories, and test reach, capture, margin and operating cost against the survey-period market.
+
 ## Files and methods
 
 | What you need | Where to find it |
@@ -39,5 +43,15 @@ python code/07_dashboard.py --build
 ```
 
 To rebuild the results from scratch, sign in to the [official MoSPI survey catalogue](https://microdata.gov.in/NADA/index.php/catalog/224/get-microdata) and download the files for levels 01, 02, 03, 11, 13, 14 and 15. Keep the original files or the survey ZIP in `data/raw/`, then run `python code/run_all.py`. The script generates the cleaned household dataset, analysis tables, figures and dashboard. The official raw files and the derived household-level dataset are kept outside this repository.
+
+With the processed household file available, train and compare the expanded candidate set and refresh the dashboard:
+
+```sh
+python -m pip install scikit-learn
+python code/08_model_comparison.py
+python code/07_dashboard.py --build
+```
+
+The expanded comparison uses shared survey-cluster folds. Its tables appear after the comparison run completes.
 
 **Project team** · Rajath V Shanbhogue and Siddhanth K Jain, with faculty guidance from Prof. Nandini B.

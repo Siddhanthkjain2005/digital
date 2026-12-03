@@ -1,0 +1,668 @@
+[
+  {
+    "model": "logit_gamma",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 691.9280250850068
+  },
+  {
+    "model": "logit_gamma",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 387.94160428151696
+  },
+  {
+    "model": "logit_gamma",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": -379.8254931704059
+  },
+  {
+    "model": "logit_gamma",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.9490112337257232
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "auc",
+    "value": 1.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.03672222222222221
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.21211722258387988
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 1.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.9964912280701754
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "precision",
+    "value": 0.993006993006993
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "recall",
+    "value": 1.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 0.9954128440366973
+  },
+  {
+    "model": "logit_gamma",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.9972222222222222
+  },
+  {
+    "model": "logit_gamma",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 20.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 20.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 20.0
+  },
+  {
+    "model": "logit_gamma",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": 0.9999458223169732
+  },
+  {
+    "model": "logit_gamma",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 0.6284600010997583
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 1889.7229376482599
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 1286.593055024688
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": 4.415467953657848
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.6196802045251828
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "auc",
+    "value": 0.8616100271352888
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.15265213099956473
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.4672023480123299
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 0.7824176591257547
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.7252747252747253
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "precision",
+    "value": 0.7557251908396947
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "recall",
+    "value": 0.6971830985915493
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 0.8532110091743119
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.7916666666666666
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 3529.060334735545
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 2423.85171486396
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 1460.6788999646403
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": -0.6868583038119447
+  },
+  {
+    "model": "logit_lognormal",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 62.04767431677115
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 1909.3485090823372
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 861.9134232371466
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": 500.2374098476476
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.611739620720975
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "auc",
+    "value": 0.9859154929577465
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.006230555555555557
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.052023450806616564
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 0.991471048513302
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.9929078014184397
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "precision",
+    "value": 1.0
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "recall",
+    "value": 0.9859154929577465
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 1.0
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.9944444444444445
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 3177.616696218475
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 2145.2023193428763
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 1398.432299364809
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": -0.36761373610047743
+  },
+  {
+    "model": "logit_gamma_quadratic",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 56.33243543180113
+  },
+  {
+    "model": "intercept_only",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 3064.2462917095236
+  },
+  {
+    "model": "intercept_only",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 2579.7192143157954
+  },
+  {
+    "model": "intercept_only",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": 1.2126596023639043e-13
+  },
+  {
+    "model": "intercept_only",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.0
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "auc",
+    "value": 0.5
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.23885802469135808
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.6706946818184879
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 0.39444444444444443
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.0
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "recall",
+    "value": 0.0
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 1.0
+  },
+  {
+    "model": "intercept_only",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.6055555555555555
+  },
+  {
+    "model": "intercept_only",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 2717.188586505145
+  },
+  {
+    "model": "intercept_only",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 2365.642383691292
+  },
+  {
+    "model": "intercept_only",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 7.429675028567583e-13
+  },
+  {
+    "model": "intercept_only",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": 0.0
+  },
+  {
+    "model": "intercept_only",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 92.65005262549346
+  },
+  {
+    "model": "cell_means",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 2215.8549835225253
+  },
+  {
+    "model": "cell_means",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 1476.7116366623607
+  },
+  {
+    "model": "cell_means",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": -233.0692632261481
+  },
+  {
+    "model": "cell_means",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.4770799056864673
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "auc",
+    "value": 0.8172890554335186
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.16964273195253313
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.5243042636533009
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 0.735790756762311
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.6691449814126395
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "precision",
+    "value": 0.7086614173228346
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "recall",
+    "value": 0.6338028169014085
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 0.8302752293577982
+  },
+  {
+    "model": "cell_means",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.7527777777777778
+  },
+  {
+    "model": "cell_means",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 2970.046905326705
+  },
+  {
+    "model": "cell_means",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 2072.4488779399408
+  },
+  {
+    "model": "cell_means",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 790.5203747236451
+  },
+  {
+    "model": "cell_means",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": -0.1947775479712326
+  },
+  {
+    "model": "cell_means",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 63.678707815222225
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 2146.936614616257
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 1449.5560662698304
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": -145.91821821130713
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.5091021760646175
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "auc",
+    "value": 0.8352177283886807
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "brier",
+    "value": 0.15996131891565282
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "log_loss",
+    "value": 0.47985031602594513
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "average_precision",
+    "value": 0.7835540394418242
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "f1",
+    "value": 0.6690909090909091
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "precision",
+    "value": 0.6917293233082706
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "recall",
+    "value": 0.647887323943662
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "specificity",
+    "value": 0.8119266055045872
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "participation",
+    "metric": "accuracy",
+    "value": 0.7472222222222222
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "positive_spending",
+    "metric": "rmse",
+    "value": 3161.3625707809297
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "positive_spending",
+    "metric": "mae",
+    "value": 2084.972174022596
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "positive_spending",
+    "metric": "mean_error",
+    "value": 977.4639777018022
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "positive_spending",
+    "metric": "r2",
+    "value": -0.353658301206925
+  },
+  {
+    "model": "gradient_boosted_two_part",
+    "target": "positive_spending",
+    "metric": "mape",
+    "value": 57.84408492607371
+  },
+  {
+    "model": "tweedie",
+    "target": "expected_spending",
+    "metric": "rmse",
+    "value": 2095.566106272665
+  },
+  {
+    "model": "tweedie",
+    "target": "expected_spending",
+    "metric": "mae",
+    "value": 1424.99672393202
+  },
+  {
+    "model": "tweedie",
+    "target": "expected_spending",
+    "metric": "mean_error",
+    "value": -193.15273788561328
+  },
+  {
+    "model": "tweedie",
+    "target": "expected_spending",
+    "metric": "r2",
+    "value": 0.5323128983065437
+  }
+]

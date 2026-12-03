@@ -1344,7 +1344,9 @@
   }
 
   // ======================================================================= tabs, theme, resize
-  const PANELS = [['overview', buildOverview], ['eda', buildEDA], ['who', buildWho], ['what', buildWhat], ['states', buildStates], ['model', buildModel], ['brief', buildBrief], ['about', buildAbout]];
+  const PANELS = [['overview', buildOverview], ['eda', buildEDA], ['who', buildWho], ['what', buildWhat], ['states', buildStates], ['model', buildModel], ['brief', buildBrief], ['about', buildAbout],
+    ['compare', panel => { window.buildDigitalComparison(panel); return []; }], ['scenario', window.buildDigitalScenario],
+    ['surface', window.buildDigitalSurface], ['market', window.buildDigitalMarket]];
   const built = {};
   let current = null;
   function renderPanel(id) { (built[id] || []).forEach(e => e.render()); }
@@ -1362,7 +1364,12 @@
     if (!built[id]) built[id] = PANELS.find(p => p[0] === id)[1](document.getElementById('panel-' + id));
     renderPanel(id);
     try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// in some browsers */ }
-    if (focus) document.getElementById('tab-' + id).focus();
+    const activeTab = document.getElementById('tab-' + id);
+    if (focus) activeTab.focus();
+    const nav = activeTab.parentNode;
+    const tabBox = activeTab.getBoundingClientRect(), navBox = nav.getBoundingClientRect();
+    if (tabBox.right > navBox.right) nav.scrollLeft += tabBox.right - navBox.right;
+    if (tabBox.left < navBox.left) nav.scrollLeft -= navBox.left - tabBox.left;
   }
   const tabs = PANELS.map(p => document.getElementById('tab-' + p[0]));
   tabs.forEach((t, i) => {
@@ -1380,7 +1387,8 @@
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener() {} };
   const themeBtn = document.getElementById('theme-toggle');
   const theme = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
-  function syncThemeButton() { const dark = theme() === 'dark'; themeBtn.textContent = dark ? 'Light mode' : 'Dark mode'; themeBtn.setAttribute('aria-pressed', String(dark)); }
+  const applyTheme = () => { root.dataset.color = theme(); };
+  function syncThemeButton() { applyTheme(); const dark = theme() === 'dark'; themeBtn.textContent = dark ? 'Light mode' : 'Dark mode'; themeBtn.setAttribute('aria-pressed', String(dark)); }
   try { const saved = localStorage.getItem('dds-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (e) { /* storage blocked */ }
   syncThemeButton();
   themeBtn.addEventListener('click', () => {
@@ -1399,5 +1407,9 @@
     rt = setTimeout(() => renderPanel(current), 160);
   });
   window.addEventListener('beforeprint', () => renderPanel(current));
-  showPanel((location.hash || '#overview').slice(1));
+  const [initialPanel, initialComparisonView] = location.hash.slice(1).split('/');
+  showPanel(initialPanel || 'overview');
+  if (initialPanel === 'compare' && initialComparisonView) {
+    document.getElementById('dc-tab-' + initialComparisonView)?.click();
+  }
 })();

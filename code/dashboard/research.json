@@ -1,0 +1,394 @@
+{
+  "intro": "Published survey estimates and methods provide context for this project’s 2022–23 results. Each card identifies what was measured, how it was analysed, and how it relates to the dashboard.",
+  "studies": [
+    {
+      "title": "Official expenditure on the same three HCES items",
+      "citation": "MoSPI · Household Consumption Expenditure Survey · Table A10S · 2022–23 and 2023–24",
+      "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/HCES-22-23N/Table%20A10S-State.xlsx",
+      "linkLabel": "Download 2022–23 workbook",
+      "relatedUrl": "https://mospi.gov.in/sites/default/files/publication_reports/HCES-23-24/TableA10S-State.xlsx",
+      "relatedLabel": "Download 2023–24 workbook",
+      "design": "Published HCES spending tables for codes 623 (mobile handsets), 622 (computers and tablets) and 035 (earphones and speakers).",
+      "outcome": "Mean expenditure per person per 30 days, including acquisition and repair or maintenance.",
+      "finding": "Reporting shares are the estimated number of households reporting each item divided by estimated households for that sector using code 999. The official figures refer to broader expenditure.",
+      "comparability": "The 2022–23 workbook covers the same wave and item codes as this project. The official table uses a per-person monthly average and includes repairs. The predictive models use household acquisition spending over 365 days.",
+      "project": "official",
+      "officialTable": [
+        [
+          "Mobile handset (623)",
+          "2022–23",
+          "22.28",
+          "42.58",
+          "43.68%",
+          "42.02%"
+        ],
+        [
+          "Computer/tablet (622)",
+          "2022–23",
+          "1.25",
+          "5.82",
+          "0.57%",
+          "3.47%"
+        ],
+        [
+          "Personal audio (035)",
+          "2022–23",
+          "1.87",
+          "4.81",
+          "25.44%",
+          "33.82%"
+        ],
+        [
+          "Mobile handset (623)",
+          "2023–24",
+          "24.63",
+          "43.16",
+          "54.90%",
+          "51.79%"
+        ],
+        [
+          "Computer/tablet (622)",
+          "2023–24",
+          "0.57",
+          "5.05",
+          "0.60%",
+          "3.71%"
+        ],
+        [
+          "Personal audio (035)",
+          "2023–24",
+          "2.70",
+          "6.49",
+          "28.90%",
+          "36.91%"
+        ]
+      ]
+    },
+    {
+      "title": "Online purchase and payment for mobile handsets",
+      "citation": "Balu Pawde · NIBM Working Paper 54 · also published in Economic & Political Weekly, 2026",
+      "url": "https://www.nibmindia.org/static/working_paper/NIBM_WP54_BP.pdf#page=10",
+      "design": "Descriptive estimates using the 2022–23 and 2023–24 Household Consumption Expenditure Surveys. See Table 1.",
+      "outcome": "Share of households reporting online purchase or payment for mobile handsets.",
+      "finding": "In 2022–23 the shares were 1.00% rural and 3.79% urban. In 2023–24 the shares were 0.84% rural and 2.16% urban.",
+      "comparability": "The 2022–23 figures use the same survey wave. The online purchase or payment question covers a specific channel, while this project’s acquisition results cover all recorded channels.",
+      "project": "mobile_participation"
+    }
+  ],
+  "note": "The Validation view compares held-out errors within this project’s survey sample. The publications provide comparisons of outcomes and methods on their own survey definitions.",
+  "benchmarks": [
+    {
+      "study": "Bhardwaj · IAOS 2026",
+      "title": "MPCE-Pred · same survey, total consumption",
+      "url": "https://www.isi-next.org/abstracts/submission/4399/view/",
+      "source": "IAOS contributed-paper abstract",
+      "dataset": "India HCES 2022–23 and 2023–24",
+      "target": "State-level monthly per-capita consumption across all items",
+      "evaluation": "Reports state-wise MAPE on 2022–23 and across waves on 2023–24. Split details are limited in the abstract.",
+      "model": "Sector-specific two-stage XGBoost",
+      "result": "MAPE 2.09% in 2022–23 and 9.45% in 2023–24",
+      "advantage": "The selected model predicts individual household acquisition of three device categories and explicitly separates purchase probability from buyer spending. MPCE-Pred provides cross-wave evidence for aggregate consumption.",
+      "table": {
+        "headings": [
+          "Model reported in the abstract",
+          "2022–23 MAPE",
+          "2023–24 MAPE"
+        ],
+        "rows": [
+          [
+            "Sector-specific two-stage XGBoost",
+            "2.09%",
+            "9.45%"
+          ],
+          [
+            "Log-linear regression baseline",
+            "Not reported",
+            "Not reported"
+          ],
+          [
+            "Global random forest baseline",
+            "Not reported",
+            "Not reported"
+          ]
+        ]
+      }
+    },
+    {
+      "study": "Agarwal & Ramaswami · ES&T 2026",
+      "title": "Cooling appliance classification · same survey as application",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13738697/#sec2",
+      "source": "Environmental Science & Technology, methods and results",
+      "dataset": "India CPHS 2022–23 for training and testing, HCES 2022–23 for application",
+      "target": "AC-only, evaporative cooler-only, or both among cooling-device owners",
+      "evaluation": "Stratified training, calibration and test sets on CPHS. District ownership checked against a separate survey.",
+      "model": "Random forest selected versus LightGBM, XGBoost and multinomial logit",
+      "result": "RF κ 0.76, AC-only recall 0.87 and both-device recall 0.81",
+      "advantage": "The selected model learns from reported HCES acquisition spending, includes households with zero spending, and estimates buyer amounts. The cooling study estimates ownership classes for a different set of devices.",
+      "table": {
+        "headings": [
+          "Result type",
+          "Reported score",
+          "Evaluation level"
+        ],
+        "rows": [
+          [
+            "Cohen’s kappa",
+            "0.76",
+            "Household ownership classes"
+          ],
+          [
+            "AC-only recall",
+            "0.87",
+            "Household ownership classes"
+          ],
+          [
+            "Both-device recall",
+            "0.81",
+            "Household ownership classes"
+          ],
+          [
+            "R² vs independent survey",
+            "0.86",
+            "District AC ownership agreement"
+          ]
+        ]
+      }
+    },
+    {
+      "study": "Brown et al. · JMCB 2024",
+      "title": "Annual household electronics acquisitions · closest household outcome",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jmcb.13063",
+      "source": "Journal of Money, Credit and Banking, Table 3 and Appendix F",
+      "dataset": "British Household Panel Survey",
+      "target": "Previous-year household electronics acquisitions, including mobile phones and home computers",
+      "evaluation": "Separate incidence and log-amount equations. Table 3 reports fitted estimates and model samples.",
+      "model": "Probit for purchase and log-expenditure regression, with device-specific analyses in the supplement",
+      "result": "12,629 incidence observations and 9,107 log-amount observations in the static electronics fits. No held-out scores located.",
+      "advantage": "This study adds survey-weighted cluster-held-out error estimates and a combined annual spending prediction for the Indian electronics basket."
+    },
+    {
+      "study": "Suleiman et al. · ACM ICICS 2026",
+      "title": "Electronics-store purchase conversion",
+      "url": "https://doi.org/10.1145/3812734.3813707",
+      "source": "ACM ICICS, methods and Table 10",
+      "dataset": "Electronics retailer clickstream, sessions with cart activity",
+      "target": "Whether a cart-bearing sub-session converts",
+      "evaluation": "User-disjoint chronological 70/15/15 split. Test included 4,150 sub-sessions and 2,136 purchases.",
+      "model": "Logistic regression, random forest, gradient boosting and XGBoost",
+      "result": "XGBoost ROC AUC 0.7705. Random forest F1 0.7411.",
+      "advantage": "The selected model can screen household demand before a shopper visits a website and gives annual spend estimates across recorded purchase channels. The paper provides temporal validation for post-cart conversion.",
+      "table": {
+        "headings": [
+          "Model",
+          "ROC AUC",
+          "PR AUC",
+          "F1"
+        ],
+        "rows": [
+          [
+            "Logistic regression",
+            "0.7636",
+            "0.7808",
+            "0.7245"
+          ],
+          [
+            "Random forest",
+            "0.7687",
+            "0.7885",
+            "0.7411"
+          ],
+          [
+            "Gradient boosting",
+            "0.7534",
+            "0.7727",
+            "0.6907"
+          ],
+          [
+            "XGBoost",
+            "0.7705",
+            "0.7878",
+            "0.7141"
+          ]
+        ]
+      }
+    },
+    {
+      "study": "Huang et al. · ACM KDD 2019",
+      "title": "Daily electronics purchase prediction using transaction histories",
+      "url": "https://xuczhang.github.io/papers/kdd19_purchase_pred.pdf#page=7",
+      "source": "ACM KDD author copy, Table 3 and Appendix 7.1",
+      "dataset": "JD.com purchase histories across product categories",
+      "target": "Daily user-level purchases by product category",
+      "evaluation": "Chronological holdout in 2018. Scores average daily predictions during the test period.",
+      "model": "Graph Multi-Scale Pyramid network versus seven sequence-model baselines",
+      "result": "Electronics ROC AUC 0.8233 and F1 0.4307 for GMP.",
+      "advantage": "The selected model predicts purchase and amount from survey fields without requiring customer-level purchase histories. The JD.com model addresses daily product-category timing.",
+      "table": {
+        "headings": [
+          "Model",
+          "Electronics ROC AUC",
+          "Electronics F1"
+        ],
+        "rows": [
+          [
+            "Graph Multi-Scale Pyramid",
+            "0.8233",
+            "0.4307"
+          ],
+          [
+            "Multilevel wavelet network",
+            "0.7901",
+            "0.1302"
+          ],
+          [
+            "Stacked LSTM",
+            "0.7855",
+            "0.3755"
+          ],
+          [
+            "Dipole",
+            "0.7745",
+            "0.3418"
+          ],
+          [
+            "Caser",
+            "0.7562",
+            "0.3189"
+          ],
+          [
+            "DARNN",
+            "0.7551",
+            "0.3279"
+          ],
+          [
+            "SP-RNN",
+            "0.7603",
+            "0.3277"
+          ],
+          [
+            "LSTNet",
+            "0.7464",
+            "0.3461"
+          ]
+        ]
+      }
+    },
+    {
+      "study": "Lin et al. · Applied Sciences 2026",
+      "title": "Two-stage retail spending with many zero outcomes",
+      "url": "https://www.mdpi.com/2076-3417/16/13/6550",
+      "source": "Applied Sciences, Tables 2, 5 and 7",
+      "dataset": "UCI Online Retail II, 4,026 established customers at one UK retailer",
+      "target": "44-day net spend including returns",
+      "evaluation": "80/20 holdout repeated across 30 seeds. Also reports 5 × 2 CV and a separate out-of-time run.",
+      "model": "XGBoost purchase stage and CatBoost spending stage, versus single-stage, Tweedie and transaction models",
+      "result": "Best RMSE £1,054.72 (two-stage CatBoost). Lowest MAE £354.47 (single-stage XGBoost).",
+      "advantage": "The study supports evaluating the two stages separately and checking both RMSE and MAE. The selected model answers an annual household-device question without using customer transaction history.",
+      "table": {
+        "headings": [
+          "Model",
+          "R²",
+          "MAE (£)",
+          "RMSE (£)"
+        ],
+        "rows": [
+          [
+            "Two-stage CatBoost",
+            "0.522",
+            "359.54",
+            "1,054.72"
+          ],
+          [
+            "Two-stage LightGBM",
+            "0.465",
+            "375.78",
+            "1,115.32"
+          ],
+          [
+            "Two-stage XGBoost",
+            "0.435",
+            "370.50",
+            "1,146.21"
+          ],
+          [
+            "Single-stage XGBoost",
+            "0.385",
+            "354.47",
+            "1,196.14"
+          ],
+          [
+            "Single-stage LightGBM",
+            "0.282",
+            "377.62",
+            "1,292.02"
+          ],
+          [
+            "Single-stage CatBoost",
+            "0.348",
+            "354.52",
+            "1,231.48"
+          ],
+          [
+            "XGBoost Tweedie",
+            "0.309",
+            "397.34",
+            "1,267.07"
+          ],
+          [
+            "LightGBM Tweedie",
+            "−0.287",
+            "414.57",
+            "1,728.82"
+          ],
+          [
+            "BG/NBD + Gamma–Gamma",
+            "0.395",
+            "391.08",
+            "1,455.88"
+          ]
+        ]
+      },
+      "checks": "Occurrence model: AUC 0.739, average precision 0.674, Brier 0.185, calibration slope 0.93. Out-of-time CatBoost RMSE: £857.05 two-stage vs £909.42 single-stage."
+    },
+    {
+      "study": "Kurz · BMC Med Res Methodol 2017",
+      "title": "Logit + Gamma versus Tweedie on semicontinuous spending",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5735804/",
+      "source": "BMC Medical Research Methodology, RAND HIE results",
+      "dataset": "US RAND Health Insurance Experiment, 3,301 adults, 18.1% with zero spending",
+      "target": "Annual health expenditure",
+      "evaluation": "Five-fold cross-validation reported for RAND HIE.",
+      "model": "Tweedie GLM, logit + Gamma, logit + generalized Gamma, Tobit and Poisson",
+      "result": "Tweedie RMSE $568.14. Logit + Gamma RMSE $568.60.",
+      "advantage": "The selected model directly reports participation and buyer spending. This head-to-head result shows why Tweedie remains a relevant candidate and why the best spending model depends on the outcome and sample.",
+      "table": {
+        "headings": [
+          "Model",
+          "Five-fold RMSE ($)"
+        ],
+        "rows": [
+          [
+            "Tweedie (log link)",
+            "568.14"
+          ],
+          [
+            "Logit + generalized Gamma (log link)",
+            "568.23"
+          ],
+          [
+            "Logit + Gamma (log link)",
+            "568.60"
+          ],
+          [
+            "Poisson",
+            "572.33"
+          ],
+          [
+            "Tobit",
+            "573.26"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -22,6 +22,7 @@ opens offline in any modern browser.
     python 07_dashboard.py            # EDA tables, then the page
     python 07_dashboard.py --build    # rebuild the page from the existing tables only
 """
+from importlib import import_module
 import json
 import sys
 from datetime import date
@@ -338,6 +339,10 @@ TABLE_FILES = ["T01_sample_flow", "T02_validation_national", "T02b_validation_st
                "E09_possession_profiles", "E10_sample", "fig_data_state_codes"]
 
 
+COMPARISON_TABLES = ["T15_model_comparison", "T15b_model_comparison_folds",
+                     "T15c_fold_provenance", "T15d_model_specs"]
+
+
 def records(df):
     df = df.astype(object).where(pd.notna(df), None)
     return df.to_dict(orient="records")
@@ -358,16 +363,29 @@ def build_page():
     missing = [n for n in TABLE_FILES if not (C.TABLES / f"{n}.csv").exists()]
     if missing:
         raise SystemExit(f"Missing tables (run the earlier steps first): {', '.join(missing)}")
+    optional = [n for n in COMPARISON_TABLES if (C.TABLES / f"{n}.csv").is_file()]
+    table_files = TABLE_FILES + optional
+    scoring_file = C.TABLES / "dashboard_scoring.json"
     data = {"meta": {"built": date.today().isoformat(), "source": "HCES 2022-23 unit-level data (MoSPI, catalogue 224)",
-                     "tables": TABLE_FILES},
-            "tables": {n: records(pd.read_csv(C.TABLES / f"{n}.csv")) for n in TABLE_FILES},
-            "concentration": concentration_curves()}
+                     "tables": table_files},
+            "tables": {n: records(pd.read_csv(C.TABLES / f"{n}.csv")) for n in table_files},
+            "concentration": concentration_curves(),
+            "geography": json.loads((SRC / "market_geography.json").read_text(encoding="utf-8")),
+            "research": json.loads((SRC / "research.json").read_text(encoding="utf-8")),
+            "comparisonTestScores": json.loads((SRC / "comparison_test_scores.json").read_text(encoding="utf-8")),
+            "comparisonSettings": {key: settings for key, _, settings
+                                   in import_module("08_model_comparison").MODEL_SPECS},
+            "scoring": json.loads(scoring_file.read_text(encoding="utf-8")) if scoring_file.is_file() else {}}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (SRC / "template.html").read_text(encoding="utf-8")
-    parts = {"/*__STYLES__*/": (SRC / "styles.css").read_text(encoding="utf-8"),
+    parts = {"/*__STYLES__*/": "\n".join((SRC / f).read_text(encoding="utf-8")
+                                         for f in ("styles.css", "lab.css", "comparison.css")),
              "/*__D3__*/": (SRC / "vendor" / "d3.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"),
              "/*__DATA__*/": f"window.DASHBOARD_DATA = {blob};",
              "/*__APP__*/": (SRC / "app.js").read_text(encoding="utf-8"),
+             "/*__COMPARISON__*/": (SRC / "comparison.js").read_text(encoding="utf-8"),
+             "/*__SCENARIO__*/": (SRC / "scenario.js").read_text(encoding="utf-8"),
+             "/*__MARKET__*/": (SRC / "market.js").read_text(encoding="utf-8"),
              "__BUILD_DATE__": data["meta"]["built"]}
     for k, v in parts.items():
         assert page.count(k) >= 1, f"placeholder {k} missing from template"

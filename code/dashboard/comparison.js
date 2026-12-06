@@ -329,6 +329,33 @@
       (row, col) => Boolean(leaders[col - 1]?.[row]));
   }
 
+  function spendingTableNote(target) {
+    const scores = fresh.filter(row => row.target === target && row.metric === 'mae')
+      .sort((a, b) => a.value - b.value);
+    const selected = scores.find(row => row.model === chosen);
+    if (!selected || scores.length < 2) return null;
+    const best = scores[0];
+    const wins = scores.filter(row => row.value > selected.value + 1e-10).length;
+    const leaders = scores.filter(row => Math.abs(best.value - row.value) <= 1e-10);
+    const bestNames = leaders.map(row => models[row.model]?.name || row.model).join(' and ');
+    const lead = leaders.length > 1 ? bestNames + ' tie for the lowest' : bestNames + ' has the lowest';
+    const population = target === 'positive_spending' ? 'among buyers' : 'across all households';
+    const note = text('p', null, 'dc-selection');
+    if (!leaders.includes(selected)) {
+      note.append(text('strong', 'Logit + Gamma has lower mean absolute error than ' + wins + ' of '
+        + (scores.length - 1) + ' alternatives ' + population + ' (' + scoreFormat(selected.value, 'mae') + ').'),
+        ' ' + lead + ' error at ' + scoreFormat(best.value, 'mae') + '.');
+      return note;
+    }
+    note.append(text('strong', lead + ' mean absolute error ' + population + ' at ' + scoreFormat(best.value, 'mae') + '.'));
+    if (leaders.length === 1) {
+      const next = scores[1];
+      note.append(' Its average error is ' + scoreFormat(next.value - best.value, 'mae') + ' below the next model, '
+        + (models[next.model]?.name || next.model) + '.');
+    }
+    return note;
+  }
+
   function validation(panel) {
     const useFresh = fresh.length > 0;
     const rows = useFresh ? fresh : legacy;
@@ -358,6 +385,11 @@
       const keys = target === 'participation' ? ['auc', 'average_precision', 'brier', 'log_loss']
         : ['rmse', 'mae', 'mean_error', 'r2', ...(target === 'positive_spending' ? ['mape'] : [])];
       const element = card(label, description);
+      element.id = 'dc-scores-' + target;
+      if (target !== 'participation') {
+        const note = spendingTableNote(target);
+        if (note) element.append(note);
+      }
       element.append(scoreTable(label + ' · held-out scores', target, measured(target, keys), value));
       grid.append(element);
     }

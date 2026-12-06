@@ -1497,6 +1497,22 @@
     if (panel === 'compare' && view) {
       const tab = document.getElementById('dc-tab-' + view);
       tab?.click();
+      if (view === 'validation' && stage === 'buyer-mae') {
+        const metric = document.getElementById('dc-decision-metric');
+        if (metric && Array.from(metric.options).some(option => option.value === 'positive_spending.mae')) {
+          metric.value = 'positive_spending.mae';
+          metric.dispatchEvent(new Event('change'));
+        }
+      }
+      if (view === 'validation' && stage === 'spending-tables') {
+        const card = document.getElementById('dc-scores-expected_spending');
+        if (card) {
+          card.closest('details').open = true;
+          card.scrollIntoView({ block: 'start' });
+          writeHash('#compare/validation/spending-tables');
+          return;
+        }
+      }
       if (tab) (view === 'validation' ? document.getElementById('decision-metric-scores') || tab : tab).scrollIntoView({ block: 'start' });
     }
     if (panel === 'scenario' && (view === 'explain' || view === 'threshold')) {

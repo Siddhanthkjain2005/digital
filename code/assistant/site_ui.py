@@ -1,4 +1,6 @@
 """Shared navigation and appearance for the local website and its standalone explorers."""
+import csv
+import math
 from html import escape
 from pathlib import Path
 
@@ -16,6 +18,28 @@ START = "<!-- digital-site-nav -->"
 END = "<!-- /digital-site-nav -->"
 
 
+def buyer_result_link(home):
+    scores = ASSETS.parents[1] / "outputs/tables/T15_model_comparison.csv"
+    if not scores.is_file():
+        return ""
+    with scores.open(encoding="utf-8") as stream:
+        values = {row["model"]: float(row["value"]) for row in csv.DictReader(stream)
+                  if row["target"] == "positive_spending" and row["metric"] == "mae" and row["value"]}
+    values = {model: v for model, v in values.items() if math.isfinite(v)}
+    selected = values.get("logit_gamma")
+    if selected is None or len(values) < 2:
+        return ""
+    rank = 1 + sum(v < selected - 1e-10 for v in values.values())
+    tied = sum(abs(v - selected) <= 1e-10 for v in values.values()) > 1
+    if rank == 1 and not tied:
+        position = f"had the lowest mean absolute error among {len(values)} tested models"
+    else:
+        position = f"{'tied at rank' if tied else 'ranked'} {rank} of {len(values)} on mean absolute error"
+    return (f'<div class="project-result"><span><strong>Logit + Gamma</strong> {position} for spending among buyers '
+            f'(₹{selected:,.2f} per buying household).</span> '
+            f'<a href="{escape(home, quote=True)}#compare/validation/buyer-mae">Compare held-out scores</a></div>')
+
+
 def navigation(active, standalone):
     links = []
     for key, label, route, filename in PAGES:
@@ -31,7 +55,7 @@ def navigation(active, standalone):
             '<rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/>'
             '<path d="M6 17v-4m6 4V7m6 10v-7" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>'
             'Device Spending in India</a><nav class="project-links" aria-label="Project navigation">'
-            + "".join(links) + '</nav>' + theme + '</div></div>' + hint + END)
+            + "".join(links) + '</nav>' + theme + '</div>' + buyer_result_link(home) + '</div>' + hint + END)
 
 
 def page_with_nav(page, active, standalone=False):

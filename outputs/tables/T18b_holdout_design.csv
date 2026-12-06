@@ -1,0 +1,2 @@
+seed,train_households,test_households,train_buyers,test_buyers,train_psus,test_psus,test_strata,test_single_psu_strata,overlapping_psus,input_sha256,test_psu_sha256,numpy_version,pandas_version,sklearn_version
+20261207,182234,78276,63990,27971,10385,4451,750,8,0,a47f8efc8fb79e3f0a5fa88bd1d815b845a1f7baf9c92e8f401284d6a65a8ee8,79d9b5bf29c9bf9a4c0781b41165fac0cb7ac222d6e731efac979a48739b23ca,2.4.6,2.2.3,1.7.2

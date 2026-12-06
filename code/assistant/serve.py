@@ -8,9 +8,10 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.request import urlopen
-from urllib.parse import urlsplit, unquote
+from urllib.parse import parse_qs, urlsplit, unquote
 
 from evidence import TABLES, ROOT
+from retail_prices import PriceBook, LISTINGS, GROUPS
 from site_ui import page_with_nav
 from linked import Linked
 from documents import SURVEY, MANUSCRIPT, source_view, linked_methods, render_row
@@ -25,8 +26,9 @@ GENERATOR = HERE / "answer-macos-arm64"
 INDEX = Linked()
 DISCUSSION = Discussion(INDEX)
 MARKET = BrandGraph(INDEX)
+PRICES = PriceBook()
 GROQ_KEY = credential()
-FILES = {r["source"] for r in INDEX.records if r["url"].startswith("/table/")} | set(MODEL_TABLES)
+FILES = {r["source"] for r in INDEX.records if r["url"].startswith("/table/")} | set(MODEL_TABLES) | {GROUPS.name}
 SLOT = threading.BoundedSemaphore(1)
 
 def has_model():
@@ -119,6 +121,15 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/dashboard", "/gaps"):
             area, filename = ("gaps", "Device Spending Gap Explorer.html") if path == "/gaps" else ("home", "Digital Device Spending Dashboard.html")
             return self.site_page(area, (ROOT / "dashboard" / filename).read_text())
+        if path == "/prices":
+            return self.reply(200, "text/html; charset=utf-8", PRICES.page().encode())
+        if path == "/prices/quotes":
+            product = parse_qs(urlsplit(self.path).query).get("product", [""])[0]
+            if product not in PRICES.products:
+                return self.send_json({"error": "Unknown catalogue product"}, 404)
+            return self.send_json({"product": product, "offers": PRICES.offers(product)})
+        if path == "/prices/listings.csv":
+            return self.reply(200, "text/csv; charset=utf-8", LISTINGS.read_bytes())
         if path=="/assistant":
             return self.site_page("assistant", (HERE / "index.html").read_text())
         if path=="/status":

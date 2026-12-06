@@ -39,10 +39,12 @@
     table.append(tbody);
     const source=node('p',undefined,'context-source');
     const note=node('p','The tracker measures units shipped across India. HCES measures household purchases by device category. State and household-segment filters apply to the survey figures only.','digital-note');
-    card.append(title,note,controls,table,source);
+    const prices=link('Compare retail prices and household purchase rates', projectURL('prices'));
+    card.append(title,note,controls,table,source,prices);
     panel.append(card);
     let population='All India';
     function render() {
+      prices.href=projectURL('prices',{market:category.control.value});
       const rows=series.filter(r=>r.hces_category===category.control.value && r.quarter===quarter.control.value);
       tbody.replaceChildren();
       for(const r of rows) {

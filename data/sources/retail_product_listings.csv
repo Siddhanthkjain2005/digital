@@ -1,0 +1,25 @@
+product_id,category,brand,product,configuration,retailer,url,variant_id,retailer_sku
+sam,mobile,Samsung,Galaxy A07 5G,6GB / 128GB · Black,Darling Retail,https://darlingretail.com/products/samsung-galaxy-a07-5g-6gb-128gb-black,49891563077861,SM-A076BZKCINS
+sam,mobile,Samsung,Galaxy A07 5G,6GB / 128GB · Black,Supreme Mobiles,https://suprememobiles.in/products/samsung-a07-5g-mobile-phone,45972847558713,8806097928683
+vivo,mobile,vivo,Y11 5G,4GB / 64GB · Midnight Blue,Darling Retail,https://darlingretail.com/products/vivo-y11-5g-4gb-64gb-midnight-blue,49882256965861,VIVO Y11 5G 4GB+64GB - MIDNIGHT BLUE
+vivo,mobile,vivo,Y11 5G,4GB / 64GB · Midnight Blue,Supreme Mobiles,https://suprememobiles.in/products/vivo-y11-5g-mobile-phone,45985864548409,6932204524676
+redmi,mobile,Xiaomi,Redmi Note 17 Pro 5G,8GB / 256GB · Stealth Black,Darling Retail,https://darlingretail.com/products/redmi-note-17-pro-5g-8gb-256gb-stealth-black,52948860567781,REDMI NOTE 17 PRO 5G 8GB+256GB - STEALTH BLACK
+redmi,mobile,Xiaomi,Redmi Note 17 Pro 5G,8GB / 256GB · Stealth Black,Supreme Mobiles,https://suprememobiles.in/products/redmi-note-17-pro-5g-mobile-phone,46528869204025,8904523802542
+oppo,mobile,OPPO,A6x 5G,4GB / 128GB · Ice Blue,Darling Retail,https://darlingretail.com/products/oppo-a6x-5g-4gb-64gb-iceblue,49882234781925,OPPO A6X 5G CPH2823 4GB+128GB - BLUE
+oppo,mobile,OPPO,A6x 5G,4GB / 128GB · Ice Blue,Supreme Mobiles,https://suprememobiles.in/products/oppo-a6x-5g-mobile-phone,45221273600057,6932169392099
+realme,mobile,realme,16T 5G,8GB / 128GB · Starlight Red,Darling Retail,https://darlingretail.com/products/realme-16t-5g-8gb-128gb-starlight-red,49449371042021,REALME 16T 5G 8GB+128GB - RED
+realme,mobile,realme,16T 5G,8GB / 128GB · Starlight Red,Supreme Mobiles,https://suprememobiles.in/products/realme-16t-5g-mobile-phone,45877662515257,6941764497115
+hp,computer,HP,Laptop 15-fd0962TU,Core i3 · 8GB / 256GB · Natural Silver,Darling Retail,https://darlingretail.com/products/hp-15-fd0962tu-intel-core-i3-1315u-8gb-256gb-13th-gen-windows-11-home-laptop-natural-silver,67581789176037,HP 15-FD0962TU-I3-1315U 8GB+256GB-W11
+lenovo,computer,Lenovo,IdeaPad Slim 3,82XQ01S2IN · 16GB / 512GB · Arctic Grey,Darling Retail,https://darlingretail.com/products/lenovo-82xq01s2in-ideapad-slim-3-amd-ryzen-5-40-windows-11-home-laptop-16gb-512gb-arctic-grey,49963372183781,82XQ01S2IN-IDEAPAD S3 AMD R5 40 16GB+512GB-W11H
+dell,computer,Dell,Dell 15,ODC1525002001RINS1 · 8GB / 512GB · Platinum Silver,Darling Retail,https://darlingretail.com/products/dell-15-odc1525002001rins1-8gb-512g-bintel-core-3-100u-windows-11-home-laptop-platinum-silver,52136405598437,ODC1525002001RINS1 -DE11 15 CORE 3 8GB+512GB -W11
+acer,computer,Acer,Aspire 3,UN.34QSI.00Y · 8GB / 256GB,Darling Retail,https://darlingretail.com/products/acer-aspire-3-amd-ryzen-3-5400u-8gb-256gb-windows-11-home,67602491212005,ACER-UN.34QSI.00Y-AMD R3 5400U-8GB+256GB-W11H
+mac,computer,Apple,MacBook Air 13-inch M5,MDHE4HN/A · 16GB / 512GB · Midnight,Imagine,https://www.imagineonline.store/products/13-inch-macbook-air-mdhe4hn-a,46249599500487,MDHE4HN/A
+mac,computer,Apple,MacBook Air 13-inch M5,MDHE4HN/A · 16GB / 512GB · Midnight,Aptronix,https://www.aptronixindia.com/products/13-macbook-air-apple-m4-chip-copy,44536986763343,MDHE4HN/A
+tab,computer,Samsung,Galaxy Tab A11+ 5G,6GB / 128GB · Gray,Supreme Mobiles,https://suprememobiles.in/products/samsung-galaxy-a11-5g-tab,45282933669945,8806097860105
+boat,audio,boAt,Airdopes 141,Black,boAt,https://www.boat-lifestyle.com/products/airdopes-141,39373648756834,8904130887093
+bliss,audio,boAt,Airdopes Bliss ANC,Royal Black,Darling Retail,https://darlingretail.com/products/boat-airdopes-bliss-anc-in-ear-tws-earbuds-royal-black,45674940236005,BOAT AIRDOPES BLISS ANC ROYAL BLACK
+bliss,audio,boAt,Airdopes Bliss ANC,Royal Black,boAt,https://www.boat-lifestyle.com/products/airdopes-bliss-wireless-anc-earbuds,40465963810914,8905650025071
+boult,audio,Boult Audio,Klarity 4,Standard listing,Darling Retail,https://darlingretail.com/products/boult-audio-go-boult-earbuds-klarity-4,67887598534885,BOULT AUDIO - GO BOULT EARBUDS KLARITY 4
+noise,audio,Noise,Buds VS104,Mint Green,Noise,https://www.gonoise.com/products/noise-buds-vs104-truly-wireless-bt-earbuds,39796624851031,AUD-HDPHN-BUDSVS104-GRN
+oneplus,audio,OnePlus,Nord Buds 3r,Ash Black,Supreme Mobiles,https://suprememobiles.in/products/oneplus-nord-3r-buds,45144761106489,6921815630036
+mivi,audio,Mivi,DuoPods i5,See retailer for available colours,Mivi,https://www.mivi.in/products/duopods-i5-earbud,,

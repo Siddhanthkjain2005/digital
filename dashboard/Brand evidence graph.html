@@ -179,7 +179,7 @@ html[data-site-area=row] table{max-width:100%;width:100%;overflow-wrap:anywhere;
 @media(min-width:761px){.site .tabs{flex-wrap:wrap;row-gap:2px}}
 @media(max-width:760px){.site .tabs{display:none}.section-menu{display:flex;align-items:center;gap:10px;padding-bottom:12px}.section-menu label{font-size:13px;color:var(--ink-2);font-weight:600}.section-menu select{font:600 14px system-ui;color:var(--ink);max-width:55%;border:1px solid var(--axis);padding:6px 9px;background:var(--surface);border-radius:6px}}
 @media print{.section-menu{display:none}}
-</style></head><body><!-- digital-site-nav --><div class="project-bar"><div class="project-row"><a class="project-id" href="Digital Device Spending Dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M6 17v-4m6 4V7m6 10v-7" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Device Spending in India</a><nav class="project-links" aria-label="Project navigation"><a data-page="home" href="Digital Device Spending Dashboard.html">Dashboard</a><a data-page="gaps" href="Device Spending Gap Explorer.html">Spending gaps</a><a data-page="brands" href="Brand evidence graph.html#evidence-graph" aria-current="page">Brand graph</a><a data-page="assistant" href="http://127.0.0.1:18746/assistant">Ask AI</a><a data-page="library" href="http://127.0.0.1:18746/library">Sources</a><a data-page="study" href="http://127.0.0.1:18746/study">RAG evaluation</a></nav><button type="button" class="site-theme" data-theme-control>Dark mode</button></div><div class="project-result"><span><strong>Logit + Gamma</strong> had the lowest mean absolute error among 6 tested models for spending among buyers (₹5,141.76 per buying household).</span> <a href="Digital Device Spending Dashboard.html#compare/validation/buyer-mae">Compare held-out scores</a></div></div><div class="offline-help">To use Ask AI, Sources and RAG evaluation, start the local website with <strong>Start Evidence Assistant.command</strong> in the dashboard folder.</div><!-- /digital-site-nav --><main>
+</style></head><body><!-- digital-site-nav --><div class="project-bar"><div class="project-row"><a class="project-id" href="Digital Device Spending Dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M6 17v-4m6 4V7m6 10v-7" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Device Spending in India</a><nav class="project-links" aria-label="Project navigation"><a data-page="home" href="Digital Device Spending Dashboard.html">Dashboard</a><a data-page="gaps" href="Device Spending Gap Explorer.html">Spending gaps</a><a data-page="brands" href="Brand evidence graph.html#evidence-graph" aria-current="page">Brand graph</a><a data-page="prices" href="Retail prices and household demand.html">Prices & demand</a><a data-page="assistant" href="http://127.0.0.1:18746/assistant">Ask AI</a><a data-page="library" href="http://127.0.0.1:18746/library">Sources</a><a data-page="study" href="http://127.0.0.1:18746/study">RAG evaluation</a></nav><button type="button" class="site-theme" data-theme-control>Dark mode</button></div><div class="project-result"><span><strong>Logit + Gamma</strong> had the lowest mean absolute error among 6 tested models for spending among buyers (₹5,141.76 per buying household).</span> <a href="Digital Device Spending Dashboard.html#compare/validation/buyer-mae">Compare held-out scores</a></div></div><div class="offline-help">To use Ask AI, Sources and RAG evaluation, start the local website with <strong>Start Evidence Assistant.command</strong> in the dashboard folder.</div><!-- /digital-site-nav --><main>
 <header class="intro"><p class="kicker">INDIA · JANUARY–JUNE 2023</p><h1>Brand market explorer</h1><p>Compare national vendor shipments across two quarters. Follow a brand through the evidence graph to the corresponding household survey category.</p></header>
 <div id="tabs" class="tabs" role="group" aria-label="Device market"></div><section id="evidence-graph" class="graph-panel" aria-labelledby="graph-heading">
   <div class="graph-heading">
@@ -191,6 +191,7 @@ html[data-site-area=row] table{max-width:100%;width:100%;overflow-wrap:anywhere;
     <label><span class="stickylabel">Quarter</span><select id="quarter"><option value="2023Q1">Q1 2023</option><option value="2023Q2" selected>Q2 2023</option></select></label>
     <label><span class="stickylabel">Survey population</span><select id="group"><option>All India</option><option>Rural</option><option>Urban</option></select></label>
   </div>
+  <p class="fine"><a id="brand-prices" href="/prices">See retail prices and household purchasing rates</a></p>
   <div id="workbench-slot">
     <div class="graph-workbench" id="workbench">
       <div class="network">
@@ -477,6 +478,11 @@ function renderTrace() {
   if(!id) return;
   const r=obs.get(id),item=related(marketNode,'overlaps_hces_item')[0],src=data.sources[related(id,'published_by')[0].slice(7)];
   const h=data.survey[category].find(row=>row.group===group.value && related(item,'measured_by').includes(row.id));
+  const priceView=new URL(document.querySelector('.project-links [data-page="prices"]').href);
+  priceView.searchParams.set('market',category);
+  priceView.searchParams.set('brand',r.brand);
+  get('brand-prices').href=priceView.href;
+  get('brand-prices').textContent='See '+r.brand+' retail listings and household category spending';
   details=buildDetails(r,src,h,marketNode);
   const trail=clear('trail'),links=clear('links');
   for (const line of [r.brand+' → '+data.markets[category]+', '+period.slice(-2)+' 2023 in India: '+cell(r)+'.',

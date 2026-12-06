@@ -24,7 +24,8 @@ STEPS = [("01_inventory", "Inventory and checksums of raw files"),
          ("06_figures", "Figures"),
          ("07_dashboard", "Interactive dashboard (EDA tables + page)"),
          ("08_spending_gap", "Spending-gap estimates and offline explorer"),
-         ("09_brand_context", "Attach national brand-market benchmarks and category links")]
+         ("09_brand_context", "Attach national brand-market benchmarks and category links"),
+         ("11_category_demand", "Category spending probabilities by household group")]
 
 
 def main():

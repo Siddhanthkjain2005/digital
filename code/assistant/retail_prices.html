@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail prices and household demand · Device Spending in India</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1{line-height:1.1;margin:.25em 0}h2{font-size:1.3rem;letter-spacing:-.025em}h3{font-size:1.1rem}main header{margin:0 0 1.35rem}main header p{max-width:74ch;color:var(--ink-2)}
+.picker,.box{padding:clamp(15px,2vw,24px);border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.picker,.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.picker{margin-bottom:16px}.picker label{min-width:min(100%,13rem)}label{display:grid;gap:4px;font-size:.83rem;font-weight:650;color:var(--ink-2);max-width:100%}
+select,button{font:inherit}main select{padding:8px 10px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0;max-width:100%;font-size:.94rem}
+main button{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--s1);cursor:pointer;font-size:.87rem;font-weight:600}main button:disabled{opacity:.65;cursor:wait}main :is(button,a,select,summary):focus-visible{outline:3px solid var(--s1);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:16px;align-items:start}.box :is(.controls,.note,details){margin-top:12px}.offer{padding:16px 0;border-top:1px solid var(--border)}#offers{margin-top:14px}.offer-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.amount{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}.offer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px}.offer-actions a,footer a{font-size:.9rem}.meta,.note,.source{font-size:.86rem;line-height:1.5;color:var(--ink-2)}.meta{margin-top:3px}.row{display:grid;grid-template-columns:minmax(92px,1fr) minmax(48px,1.2fr) max-content;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--grid);font-size:.9rem}
+.row strong{font-variant-numeric:tabular-nums}.track{position:relative;background:var(--grid);height:8px;border-radius:3px;overflow:hidden}.bar,.bound{position:absolute;inset:0 auto 0 0;background:var(--s1)}.bound{background:var(--s3);opacity:.5}
+#chart{margin-top:12px}.source{margin:14px 0}summary{cursor:pointer;font-weight:600;color:var(--s1)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.84rem}th,td{border-bottom:1px solid var(--grid);padding:6px;text-align:right}th:first-child{text-align:left}.box h3{margin-top:6px}footer{padding:20px 0}footer a{display:inline-block;margin:0 1.2rem .3rem 0}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.picker label,.controls label{width:100%}.row{font-size:.82rem;gap:5px}.picker{gap:8px}}
+</style></head><body><main>
+<header><h1>Retail prices and household demand</h1><p>Compare Indian store prices for the same product. Explore how often households in each group spent on its device category in HCES 2022–23.</p></header>
+<div class="picker"><label>Device market<select id="category"><option value="mobile">Smartphones</option><option value="computer">Computers &amp; tablets</option><option value="audio">Wireless earbuds</option></select></label><label>Product<select id="product"></select></label></div>
+<div class="layout"><section class="box" aria-labelledby="price-head"><h2 id="price-head">Retail listings</h2><h3 id="name"></h3><p class="meta" id="configuration"></p><div id="offers"></div><button id="refresh" type="button">Check prices</button><p id="price-status" class="note" role="status"></p></section>
+<section class="box" aria-labelledby="group-head"><h2 id="group-head">Who spent on this category?</h2><p id="scope" class="note"></p><div class="controls"><label>Compare households by<select id="dimension"></select></label><label>Annual category spending<select id="threshold"></select></label></div>
+<p id="interpretation" class="note"></p><div id="chart"></div><p id="scale" class="meta"></p><details><summary>Sample sizes and uncertainty</summary><div class="scroll" id="numbers"></div></details><p class="note" id="basis"></p></section></div>
+<footer><a id="groups-csv" href="/table/E11_category_demand.csv">Download group estimates (CSV)</a><a id="register" href="/prices/listings.csv">Product and retailer register (CSV)</a><a href="https://microdata.gov.in/NADA/index.php/catalog/224">HCES survey source</a></footer></main>
+<script type="application/json" id="retail-data">__RETAIL_DATA__</script><script>
+(() => {
+  const data=JSON.parse(document.getElementById('retail-data').textContent);
+  const byId=id=>document.getElementById(id);
+  const cat=byId('category'),product=byId('product'),dimension=byId('dimension'),threshold=byId('threshold');
+  const offline=location.protocol==='file:',params=new URLSearchParams(location.search);
+  const cur=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0});
+  const date=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const rupee=n=>cur.format(n),per=n=>n.toFixed(2)+'%',fmt=n=>Number(n).toLocaleString('en-IN');
+  const goods={mobile:'mobile handsets (item 623)',computer:'computers, tablets, peripherals and software (item 622)',audio:'headphones, earphones, Bluetooth devices and speakers (item 035)'};
+  const products=new Map(data.listings.map(r=>[r.product_id,r]));
+  const standardThresholds=[0,1000,5000,10000,25000,50000,100000];
+  const groups=new Map(data.groups.map(r=>[r.dimension,r.dimension_label]));
+  for(const [v,name] of groups)dimension.add(new Option(name,v));
+  dimension.value='quintile';
+  for(const v of standardThresholds)threshold.add(new Option(v ? 'At least '+rupee(v) : 'Any positive spending',String(v)));
+  let currentPrice=null,controller=null,requestNo=0;
+  function el(tag,value,cls){const node=document.createElement(tag);if(value!==undefined)node.textContent=value;if(cls)node.className=cls;return node}
+  function syncURL(){if(offline)return;const url=new URL(location.href);url.searchParams.set('product',product.value);url.searchParams.delete('brand');url.searchParams.delete('market');history.replaceState(null,'',url)}
+  function choosePrice(offer){
+    currentPrice=offer.price_inr;
+    let option=threshold.querySelector('[value="offer"]');
+    if(!option){option=new Option('','offer');threshold.add(option)}
+    option.textContent='At listing price · '+rupee(currentPrice);
+    threshold.value='offer';renderGroups();threshold.focus();
+  }
+  function renderOffers(offers){
+    const nodes=offers.map(r=>{
+      const item=el('article',undefined,'offer'),head=el('div',undefined,'offer-head');
+      head.append(el('strong',r.retailer),el('span',r.price_inr ? rupee(r.price_inr) : 'Price unavailable','amount'));
+      item.append(head);
+      if(r.checked_at){
+        const prefix={saved:'Saved quote',last_seen:'Last successful check',verified:'Retailer checked'}[r.status];
+        item.append(el('p',prefix+' '+date.format(new Date(r.checked_at))+' IST · '+(r.available?'Listed in stock':'Listed out of stock'),'meta'));
+      }else item.append(el('p',r.status==='link_only'?'This retailer provides the price on its own website.':'The retailer did not return a verified INR quote.','meta'));
+      const actions=el('div',undefined,'offer-actions'),a=el('a','Open retailer');
+      a.href=r.url+(r.variant_id?'?variant='+r.variant_id:'');a.target='_blank';a.rel='noopener';actions.append(a);
+      if(r.price_inr){const btn=el('button','Compare spending at this price');btn.type='button';btn.onclick=()=>choosePrice(r);actions.append(btn)}
+      item.append(actions);return item;
+    });
+    byId('offers').replaceChildren(...nodes);
+  }
+  async function check(){
+    if(offline)return;
+    const id=product.value,seq=++requestNo;
+    controller?.abort();controller=new AbortController();
+    const refresh=byId('refresh');refresh.disabled=true;
+    byId('price-status').textContent='Checking retailer listings…';
+    try{
+      const response=await fetch('/prices/quotes?product='+encodeURIComponent(id),{signal:controller.signal,cache:'no-store'});
+      if(!response.ok)throw Error('retailer service unavailable');
+      const result=await response.json();if(seq!==requestNo)return;
+      if(result.product!==id||!Array.isArray(result.offers))throw Error('unmatched response');
+      if(threshold.value==='offer'&&!result.offers.some(r=>r.price_inr===currentPrice)){
+        threshold.value='0';threshold.querySelector('[value="offer"]')?.remove();currentPrice=null;renderGroups();
+      }
+      renderOffers(result.offers);
+      byId('price-status').textContent=result.offers.some(r=>r.status==='last_seen'||r.status==='unavailable')?'A current quote is unavailable for one or more stores. Dated prices show the last successful check.':result.offers.every(r=>r.status==='link_only')?'Open the retailer to check the current price.':'Retailer checks are reused for up to 10 minutes. Delivery and checkout offers can vary.';
+    }catch(error){
+      if(seq!==requestNo||error.name==='AbortError')return;
+      byId('price-status').textContent='Could not refresh prices. Use the retailer links or try again.';
+    }finally{if(seq===requestNo)refresh.disabled=false}
+  }
+  function selectProduct(){
+    const r=products.get(product.value);if(!r)return;
+    if(threshold.value==='offer')threshold.value='0';
+    threshold.querySelector('[value="offer"]')?.remove();currentPrice=null;
+    byId('name').textContent=r.brand+' · '+r.product;byId('configuration').textContent=r.configuration;
+    renderOffers(data.listings.filter(x=>x.product_id===product.value));
+    renderGroups();syncURL();
+    if(offline){byId('refresh').hidden=true;byId('price-status').textContent='Offline copy with saved prices. Open Prices & demand on the local website for live checks.'}else check();
+  }
+  function selectCategory(preferred){
+    product.replaceChildren();
+    for(const [id,r] of products)if(r.category===cat.value)product.add(new Option(r.brand+' · '+r.product,id));
+    if([...product.options].some(o=>o.value===preferred))product.value=preferred;
+    selectProduct();
+  }
+  function renderGroups(){
+    const amount=threshold.value==='offer' ? currentPrice : Number(threshold.value);
+    const thresholds=[...new Set(data.groups.filter(r=>r.category===cat.value).map(r=>Number(r.threshold)))].sort((a,b)=>a-b);
+    const direct=thresholds.includes(amount),low=thresholds.filter(v=>v<=amount).at(-1),high=thresholds.find(v=>v>=amount);
+    const filtered=data.groups.filter(r=>r.category===cat.value&&r.dimension===dimension.value);
+    const upperByGroup=new Map(filtered.filter(r=>Number(r.threshold)===high).map(r=>[r.group,r]));
+    const values=filtered.filter(r=>Number(r.threshold)===low).map(r=>{
+      const lowerRow=upperByGroup.get(r.group),upper=r.rate_pct===''?null:Number(r.rate_pct);
+      const lower=direct?upper:lowerRow?.rate_pct ? Number(lowerRow.rate_pct) : null;
+      const display=direct?(upper===null?'Withheld':per(upper)) : upper===null?(lower===null?'Withheld':'≥ '+per(lower)) : lower===null?'≤ '+per(upper):per(lower)+'–'+per(upper);
+      return {r,lower,upper,display};
+    });
+    byId('scope').textContent='Household spending on '+goods[cat.value]+' across all brands in the 365 days before interview.';
+    byId('interpretation').textContent=!amount?'Estimated share of households that bought anything in this category.':direct?'Estimated share that spent at least '+rupee(amount)+' across category purchases in the year.':
+      'Estimated share spending at least '+rupee(amount)+' in the survey year. Bounds use '+(low?rupee(low):'any purchase')+(high?' and '+rupee(high):' as the highest published threshold')+'.';
+    const max=Math.max(1,...values.map(v=>v.upper??v.lower??0)), scale=Math.min(100,Math.ceil(max/(max>10?5:1))*(max>10?5:1));
+    const chart=byId('chart');chart.replaceChildren();
+    for(const {r,lower,upper,display} of values){
+      const row=el('div',undefined,'row'),track=el('div',undefined,'track');track.setAttribute('aria-hidden','true');
+      if(!direct && upper!==null){const b=el('i',undefined,'bound');b.style.width=100*upper/scale+'%';track.append(b)}
+      if(lower!==null){const b=el('i',undefined,'bar');b.style.width=100*lower/scale+'%';track.append(b)}
+      row.append(el('span',r.group),track,el('strong',display));chart.append(row);
+    }
+    byId('scale').textContent='Bar scale 0–'+scale+'%.'+(direct?'':' Shading shows the possible range where both limits are available.');
+    const table=el('table'),head=table.createTHead().insertRow();
+    for(const label of ['Group','Surveyed households',direct?'Qualifying households':'Estimated share',direct?'95% design interval':'Thresholds used']){const th=el('th',label);th.scope='col';head.append(th)}
+    const tbody=table.createTBody();
+    for(const {r,upper,display} of values){
+      const tr=tbody.insertRow(),th=el('th',r.group);th.scope='row';tr.append(th);
+      const fields=direct?[fmt(r.households),fmt(r.qualifying_households),upper===null?'Withheld':per(Number(r.low_pct))+'–'+per(Number(r.high_pct))]:[fmt(r.households),display,(low?rupee(low):'Any purchase')+(high?' / '+rupee(high):' and above')];
+      fields.forEach(v=>tr.append(el('td',v)));
+    }
+    byId('numbers').replaceChildren(table);
+    byId('basis').textContent='Survey weights represent households in each group. Estimates with fewer than 100 qualifying sample households are withheld. HCES records category spending across purchases and does not identify buyers of a retailer, brand or model.'+(dimension.value==='quintile'?' Fifths rank households by monthly consumption per person after subtracting device purchases.':dimension.value==='social_grp'?' Social-group estimates use households with a recorded group.':'')+(amount?' Comparisons use nominal rupees without inflation adjustment.':'')+(!direct?' Threshold bounds are separate from sampling uncertainty.':'');
+  }
+  byId('refresh').onclick=check;
+  product.onchange=selectProduct;cat.onchange=()=>selectCategory();dimension.onchange=threshold.onchange=renderGroups;
+  if(offline){byId('groups-csv').href='../outputs/tables/E11_category_demand.csv';byId('register').href='../data/sources/retail_product_listings.csv'}
+  const initial=products.get(params.get('product'))||[...products.values()].find(r=>r.brand===params.get('brand')&&r.category===params.get('market'));
+  if(initial)cat.value=initial.category;else if(Object.hasOwn(goods,params.get('market')))cat.value=params.get('market');
+  selectCategory(initial?.product_id);
+  if(!offline)setInterval(()=>{if(!document.hidden&&!byId('refresh').disabled)check()},600000);
+})();
+</script></body></html>

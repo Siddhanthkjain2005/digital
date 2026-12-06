@@ -70,6 +70,7 @@
     <label><span class="stickylabel">Quarter</span><select id="quarter"><option value="2023Q1">Q1 2023</option><option value="2023Q2" selected>Q2 2023</option></select></label>
     <label><span class="stickylabel">Survey population</span><select id="group"><option>All India</option><option>Rural</option><option>Urban</option></select></label>
   </div>
+  <p class="fine"><a id="brand-prices" href="/prices">See retail prices and household purchasing rates</a></p>
   <div id="workbench-slot">
     <div class="graph-workbench" id="workbench">
       <div class="network">
@@ -356,6 +357,11 @@ function renderTrace() {
   if(!id) return;
   const r=obs.get(id),item=related(marketNode,'overlaps_hces_item')[0],src=data.sources[related(id,'published_by')[0].slice(7)];
   const h=data.survey[category].find(row=>row.group===group.value && related(item,'measured_by').includes(row.id));
+  const priceView=new URL(document.querySelector('.project-links [data-page="prices"]').href);
+  priceView.searchParams.set('market',category);
+  priceView.searchParams.set('brand',r.brand);
+  get('brand-prices').href=priceView.href;
+  get('brand-prices').textContent='See '+r.brand+' retail listings and household category spending';
   details=buildDetails(r,src,h,marketNode);
   const trail=clear('trail'),links=clear('links');
   for (const line of [r.brand+' → '+data.markets[category]+', '+period.slice(-2)+' 2023 in India: '+cell(r)+'.',

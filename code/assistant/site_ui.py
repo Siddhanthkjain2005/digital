@@ -10,6 +10,7 @@ PAGES = (
     ("home", "Dashboard", "/", "Digital Device Spending Dashboard.html"),
     ("gaps", "Spending gaps", "/gaps", "Device Spending Gap Explorer.html"),
     ("brands", "Brand graph", "/market#evidence-graph", "Brand evidence graph.html#evidence-graph"),
+    ("prices", "Prices & demand", "/prices", "Retail prices and household demand.html"),
     ("assistant", "Ask AI", "/assistant", None),
     ("library", "Sources", "/library", None),
     ("study", "RAG evaluation", "/study", None),

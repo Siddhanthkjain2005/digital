@@ -10,6 +10,10 @@ Use **Market brief** or **Company planner** to compare published Indian shipment
 
 The dashboard, gap explorer and graph also open as standalone HTML files in the `dashboard` folder. AI answers and the source library use the local server. Set the server-side `GROQ_API_KEY` for Groq answers. Without a key the assistant retrieves and cites local evidence. The optional dense retrieval setup and matched evaluations are documented in [the research brief](reports/Document%20linked%20RAG%20benchmark.md).
 
+**[Prices & demand](http://127.0.0.1:18746/prices)** pairs selected Indian retail listings with 2022–23 household purchase rates for the corresponding HCES category. Select a product to check its listed INR price and availability. Participating storefronts are checked by variant ID and SKU, and successful checks are reused for ten minutes. Each listing links to the retailer. A saved price retains its original timestamp. Mivi currently has a retailer link only. The offline explorer displays the checked-in snapshot.
+
+Use **Compare spending at this price** to see how many households reported at least that much annual spending across the category. The group table includes the saved product prices as thresholds. If a live price changes to a value between published thresholds, the page shows bounds. The rates are survey-weighted, use nominal survey-year rupees and cover all brands. Consumption fifths are based on adjusted monthly expenditure per person. The [retailer register](data/sources/retail_product_listings.csv) maps examples to brands in the 2023 shipment series. Run `python3 code/11_category_demand.py` with the processed household file to rebuild the group estimates, or `python3 code/assistant/retail_prices.py --snapshot --build` to update the archived price listings.
+
 ## Start here
 
 1. **Get the project overview.** Download the [Phase II presentation](presentation/Digital%20Device%20Expenditure%20-%20Phase%20II%20Presentation.pptx) for the research question, methods and findings.

@@ -7,6 +7,13 @@ from documents import source_view
 from evidence import ROOT
 
 RESULTS=ROOT/"outputs/rag-comparison"
+MODEL_TABLES = {
+    "T15_model_comparison.csv": "Scores by model, outcome and metric",
+    "T15b_model_comparison_folds.csv": "Scores in each of the five test folds",
+    "T15c_fold_provenance.csv": "Test households, survey clusters and split checks",
+    "T15e_oof_calibration.csv": "Observed and predicted purchase rates by risk decile",
+    "T15f_oof_subgroups.csv": "Purchase-rate and spending errors by household group",
+}
 EXPORTS={"document_link_ablation.csv","comparison.csv","retrieval_by_question.csv","retrieval_by_task.csv","groq_pilot_by_question.csv"}
 def page(title,body):
     return ('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,8 +21,17 @@ def page(title,body):
 *{box-sizing:border-box}body{background:#f6f6f2;color:#182d29;font:16px/1.55 system-ui;margin:0}main{max-width:1020px;margin:auto;padding:30px 22px 60px}h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.045em;margin:16px 0}h2{margin:25px 0 8px;font-size:22px}p{margin:8px 0}a{color:#185e50}section{background:white;padding:16px 19px;margin:12px 0;border:1px solid #c8d6cf;border-radius:8px}.scroll{overflow:auto}table{border-collapse:collapse;min-width:560px;width:100%}td,th{text-align:right;border-bottom:1px solid #d6dfd9;padding:8px}th:first-child,td:first-child{text-align:left}th{font-size:14px}tbody tr:last-child{background:#eff5f1}small{color:#485d56}li{margin:6px 0}summary{cursor:pointer;color:#195f51}a:focus-visible,summary:focus-visible{outline:3px solid #337eab}nav{display:flex;gap:18px;flex-wrap:wrap}</style></head><body><main><h1>'''+html.escape(title)+'</h1>'+body+'</main></body></html>').encode()
 def library(records):
     groups={}
-    for r in records:groups.setdefault(r["source"],[]).append(r)
+    for r in records:
+        if r["kind"] != "benchmark":  # Model results have their own source section below.
+            groups.setdefault(r["source"],[]).append(r)
     parts=['<p>Open a survey page, a methods passage, a publication or a complete results table. Each answer links back to its own evidence.</p>']
+    parts.append('<section id="model-evidence"><h2>Evidence for model predictions</h2>'
+                 '<p>Each household was scored once while its survey cluster was held out. '
+                 'The tables use household weights. <a href="/#scenario/pipeline/calibration">'
+                 'Compare predicted purchase rates with observed rates</a>.</p><ul>')
+    for filename, label in MODEL_TABLES.items():
+        parts.append(f'<li><a href="/table/{filename}">{label} (CSV)</a></li>')
+    parts.append('</ul></section>')
     for source,rows in groups.items():
         first=rows[0];view=source_view(first)
         link=html.escape(view["original"],quote=True)
@@ -29,6 +45,7 @@ def library(records):
 
 def comparison():
     content='''<p>This benchmark evaluates the original three-result retriever and citation selector. The live assistant also searches additional manuscript passages and explains related questions. Its expanded answers have a separate set of functional checks.</p>
+<p>Retrieval scores here measure whether the assistant found the right sources. To assess household purchase and spending predictions, <a href="/#compare/validation">compare Logit + Gamma with the other spending models</a>.</p>
 <section><h2>How document-linked retrieval works</h2>
 <ol><li><strong>Identify the measure and group.</strong> Separate buying, owning, spending per buyer and repair share. Track device, geography and consumption fifth.</li>
 <li><strong>Find the statistical evidence.</strong> Search aggregate rows with keyword and semantic ranking. Reciprocal rank fusion combines BM25 and MiniLM rankings. Domain filters narrow the eligible rows.</li>

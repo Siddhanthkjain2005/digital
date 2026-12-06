@@ -1375,7 +1375,7 @@
   const built = {};
   let current = null;
   function renderPanel(id) { (built[id] || []).forEach(e => e.render()); }
-  function showPanel(id, focus) {
+  function showPanel(id, focus, syncHash = true) {
     if (!PANELS.some(p => p[0] === id)) id = 'overview';
     current = id;
     document.documentElement.dataset.dashboardSection = id;
@@ -1390,7 +1390,7 @@
     hideTip();
     if (!built[id]) built[id] = PANELS.find(p => p[0] === id)[1](document.getElementById('panel-' + id));
     renderPanel(id);
-    try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// in some browsers */ }
+    if (syncHash) writeHash('#' + id);
     const activeTab = document.getElementById('tab-' + id);
     if (focus) activeTab.focus();
     const nav = activeTab.parentNode;
@@ -1442,11 +1442,71 @@
     location.replace('/assistant#question');
     return true;
   }
-  window.addEventListener('hashchange', openQuestionBookmark);
-  if (openQuestionBookmark()) return;
-  const [initialPanel, initialComparisonView] = location.hash.slice(1).split('/');
-  showPanel(initialPanel || 'overview');
-  if (initialPanel === 'compare' && initialComparisonView) {
-    document.getElementById('dc-tab-' + initialComparisonView)?.click();
+  const stageNames = ['process', 'model', 'calibration', 'shapley', 'recourse', 'bias'];
+  function stageHash(stage) { return '#scenario/pipeline/' + stage; }
+  function writeHash(hash, push = false) {
+    if (location.hash === hash) return;
+    try { history[push ? 'pushState' : 'replaceState'](null, '', hash); } catch (e) { /* offline history can be unavailable */ }
+  }
+  function openPipeline(stage, focus = false) {
+    if (!stageNames.includes(stage)) return;
+    if (focus) writeHash(stageHash(stage), true);
+    showPanel('scenario', false, false);
+    const picker = document.getElementById('model-pipeline-stage');
+    picker.value = stage;
+    document.getElementById('household-lab-tab-1').click();
+    picker.dispatchEvent(new Event('change', { bubbles: true }));
+    if (focus) picker.focus();
+  }
+  window.openModelComparison = function() {
+    writeHash('#compare/validation', true);
+    showPanel('compare', false, false);
+    document.getElementById('dc-tab-validation').click();
+    const scores = document.getElementById('decision-metric-scores');
+    if (scores) {
+      scores.tabIndex = -1;
+      scores.focus();
+    }
+  };
+  document.addEventListener('click', event => {
+    const action = event.target.closest('[data-evidence-stage]');
+    if (action) { event.preventDefault(); openPipeline(action.dataset.evidenceStage, true); return; }
+  });
+  document.addEventListener('scenario-view-changed', event => {
+    const index = event.detail;
+    writeHash(index === 1 ? stageHash(document.getElementById('model-pipeline-stage').value)
+      : ['#scenario', '', '#scenario/explain', '#scenario/threshold'][index]);
+  });
+  document.addEventListener('change', event => {
+    if (event.target.id === 'model-pipeline-stage') writeHash(stageHash(event.target.value));
+  });
+  function visitBookmark() {
+    if (openQuestionBookmark()) return;
+    const [panel, view, stage] = location.hash.slice(1).split('/');
+    if (panel === 'compare' && view) {
+      const preview = stage === 'test' || new URLSearchParams(location.search).get('test-scores') === '1';
+      if (preview !== window.digitalComparisonPreview) { location.reload(); return; }
+    }
+    if (panel && !PANELS.some(([id]) => id === panel)) return;
+    if (panel === 'scenario' && view === 'pipeline' && stageNames.includes(stage)) {
+      openPipeline(stage);
+      document.querySelector('.model-pipeline').scrollIntoView({ block: 'start' });
+      return;
+    }
+    showPanel(panel || 'overview', false, !view);
+    if (panel === 'compare' && view) {
+      const tab = document.getElementById('dc-tab-' + view);
+      tab?.click();
+      if (tab) (view === 'validation' ? document.getElementById('decision-metric-scores') || tab : tab).scrollIntoView({ block: 'start' });
+    }
+    if (panel === 'scenario' && (view === 'explain' || view === 'threshold')) {
+      document.getElementById('household-lab-tab-' + (view === 'explain' ? 2 : 3)).click();
+    }
+  }
+  window.addEventListener('hashchange', visitBookmark);
+  if (!location.hash || PANELS.some(([id]) => id === location.hash.slice(1).split('/')[0]) || location.hash === '#question') {
+    visitBookmark();
+  } else {
+    showPanel('overview');
   }
 })();

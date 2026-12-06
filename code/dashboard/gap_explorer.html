@@ -18,7 +18,8 @@
 <div class="twocol"><div><div><span class="key k1"></span>Difference in share buying</div><p class="amount" id="part"></p><p class="ci" id="partci"></p></div><div><div><span class="key k2"></span>Difference in spending per buyer</div><p class="amount" id="outlay"></p><p class="ci" id="outlayci"></p></div></div>
 <p class="explain" id="readout"></p><p class="sub" id="sensitivity"></p></section>
 <section id="sparse" hidden><h2>Too few buyers for a reliable comparison</h2><p id="smallMessage" class="sub"></p></section>
-<section><h2>Households behind the estimate</h2><table><thead><tr><th scope="col">Measure</th><th scope="col" id="col1"></th><th scope="col" id="col0"></th></tr></thead><tbody id="inputs"></tbody></table></section>
+<section><h2>Households behind the estimate</h2><table><thead><tr><th scope="col">Measure</th><th scope="col" id="col1"></th><th scope="col" id="col0"></th></tr></thead><tbody id="inputs"></tbody></table>
+<p class="sub">These survey averages explain the observed gap. Logit + Gamma uses the same two quantities to predict annual spending for a household profile. <a data-dashboard-link href="/#scenario/pipeline/model">See how the two model predictions combine</a>.</p></section>
 <details><summary>How to read and reproduce the comparison</summary>
 <p>Annual acquisition spending includes first-hand and second-hand purchases. Repair costs are recorded separately. Category 622 groups PCs, laptops, tablets, peripherals and software. Category 035 groups headphones, earphones and Bluetooth devices or speakers.</p>
 <p>Average purchases per household equal the share that bought (p) multiplied by mean acquisition spending among buyers (m). For groups 1 and 0, the participation contribution is (p₁ − p₀) × (m₁ + m₀)/2. The buyer-spending contribution is (m₁ − m₀) × (p₁ + p₀)/2. The average of the two calculation orders splits their interaction equally. Both rupee contributions add exactly before rounding.</p>

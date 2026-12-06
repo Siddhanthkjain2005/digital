@@ -1,6 +1,7 @@
 """Run the whole Phase II pipeline in order and record a run log.
 
     python run_all.py            # inventory -> build -> validate -> descriptives -> models -> figures -> dashboard
+    python run_all.py --with-validation  # additionally refit all comparison models and audit the core fit
     python run_all.py --from 4   # restart from a later step (uses existing processed data)
 """
 import importlib
@@ -42,6 +43,10 @@ def main():
         else:
             importlib.import_module(mod).main()
         lines.append(f"Step {i} {mod}: {desc} - {time.time() - t:.1f} s")
+    if "--with-validation" in sys.argv:
+        for script in ("08_model_comparison.py", "10_model_audit.py"):
+            run([sys.executable, str(C.CODE / script)], check=True)
+            lines.append(f"Verified model validation step {script}")
     importlib.import_module("07_dashboard").build_page()
     run([sys.executable, str(C.CODE / "assistant" / "export_graph.py")], check=True)
     lines.append(f"Run finished {datetime.now():%Y-%m-%d %H:%M:%S}")

@@ -25,8 +25,9 @@ The dashboard, gap explorer and graph also open as standalone HTML files in the 
 
 ![Survey-weighted device purchase participation by household spending quintile](outputs/figures/fig1_participation_by_quintile.png)
 
-- **Model comparison.** Inspect survey-weighted held-out results, sensitivity fits and numerical comparisons with published research.
-- **Household scenario and 3D response.** Edit the input profile, inspect the pipeline and Shapley contributions, test a participation hurdle, and rotate the response surface. With the archived tables, the default prediction uses a survey-anchored intercept. A new core fit exports the original design centres for exact fitted scores.
+- **[Model comparison](http://127.0.0.1:18746/#compare/validation).** Select the prediction task to compare all eligible models on the same five held-out folds. Logit + Gamma had the lowest buyer-only MAE (₹5,141.76), leading gradient boosting by ₹5.86 per buyer. Boosting had the lowest all-household MAE. Each score retains its original model and population.
+- **[Model pipeline](http://127.0.0.1:18746/#scenario/pipeline/process).** Follow survey preparation, the two-part prediction, held-out calibration, a worked Shapley example, a purchase-probability threshold and subgroup errors. The calibration and bias checks use core-model predictions for survey clusters excluded from training. The household and 3D tools use the full-sample coefficients for scenarios.
+- To reproduce the model audit from the processed household file and archived benchmark, run `python3 code/10_model_audit.py`, then `python3 code/07_dashboard.py --build`. To refit all comparison models and rebuild from raw data, run `python3 code/run_all.py --with-validation` with scikit-learn available. The audit exports aggregate deciles and group errors to [T15e](outputs/tables/T15e_oof_calibration.csv) and [T15f](outputs/tables/T15f_oof_subgroups.csv).
 - **Company planner.** Use the Samsung India planning example to compare states and device categories, and test reach, capture, margin and operating cost against the survey-period market.
 
 ## Files and methods
@@ -57,6 +58,7 @@ With the processed household file available, train and compare the expanded cand
 ```sh
 python -m pip install scikit-learn
 python code/08_model_comparison.py
+python code/10_model_audit.py
 python code/07_dashboard.py --build
 ```
 

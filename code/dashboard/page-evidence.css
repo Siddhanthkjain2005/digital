@@ -1,0 +1,61 @@
+.finding-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 28px;
+  margin: 12px 0 7px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.finding-evidence figure { min-width: 0; margin: 0; }
+.finding-evidence figcaption {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--ink);
+}
+.finding-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(32px, .9fr) minmax(65px, auto);
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.finding-bar strong { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.finding-track { display: block; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.finding-track > span { display: block; height: 7px; background: var(--s2); border-radius: inherit; }
+.finding-bar-selected > span:first-child { font-weight: 650; color: var(--ink); }
+.finding-bar-selected .finding-track > span { background: var(--s1); }
+.finding-evidence figure > a, .finding-evidence-note button {
+  color: var(--s1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.finding-evidence figure > a { display: inline-block; margin-top: 4px; font-size: 12px; }
+.finding-evidence-note p { margin: 0 0 5px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.finding-evidence-note button {
+  cursor: pointer;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.finding-evidence :where(button, a):focus-visible { outline: 2px solid var(--s1); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .finding-evidence { grid-template-columns: 1fr; gap: 9px; padding: 12px; }
+  .finding-bar { grid-template-columns: minmax(0, 1.3fr) minmax(24px, .65fr) minmax(60px, auto); }
+}
+@media print {
+  .finding-evidence { break-inside: avoid; }
+  .finding-evidence-note button, .finding-evidence figure > a { display: none; }
+  .finding-track { print-color-adjust: exact; }
+}

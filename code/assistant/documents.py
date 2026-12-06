@@ -49,7 +49,7 @@ def add_documents(records):
 
 def linked_methods(card):
     """Typed links between an estimate and its measurement/design sources."""
-    if card["kind"] in ("paper","method","scope","passage","market"): return []
+    if card["kind"] in ("paper","method","scope","passage","market","benchmark"): return []
     links=["scope","method-variance"]
     if (card.get("pair")=="quintiles" or card.get("group","").startswith("Q")
         or card["kind"]=="elasticity"):
@@ -65,6 +65,9 @@ def table_rows(name):
 def source_view(card):
     table=card["url"].startswith("/table/")
     excerpt=card.get("excerpt","")
+    if card["kind"] == "benchmark":
+        return {"type": "Held-out model results", "title": card["source"], "locator": card["locator"],
+                "excerpt": card["text"], "url": card["url"], "original": card["url"]}
     if table:
         line=int(card["locator"].removeprefix("CSV line "))
         row=table_rows(card["source"])[line-2]

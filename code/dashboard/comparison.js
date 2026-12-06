@@ -179,28 +179,113 @@
   const testScores = new URLSearchParams(location.search).get('test-scores') === '1'
     || /^#compare\/[^/]+\/test$/.test(location.hash) ? data.comparisonTestScores : null;
 
-  function markTestTable(wrapper) {
-    if (testScores) {
-      const element = wrapper.querySelector('table');
-      const footer = element.createTFoot();
-      const cell = footer.insertRow().insertCell();
-      cell.colSpan = element.tHead.rows[0].cells.length;
-      cell.textContent = 'Simulated test values';
+  window.digitalComparisonPreview = Boolean(testScores);
+  const decisionMetrics = [
+    ['positive_spending', 'mae', 'Buyer spending · average absolute error', 'How far is a buyer’s predicted annual spend from the amount they reported, on average?'],
+    ['expected_spending', 'mae', 'All households · average absolute error', 'How far is the annual spending estimate from the reported amount across all households, including those who bought nothing?'],
+    ['expected_spending', 'rmse', 'All households · large-error penalty', 'Which model makes smaller errors when unusually large misses receive more weight?'],
+    ['positive_spending', 'rmse', 'Buyer spending · large-error penalty', 'Among buyers, which model best limits large errors in annual spending?'],
+    ['participation', 'auc', 'Purchase participation · ranking buyers', 'How well does the model rank a household that bought a device above one that did not?'],
+    ['participation', 'brier', 'Purchase participation · probability error', 'How close are predicted purchase probabilities to the recorded yes-or-no outcomes?']
+  ];
+
+  function decisionChart() {
+    const element = card('Which model works best for your question?');
+    element.id = 'decision-metric-scores';
+    element.tabIndex = -1;
+    const label = node('label', 'Comparison metric', {for: 'dc-decision-metric'});
+    const select = node('select', null, {id: 'dc-decision-metric'});
+    const control = text('div', null, 'dc-metric-control');
+    const result = node('div', null, {'aria-live': 'polite', 'aria-atomic': 'true'});
+    const available = decisionMetrics.filter(([target, metric]) =>
+      fresh.some(row => row.target === target && row.metric === metric && row.model === chosen));
+    for (const [target, metric, title] of available) {
+      select.append(node('option', title, {value: target + '.' + metric}));
     }
-    return wrapper;
+    function draw() {
+      const [target, metric, , question] = available[select.selectedIndex];
+      const ranks = fresh.filter(row => row.target === target && row.metric === metric)
+        .map(row => ({model: row.model, value: number(row.value), loss: metricLoss(metric, Number(row.value))}))
+        .sort((a, b) => a.loss - b.loss);
+      const selected = ranks.find(row => row.model === chosen);
+      const rankOf = row => 1 + ranks.filter(r => r.loss < row.loss - 1e-10).length;
+      const place = rankOf(selected);
+      const wins = ranks.filter(row => row.loss > selected.loss + 1e-10).length;
+      const ties = ranks.filter(row => row.model !== chosen && Math.abs(row.loss - selected.loss) <= 1e-10).length;
+      const higher = metric === 'auc';
+      const direction = higher ? 'higher' : 'lower';
+      const leader = ranks[0];
+      const next = ranks.find(row => row.loss > selected.loss + 1e-10);
+      const other = place === 1 ? next : leader;
+      const gap = other ? Math.abs(selected.loss - other.loss) : null;
+      const summary = 'Logit + Gamma ranks ' + place + ' of ' + ranks.length + (ties ? ' (tied)' : '')
+        + '. Its ' + metrics[metric][0] + ' is ' + direction + ' than ' + wins + ' of the other ' + (ranks.length - 1)
+        + ' models' + (ties ? ' and matches ' + ties : '') + '.';
+      const summaryLine = text('p', null, 'dc-rank-summary');
+      summaryLine.append(text('strong', summary));
+      if (other && Number.isFinite(gap)) {
+        const difference = scoreFormat(gap, metric);
+        const name = models[other.model]?.name || other.model;
+        summaryLine.append(document.createTextNode(place === 1
+          ? ' The next score is ' + difference + ' away (' + name + ').'
+          : ' ' + name + ' leads Logit + Gamma by ' + difference + '.'));
+      }
+      const list = node('ol', null, {class: 'dc-ranked-scores', role: 'list', 'aria-label': targets[target][0] + ', ranked by ' + metrics[metric][0]});
+      const max = target === 'participation' ? 1 : Math.max(...ranks.map(row => row.value));
+      for (const row of ranks) {
+        const place = rankOf(row);
+        const item = node('li', null, {class: 'dc-rank-row' + (row.model === chosen ? ' dc-rank-selected' : '')});
+        const name = text('span', models[row.model]?.name || row.model, 'dc-rank-name');
+        if (row.model === chosen) name.append(' ', text('span', 'Selected', 'dc-rank-label'));
+        if (place === 1) name.append(' ', text('span', 'Best', 'dc-rank-label dc-rank-best'));
+        const track = node('span', null, {class: 'dc-rank-track', 'aria-hidden': 'true'});
+        const bar = text('span', null);
+        bar.style.width = (max ? 100 * row.value / max : 0) + '%';
+        track.append(bar);
+        item.append(text('span', '#' + place, 'dc-rank-place'), name, track, text('strong', scoreFormat(row.value, metric), 'dc-rank-value'));
+        list.append(item);
+      }
+      const foldScores = folds.filter(row => row.target === target && row.metric === metric && number(row.value) !== null);
+      const completeFolds = [...new Set(foldScores.map(row => row.fold))].map(id =>
+        foldScores.filter(row => row.fold === id)).filter(group => ranks.every(row => group.some(r => r.model === row.model)));
+      const foldWins = completeFolds.filter(group => {
+        const ourLoss = metricLoss(metric, Number(group.find(r => r.model === chosen).value));
+        return group.every(r => ourLoss <= metricLoss(metric, Number(r.value)) + 1e-10);
+      }).length;
+      const details = [metrics[metric][0] + ' · ' + direction[0].toUpperCase() + direction.slice(1) + ' is better. Bars start at zero.'];
+      if (target !== 'expected_spending' && !ranks.some(row => row.model === 'tweedie')) {
+        details.push('Direct Tweedie regression supplies only an all-household spending estimate.');
+      }
+      if (completeFolds.length) {
+        details.push('Logit + Gamma had the best score, counting ties, in ' + foldWins + ' of ' + completeFolds.length + ' individual folds.');
+      }
+      const subjects = target === 'positive_spending' ? 'buyers' : 'households';
+      const sample = d3.sum(split, row => target === 'positive_spending' ? row.test_buyers : row.test_households);
+      const provenance = 'Source · HCES 2022–23, tables T15 and T15b. '
+        + (sample ? 'Pooled survey-weighted scores for ' + format(sample, 0) + ' held-out ' + subjects + '. ' : '')
+        + 'No confidence interval was estimated for differences between models.';
+      result.replaceChildren(text('p', question, 'dc-description'), summaryLine, list,
+        text('p', details.join(' '), 'dc-source'), text('p', provenance, 'dc-source'));
+    }
+    if (!available.length) return null;
+    select.addEventListener('change', draw);
+    control.append(label, select);
+    element.append(control, result);
+    draw();
+    return element;
   }
 
   function expandedLeaders() {
     if (!fresh.length) return null;
     const element = card('Best scores on the common HCES holdout',
-      'All models use the same held-out households and survey weights. The first row prioritises large errors in annual spending. The other rows show where a different metric changes the choice.');
+      'All candidates for each target use the same held-out households and survey weights.');
     const measures = [
       ['All households', 'expected_spending', 'rmse'], ['All households', 'expected_spending', 'mae'],
       ['Buyers only', 'positive_spending', 'rmse'], ['Buyers only', 'positive_spending', 'mae'],
       ['Purchase participation', 'participation', 'auc'], ['Purchase participation', 'participation', 'brier']
     ];
     const rows = measures.flatMap(([label, target, metric]) => {
-      const scores = (testScores || fresh).filter(r => r.target === target && r.metric === metric && number(r.value) !== null);
+      const scores = fresh.filter(r => r.target === target && r.metric === metric && number(r.value) !== null);
       if (!scores.length) return [];
       const reference = scores.find(r => r.model === chosen);
       const best = Math.min(...scores.map(r => metricLoss(metric, r.value)));
@@ -215,8 +300,8 @@
         scoreFormat(winner.value, metric), scoreFormat(reference?.value, metric),
         gap === null ? '—' : gap < 1e-10 ? (leaders.length > 1 ? 'Tied for best' : 'Leads this metric') : scoreFormat(gap, metric) + unit + relative]];
     });
-    element.append(markTestTable(table('Holdout leaders by target and metric',
-      ['Target', 'Metric', 'Best candidate', 'Best score', 'Logit + Gamma · Selected', 'Gap versus Logit + Gamma'], rows)));
+    element.append(table('Holdout leaders by target and metric',
+      ['Target', 'Metric', 'Best candidate', 'Best score', 'Logit + Gamma · Selected', 'Best score versus Logit + Gamma'], rows));
     if (split.length) {
       const households = d3.sum(split, row => row.test_households);
       const buyers = d3.sum(split, row => row.test_buyers);
@@ -228,8 +313,6 @@
   }
 
   function scoreTable(title, target, keys, value) {
-    if (testScores) value = (model, target, metric) =>
-      testScores.find(row => row.model === model && row.target === target && row.metric === metric)?.value;
     const candidates = Object.keys(models);
     const leaders = keys.map(metric => {
       const values = candidates.map(key => number(value(key, target, metric)));
@@ -242,16 +325,16 @@
       const score = value(key, target, metric);
       return key === 'tweedie' && target !== 'expected_spending' && number(score) === null ? 'N/A' : scoreFormat(score, metric);
     })]);
-    return markTestTable(table(title, ['Model', ...keys.map(key => metrics[key][0])], rows, 0,
-      (row, col) => Boolean(leaders[col - 1]?.[row])));
+    return table(title, ['Model', ...keys.map(key => metrics[key][0])], rows, 0,
+      (row, col) => Boolean(leaders[col - 1]?.[row]));
   }
 
   function validation(panel) {
     const useFresh = fresh.length > 0;
     const rows = useFresh ? fresh : legacy;
     const value = (model, target, metric) => rows.find(r => r.model === model && r.target === target && r.metric === metric)?.value;
-    const rationale = card('Why Logit + Gamma was selected',
-      'Five survey-weighted folds held out entire sampling units. Each spending comparison uses the same held-out households for the models being compared.');
+    const rationale = card('Why the household scenarios use Logit + Gamma',
+      'Logit estimates whether a household buys. Gamma estimates annual spending among buyers. Multiplying the two estimates gives expected spending across all households, which lets a business distinguish customer reach from spending per buyer.');
     if (!useFresh) {
       const comparisons = [
         ['All households', 'State × sector × quintile means', 'expected_spending', 'cell_means'],
@@ -265,8 +348,6 @@
       });
       rationale.append(table('Error reductions against the saved alternatives',
         ['Target', 'Comparator', 'RMSE reduction', 'MAE reduction'], comparisons));
-    } else {
-      rationale.append(text('p', 'Logit + Gamma is the original specification. The Best markers show the leaders of the expanded evaluation by metric. A tie shares the marker.', 'dc-source'));
     }
 
     function measured(target, keys) {
@@ -298,7 +379,16 @@
     coverage.append(table('Metric definitions', ['Metric', 'Meaning'], Object.values(metrics)));
     coverage.append(text('p', 'The buyer MAPE gives a large penalty when observed spend is close to zero. Use RMSE and MAE to interpret errors in rupees. Precision is undefined when a model identifies no buyers at the 0.50 threshold.', 'dc-source'));
     grid.append(coverage);
-    panel.append(text('div', null, 'dc-stack'));
+    const stack = text('div', null, 'dc-stack');
+    panel.append(stack);
+    const chart = useFresh ? decisionChart() : null;
+    if (chart) stack.append(chart);
+    stack.append(rationale);
+    const scoresDetail = node('details', null, {class: 'extra-analysis'});
+    scoresDetail.append(node('summary', 'Inspect all model scores and metric definitions'));
+    if (useFresh) scoresDetail.append(expandedLeaders());
+    scoresDetail.append(grid);
+    stack.append(scoresDetail);
     if (useFresh) {
       const destination = new URL(location.href);
       destination.searchParams.delete('test-scores');
@@ -313,18 +403,27 @@
         history.replaceState(null, '', destination.href);
         location.reload();
       });
-      rationale.append(link);
+      const preview = node('details', null, {class: 'extra-analysis dc-preview'});
+      if (testScores) preview.open = true;
+      preview.append(node('summary', 'Interface test with simulated data'), link);
+      if (testScores) {
+        const simulatedValue = (model, target, metric) => testScores.find(row =>
+          row.model === model && row.target === target && row.metric === metric)?.value;
+        preview.append(text('p', 'These example values exercise the table display. Use the survey results above for model selection.', 'dc-description'));
+        for (const [target, [label]] of Object.entries(targets)) {
+          const available = Object.keys(metrics).filter(metric => testScores.some(row => row.target === target && row.metric === metric));
+          if (available.length) preview.append(scoreTable('Simulated test values · ' + label, target, available, simulatedValue));
+        }
+      }
+      stack.append(preview);
     }
-    const scoresDetail = node('details', null, {class: 'extra-analysis'});
-    scoresDetail.append(node('summary', 'Inspect all model scores and metric definitions'), grid);
-    panel.lastChild.append(rationale, ...(useFresh ? [expandedLeaders()] : []), scoresDetail);
     if (useFresh && split.length) {
       const provenance = card('Held-out fold coverage');
       provenance.append(table('Training and held-out units', ['Fold', 'Training households', 'Held-out households',
         'Held-out buyers', 'Training PSUs', 'Held-out PSUs', 'Shared PSUs'],
         split.map(r => [r.fold, format(r.train_households, 0), format(r.test_households, 0),
           format(r.test_buyers, 0), format(r.train_psus, 0), format(r.test_psus, 0), format(r.overlapping_psus, 0)])));
-      for (const [target, metric] of [['expected_spending', 'rmse'], ['positive_spending', 'rmse'], ['participation', 'auc']]) {
+      for (const [target, metric] of [['positive_spending', 'mae'], ['expected_spending', 'mae'], ['expected_spending', 'rmse'], ['positive_spending', 'rmse'], ['participation', 'auc'], ['participation', 'brier']]) {
         const results = folds.filter(r => r.target === target && r.metric === metric);
         const foldIds = [...new Set(results.map(r => r.fold))].sort((a,b) => a-b);
         if (!foldIds.length) continue;
@@ -402,7 +501,8 @@
 
   function calibration() {
     const rows = tables.T10b_calibration || [];
-    const element = card('Participation calibration', 'The observed and predicted purchase shares in each decile of fitted purchase probability.');
+    const element = card('In-sample participation calibration', 'This chart checks the final fit on its training households. For an estimate of calibration on unseen households, open the held-out audit.');
+    element.append(node('button', 'View held-out calibration', {type: 'button', class: 'btn', 'data-evidence-stage': 'calibration'}));
     if (!rows.length) {
       element.append(text('p', 'Calibration results are unavailable in this build.', 'dc-description'));
       return element;
@@ -586,7 +686,7 @@
     ];
     panel.classList.add('digital-comparison');
     window.dashboardFindings.render(panel, 'compare');
-    panel.append(text('p', testScores ? 'Simulation preview · tables marked as simulated use example values. The page finding above uses the survey holdout.' :
+    panel.append(text('p', testScores ? 'Survey results are shown throughout. The optional interface test in Validation contains simulated example scores.' :
       'Scenario model · Logit + Gamma', 'dc-selection dc-pinned'));
     const tabs = node('div', null, { class: 'dc-tabs', role: 'tablist', 'aria-label': 'Model comparison views' });
     const states = sections.map(([key, label, build]) => {

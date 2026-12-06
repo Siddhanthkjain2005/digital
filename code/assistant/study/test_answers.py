@@ -21,6 +21,22 @@ class ResearchAnswersTest(unittest.TestCase):
         self.assertTrue(a['paragraphs'])
         self.assertTrue(a['next_step'])
 
+    def test_model_results_cite_the_held_out_tables(self):
+        cases = [
+            ("Is Logit + Gamma better than boosting for buyers and for all households?",
+             "T15_model_comparison.csv", ["₹5,141.76", "₹5,147.62", "ranked 3 of 7"]),
+            ("How well calibrated is Logit + Gamma?", "T15e_oof_calibration.csv", ["1.66", "63.06%", "59.27%"]),
+            ("Does it overpredict spending for rural or urban households?", "T15f_oof_subgroups.csv", ["₹0.16", "₹62.81"]),
+        ]
+        for question, filename, expected in cases:
+            with self.subTest(question=question):
+                answer = self.answer(question)
+                paragraph = answer["paragraphs"][0]
+                source = next(src for src in answer["sources"] if src["id"] in paragraph["refs"])
+                self.assertEqual(source["original"], "/table/" + filename)
+                for value in expected:
+                    self.assertIn(value, paragraph["text"])
+
     def test_unrelated_question_has_no_survey_citations(self):
         for q in ('What is the weather in Karnataka today?', 'How do I bake an apple pie?'):
             a = self.answer(q)

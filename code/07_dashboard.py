@@ -342,7 +342,8 @@ TABLE_FILES = ["T01_sample_flow", "T02_validation_national", "T02b_validation_st
 
 
 COMPARISON_TABLES = ["T15_model_comparison", "T15b_model_comparison_folds",
-                     "T15c_fold_provenance", "T15d_model_specs"]
+                     "T15c_fold_provenance", "T15d_model_specs",
+                     "T15e_oof_calibration", "T15f_oof_subgroups"]
 
 
 def records(df):
@@ -387,13 +388,14 @@ def build_page():
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (SRC / "template.html").read_text(encoding="utf-8")
     parts = {"/*__STYLES__*/": "\n".join((SRC / f).read_text(encoding="utf-8")
-                                         for f in ("theme.css", "styles.css", "lab.css", "comparison.css")),
+                                         for f in ("theme.css", "styles.css", "lab.css", "comparison.css", "page-evidence.css", "pipeline.css")),
              "/*__D3__*/": (SRC / "vendor" / "d3.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"),
              "/*__DATA__*/": f"window.DASHBOARD_DATA = {blob};",
              "/*__FINDINGS__*/": (SRC / "page-findings.js").read_text(encoding="utf-8"),
              "/*__EVIDENCE__*/": (SRC / "research-context.js").read_text(encoding="utf-8"),
              "/*__APP__*/": (SRC / "app.js").read_text(encoding="utf-8"),
              "/*__COMPARISON__*/": (SRC / "comparison.js").read_text(encoding="utf-8"),
+             "/*__PIPELINE__*/": (SRC / "pipeline.js").read_text(encoding="utf-8"),
              "/*__SCENARIO__*/": (SRC / "scenario.js").read_text(encoding="utf-8"),
              "/*__MARKET__*/": (SRC / "market.js").read_text(encoding="utf-8"),
              "__BUILD_DATE__": data["meta"]["built"]}

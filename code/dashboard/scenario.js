@@ -116,6 +116,7 @@
         entries[i][1].hidden = i !== index;
       });
       if (focus) tabs[index].focus();
+      if (nav.isConnected) nav.dispatchEvent(new CustomEvent('scenario-view-changed', { bubbles: true, detail: index }));
     }
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => pick(i, false));
@@ -267,29 +268,37 @@
     const explainMeasure = input('Explain', keys.map(([key, label]) => [key, label]), 'ea');
     const explanationNote = text('p', '', 'digital-note');
     const explanationChart = node('div', { class: 'digital-explanation' });
-    explanation.append(explainMeasure.label, explanationNote, explanationChart);
+    const profileButton = () => {
+      const tab = document.getElementById('household-lab-tab-0');
+      tab.click();
+      fields.mpce.focus();
+    };
+    explanation.append(explainMeasure.label, explanationNote, explanationChart, button('Edit household profile', profileButton));
     explainMeasure.control.addEventListener('change', explain);
 
-    const pipeline = section('Inspect the pipeline');
-    const stages = [
-      ['01 · Assemble', 'Join HCES questionnaire levels on first-stage unit, second-stage stratum and household number. Preserve sampling weights and state/UT labels.'],
-      ['02 · Construct', 'Combine items 623, 622 and 035. Sum first-hand and second-hand acquisition expenditure over 365 days. Exclude repairs from the core outcome. Remove acquisition spending from monthly per-person consumption.'],
-      ['03 · Encode', 'Take natural logs of adjusted consumption and household size. Centre both at survey-weighted means before fitting. Encode the remaining features with reference categories. The extended model also centres the count aged 15–29.'],
-      ['04 · Estimate', 'Fit weighted logistic regression to all complete cases and a weighted Gamma GLM with log link to positive spenders. Multiply the estimated purchase probability by the conditional mean.'],
-      ['05 · Validate', 'Five folds hold out full survey sampling units. Compare positive-spend errors against weighted log-normal regression and overall errors against state/sector/quintile cell means.'],
-      ['06 · Explain', 'Explain a profile with the logged coefficients and Shapley contributions relative to the default household. Explore supported scenarios over the survey’s central consumption range.']
-    ];
-    const stage = input('Pipeline stage', stages.map(([label], i) => [String(i), label]), '0');
-    const stageBody = text('p', stages[0][1]);
-    stage.control.addEventListener('change', () => { stageBody.textContent = stages[Number(stage.control.value)][1]; });
-    pipeline.append(stage.label, stageBody);
+    function openScenarioTool(tool) {
+      if (tool === 'example') {
+        const example = { ...reference, mpce: 6000, size: 5 };
+        for (const [key, field] of Object.entries(fields)) field.value = example[key];
+        update();
+      }
+      const tab = document.getElementById('household-lab-tab-' + (tool === 'recourse' ? 3 : 2));
+      tab.click();
+      tab.focus();
+    }
+    const pipeline = window.createModelPipeline(openScenarioTool);
     const recourse = section('Threshold search', 'Find the adjusted consumption level at which a prospective segment meets a purchase-probability hurdle, keeping the other inputs fixed. Use this to define a segment for a pilot.');
     const target = input('Purchase probability hurdle (%)', null, 40, { type: 'number', min: 1, max: 99, step: 'any' });
     const threshold = node('p', { class: 'digital-callout', role: 'status' });
     recourse.append(target.label, threshold, text('p', 'A profile-level scenario can guide segmentation. It does not estimate the effect of a price change, advertising campaign, credit approval or change to a household characteristic.', 'digital-note'));
+    recourse.append(button('Edit household profile', profileButton));
     target.control.addEventListener('input', search);
 
     function search() {
+      if (!form.checkValidity()) {
+        threshold.textContent = 'Correct the household profile to calculate a threshold.';
+        return;
+      }
       const p = Number(target.control.value) / 100;
       const co = coefficients[selected.model][0]['ln adjusted MPCE'];
       if (!(p >= 0.01 && p <= 0.99) || !co) {
@@ -301,11 +310,16 @@
         threshold.textContent = value > maxCurve ? 'The hurdle is above the model’s central survey range.' : 'Profiles throughout the central survey range already clear this hurdle.';
       } else {
         const atHurdle = predict({ ...selected, mpce: value });
-        threshold.textContent = 'The scenario reaches ' + pct(p) + ' at about ' + money(value) + ' per person per month, with expected annual basket spend of ' + money(atHurdle.ea) + ' per household.';
+        threshold.textContent = 'The scenario reaches ' + pct(p) + ' at about ' + money(value) + ' per person per month, with expected annual basket spend of ' + money(atHurdle.ea) + ' per household. The current profile is at ' + money(selected.mpce) + ' per person per month and ' + pct(predict(selected).p) + ' purchase probability.';
       }
     }
 
     function explain() {
+      if (!form.checkValidity()) {
+        explanationNote.textContent = 'Correct the household profile to calculate its contributions.';
+        explanationChart.replaceChildren();
+        return;
+      }
       const measure = explainMeasure.control.value;
       const fmt = keys.find(([key]) => key === measure)[2];
       const base = predict({ ...reference, model: selected.model })[measure];
@@ -328,6 +342,11 @@
       fields.internet.disabled = fields.youth.disabled = model !== 'Extended';
       fields.youth.max = fields.size.value;
       if (!form.checkValidity()) {
+        summary.replaceChildren();
+        scenarios.replaceChildren();
+        observed.textContent = scoreNote.textContent = '';
+        explain();
+        search();
         support.textContent = 'Check the input ranges. The number aged 15–29 cannot exceed household size.';
         return;
       }

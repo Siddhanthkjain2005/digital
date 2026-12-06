@@ -1,0 +1,30 @@
+.model-pipeline > .digital-field { margin-block: 1rem; max-width: 25rem; }
+.audit-stage { border-top: 1px solid var(--border); padding-block: 1rem .25rem; max-width: 54rem; }
+.audit-stage h4 { color: var(--ink); font-size: 1.12rem; line-height: 1.35; margin: 0 0 .7rem; }
+.audit-stage p { line-height: 1.5; max-width: 75ch; }
+.audit-stage .btn { margin: .2rem .45rem .2rem 0; }
+.audit-disclosure { margin-block: .85rem; }
+.audit-disclosure summary { cursor: pointer; font-weight: 650; color: var(--s1); padding-block: .35rem; }
+.audit-disclosure .digital-scroll { margin-block: .5rem; }
+.audit-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.audit-filters .digital-field { flex: 1 1 12rem; }
+.audit-filters [hidden] { display: none; }
+.audit-plot { max-width: 38rem; margin: 1rem 0; padding: 1rem; background: var(--surface-2); border-radius: .65rem; }
+.audit-plot figcaption { font-weight: 650; }
+.audit-plot svg { width: 100%; display: block; margin-top: .4rem; }
+.audit-plot svg text { fill: var(--ink-2); font: 12px system-ui,sans-serif; }
+.audit-legend { display: flex; gap: 1.25rem; justify-content: center; font-size: .88rem; font-weight: 650; }
+.audit-legend .predicted { color: var(--s1); }
+.audit-legend .observed { color: var(--s2); }
+.audit-bars { max-width: 39rem; margin: .9rem 0; }
+.audit-bar-row { display: grid; grid-template-columns: minmax(6rem,1fr) minmax(4rem,1.5fr) minmax(5.3rem,auto); align-items: center; gap: .55rem; min-height: 2.4rem; border-bottom: 1px solid var(--grid); }
+.audit-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.audit-track { position: relative; height: 1.2rem; }
+.audit-track::before { content: ''; position: absolute; left: 50%; height: 100%; border-left: 1px solid var(--axis); }
+.audit-track i { position: absolute; top: 27%; height: 46%; }
+.audit-track .over { left: 50%; background: var(--s2); }
+.audit-track .under { right: 50%; background: var(--s1); }
+.model-pipeline :is(select,summary,button):focus-visible { outline: 3px solid var(--s1); outline-offset: 2px; }
+
+.model-pipeline, #decision-metric-scores { scroll-margin-top: 1rem; }
+@media (max-width: 520px) { .audit-plot svg text { font-size: 16px; } }

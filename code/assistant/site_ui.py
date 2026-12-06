@@ -35,7 +35,10 @@ def navigation(active, standalone):
 
 
 def page_with_nav(page, active, standalone=False):
-    """When serving a built offline page, substitute only its navigation and startup hint."""
+    """Resolve project navigation and marked dashboard links for file or HTTP use."""
+    online, local = "/", PAGES[0][3]
+    before, after = (online, local) if standalone else (local, online)
+    page = page.replace(f'data-dashboard-link href="{before}#', f'data-dashboard-link href="{after}#')
     nav = navigation(active, standalone)
     if START in page:
         start = page.index(START)

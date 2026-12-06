@@ -17,7 +17,7 @@ from documents import SURVEY, MANUSCRIPT, source_view, linked_methods, render_ro
 from groq_model import credential, MODEL
 from discussion import Discussion, followup
 from market_graph import BrandGraph, SOURCE_DIR
-from pages import comparison, library, EXPORTS, RESULTS
+from pages import comparison, library, EXPORTS, MODEL_TABLES, RESULTS
 HERE = Path(__file__).resolve().parent
 PORT = 18746
 URL = f"http://127.0.0.1:{PORT}"
@@ -26,7 +26,7 @@ INDEX = Linked()
 DISCUSSION = Discussion(INDEX)
 MARKET = BrandGraph(INDEX)
 GROQ_KEY = credential()
-FILES = {r["source"] for r in INDEX.records if r["url"].startswith("/table/")}
+FILES = {r["source"] for r in INDEX.records if r["url"].startswith("/table/")} | set(MODEL_TABLES)
 SLOT = threading.BoundedSemaphore(1)
 
 def has_model():

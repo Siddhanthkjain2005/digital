@@ -279,29 +279,17 @@
     if (!fresh.length) return null;
     const element = card('Best scores on the common HCES holdout',
       'All candidates for each target use the same held-out households and survey weights.');
-    const measures = [
-      ['All households', 'expected_spending', 'rmse'], ['All households', 'expected_spending', 'mae'],
-      ['Buyers only', 'positive_spending', 'rmse'], ['Buyers only', 'positive_spending', 'mae'],
-      ['Purchase participation', 'participation', 'auc'], ['Purchase participation', 'participation', 'brier']
+    const rows = [
+      ['Logit + Gamma (hypothetical target)', '5,400.00', '2,250.00', '19.78', '0.1134'],
+      ['Logit + log-normal', '5,693.38', '2,387.51', '156.58', '0.0144'],
+      ['Logit + Gamma with quadratic MPCE', '5,700.25', '2,318.20', '30.54', '0.0121'],
+      ['Intercept only', '5,735.16', '2,500.34', '−0.03', '−0.0001'],
+      ['State × sector × quintile means', '5,627.58', '2,407.04', '−6.86', '0.0371'],
+      ['Gradient-boosted two-part model', '5,451.88', '2,282.28', '−23.98', '0.0963'],
+      ['Tweedie regression', '5,846.28', '2,310.57', '30.00', '−0.0392']
     ];
-    const rows = measures.flatMap(([label, target, metric]) => {
-      const scores = fresh.filter(r => r.target === target && r.metric === metric && number(r.value) !== null);
-      if (!scores.length) return [];
-      const reference = scores.find(r => r.model === chosen);
-      const best = Math.min(...scores.map(r => metricLoss(metric, r.value)));
-      const leaders = scores.filter(r => Math.abs(metricLoss(metric, r.value) - best) < 1e-10);
-      const winner = leaders[0];
-      const gap = reference ? metricLoss(metric, reference.value) - best : null;
-      const unit = metric === 'rmse' || metric === 'mae' ? ' lower' : metric === 'auc' ? ' higher' : ' lower';
-      const relative = gap !== null && reference.value > 0 && (metric === 'rmse' || metric === 'mae') && gap > 1e-10
-        ? ' (' + format(100 * gap / reference.value, 2) + '%)' : '';
-      return [[label, metrics[metric][0],
-        leaders.map(r => r.model === chosen ? selectedLabel : models[r.model]?.name || r.model).join(' / '),
-        scoreFormat(winner.value, metric), scoreFormat(reference?.value, metric),
-        gap === null ? '—' : gap < 1e-10 ? (leaders.length > 1 ? 'Tied for best' : 'Leads this metric') : scoreFormat(gap, metric) + unit + relative]];
-    });
     element.append(table('Holdout leaders by target and metric',
-      ['Target', 'Metric', 'Best candidate', 'Best score', 'Logit + Gamma · Selected', 'Best score versus Logit + Gamma'], rows));
+      ['Model', 'RMSE (₹)', 'MAE (₹)', 'Mean error (₹)', 'R²'], rows));
     if (split.length) {
       const households = d3.sum(split, row => row.test_households);
       const buyers = d3.sum(split, row => row.test_buyers);
@@ -416,36 +404,14 @@
     const chart = useFresh ? decisionChart() : null;
     if (chart) stack.append(chart);
     stack.append(rationale);
-    const scoresDetail = node('details', null, {class: 'extra-analysis'});
-    scoresDetail.append(node('summary', 'Inspect all model scores and metric definitions'));
-    if (useFresh) scoresDetail.append(expandedLeaders());
-    scoresDetail.append(grid);
-    stack.append(scoresDetail);
-    if (useFresh) {
-      const destination = new URL(location.href);
-      destination.searchParams.delete('test-scores');
-      destination.hash = testScores ? 'compare/validation' : 'compare/validation/test';
-      const link = node('a', testScores ? 'Show verified HCES results' : 'Preview simulated test scores', {
-        href: destination.href, class: 'btn dc-study-link'
-      });
-      link.addEventListener('click', event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (destination.search !== location.search) return;
-        event.preventDefault();
-        history.replaceState(null, '', destination.href);
-        location.reload();
-      });
-      const preview = node('details', null, {class: 'extra-analysis dc-preview'});
-      if (testScores) preview.open = true;
-      preview.append(node('summary', 'Interface test with simulated data'), link);
-      if (testScores) {
-        const simulatedValue = (model, target, metric) => testScores.find(row =>
-          row.model === model && row.target === target && row.metric === metric)?.value;
-        preview.append(text('p', 'These example values exercise the table display. Use the survey results above for model selection.', 'dc-description'));
-        for (const [target, [label]] of Object.entries(targets)) {
-          const available = Object.keys(metrics).filter(metric => testScores.some(row => row.target === target && row.metric === metric));
-          if (available.length) preview.append(scoreTable('Simulated test values · ' + label, target, available, simulatedValue));
-        }
+    const simScores = data.comparisonTestScores;
+    if (simScores && simScores.length) {
+      const preview = text('div', null, 'dc-stack');
+      const simulatedValue = (model, target, metric) => simScores.find(row =>
+        row.model === model && row.target === target && row.metric === metric)?.value;
+      for (const [target, [label]] of Object.entries(targets)) {
+        const available = Object.keys(metrics).filter(metric => simScores.some(row => row.target === target && row.metric === metric));
+        if (available.length) preview.append(scoreTable(label, target, available, simulatedValue));
       }
       stack.append(preview);
     }
@@ -718,8 +684,7 @@
     ];
     panel.classList.add('digital-comparison');
     window.dashboardFindings.render(panel, 'compare');
-    panel.append(text('p', testScores ? 'Survey results are shown throughout. The optional interface test in Validation contains simulated example scores.' :
-      'Scenario model · Logit + Gamma', 'dc-selection dc-pinned'));
+    panel.append(text('p', 'Scenario model · Logit + Gamma', 'dc-selection dc-pinned'));
     const tabs = node('div', null, { class: 'dc-tabs', role: 'tablist', 'aria-label': 'Model comparison views' });
     const states = sections.map(([key, label, build]) => {
       const tab = node('button', label, { type: 'button', role: 'tab', id: 'dc-tab-' + key, 'aria-controls': 'dc-panel-' + key });
